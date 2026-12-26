@@ -63,7 +63,7 @@ export function CustomerStage({ conversationId }: { conversationId: string }) {
         <p className="text-xs text-slate-500">Not available.</p>
       ) : stages?.length ? (
         <>
-          <p className="text-sm text-white">
+          <p className="text-sm text-foreground">
             {project.status === "completed" ? "Completed" : current?.name ?? "—"}
             {project.status === "on_hold" && <span className="ml-1.5 text-xs text-amber-300">· On hold</span>}
           </p>
@@ -76,7 +76,7 @@ export function CustomerStage({ conversationId }: { conversationId: string }) {
               return (
                 <li key={s.key} aria-current={s.status === "current" ? "step" : undefined} className="flex items-center gap-2 text-xs">
                   {done ? <Check className="h-3 w-3 text-emerald-400" /> : <span className={cn("h-2 w-2 rounded-full mx-0.5 border", s.status === "current" ? "bg-violet-400 border-violet-400" : "border-slate-600")} />}
-                  <span className={cn(done ? "text-slate-400" : s.status === "current" ? "text-white font-semibold" : "text-slate-500")}>{s.name}</span>
+                  <span className={cn(done ? "text-slate-400" : s.status === "current" ? "text-foreground font-semibold" : "text-slate-500")}>{s.name}</span>
                 </li>
               );
             })}
@@ -84,7 +84,7 @@ export function CustomerStage({ conversationId }: { conversationId: string }) {
         </>
       ) : (
         // Older projects without a workflow: the stage name only
-        <p className="text-sm text-white">{stageLabel(project.stage)}</p>
+        <p className="text-sm text-foreground">{stageLabel(project.stage)}</p>
       )}
       {project?.expectedHandover && project.status !== "completed" && (
         <p className="text-[11px] text-slate-400">Expected handover {new Date(project.expectedHandover).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</p>

@@ -113,7 +113,7 @@ export function UserPicker({ id, label, kind, value, onChange, multiple = false,
             onFocus={() => setOpen(true)}
             placeholder={placeholder || (kind === "customer" ? "Search customers by name or email" : "Search staff by name or email")}
             autoComplete="off"
-            className="w-full pl-8 pr-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500"
+            className="w-full pl-8 pr-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500"
           />
         </div>
       )}
@@ -127,7 +127,7 @@ export function UserPicker({ id, label, kind, value, onChange, multiple = false,
             results.map((u) => (
               <li key={u._id}>
                 <button type="button" role="option" aria-selected={false} onClick={() => pick(u)} className="w-full text-left px-3 py-2 hover:bg-slate-800">
-                  <span className="block text-sm text-white">{u.name}</span>
+                  <span className="block text-sm text-foreground">{u.name}</span>
                   <span className="block text-[11px] text-slate-400">
                     {u.email}
                     {u.phone ? ` · ${u.phone}` : ""}

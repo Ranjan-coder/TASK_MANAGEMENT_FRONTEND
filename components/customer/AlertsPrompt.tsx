@@ -65,7 +65,7 @@ export function AlertsPrompt({ hasProjects }: { hasProjects: boolean }) {
     <div className="relative flex gap-3 p-4 rounded-2xl bg-violet-600/10 border border-violet-500/25">
       <BellRing className="h-5 w-5 text-violet-300 shrink-0 mt-0.5" />
       <div className="flex-1 space-y-2">
-        <p className="text-sm font-semibold text-white">Know when your designer replies</p>
+        <p className="text-sm font-semibold text-foreground">Know when your designer replies</p>
         <p className="text-xs text-slate-300">
           Get a notification on this phone, or a WhatsApp alert — <Link href="/settings?section=notifications" className="underline">choose in Settings</Link>.
         </p>
@@ -73,7 +73,7 @@ export function AlertsPrompt({ hasProjects }: { hasProjects: boolean }) {
           Turn on notifications
         </button>
       </div>
-      <button type="button" onClick={dismiss} aria-label="Not now" className="absolute top-2 right-2 text-slate-400 hover:text-white">
+      <button type="button" onClick={dismiss} aria-label="Not now" className="absolute top-2 right-2 text-slate-400 hover:text-foreground">
         <X className="h-4 w-4" />
       </button>
     </div>

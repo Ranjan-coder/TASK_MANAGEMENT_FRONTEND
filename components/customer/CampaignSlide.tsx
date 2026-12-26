@@ -47,7 +47,7 @@ export function CampaignSlide({ campaign, active = true, onCta, onVideoEnded, cl
   return (
     <article
       className={cn(
-        "relative overflow-hidden rounded-2xl bg-gradient-to-br from-violet-900 via-slate-900 to-slate-950 text-white",
+        "theme-static relative overflow-hidden rounded-2xl bg-gradient-to-br from-violet-900 via-slate-900 to-slate-950 text-white",
         "aspect-[4/5] sm:aspect-[16/9]",
         className
       )}

@@ -46,13 +46,13 @@ export default function PrivacyAdminPage() {
           <ShieldCheck className="h-5 w-5 text-emerald-300" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-white">Privacy requests</h1>
+          <h1 className="text-2xl font-bold text-foreground">Privacy requests</h1>
           <p className="text-sm text-slate-400">Customers asking to delete their account and data. Complete each within 30 days (DPDP Act 2023).</p>
         </div>
       </div>
       <div className="flex gap-2">
         {(["pending", "completed", "rejected", "cancelled", ""] as const).map((s) => (
-          <button key={s || "all"} onClick={() => setStatus(s)} aria-pressed={status === s} className={cn("px-3 py-1.5 rounded-lg border text-xs capitalize", status === s ? "bg-violet-600/25 border-violet-500/50 text-white" : "border-slate-700 text-slate-300")}>
+          <button key={s || "all"} onClick={() => setStatus(s)} aria-pressed={status === s} className={cn("px-3 py-1.5 rounded-lg border text-xs capitalize", status === s ? "bg-violet-600/25 border-violet-500/50 text-foreground" : "border-slate-700 text-slate-300")}>
             {s || "All"}
           </button>
         ))}
@@ -94,7 +94,7 @@ function RequestItem({ row }: { row: DeletionRow }) {
     <li className="bg-slate-900/80 border border-slate-800 rounded-xl p-4 space-y-2 text-sm">
       <div className="flex flex-wrap items-start gap-2">
         <div className="flex-1 min-w-[200px]">
-          <p className="text-white">{row.user?.name}</p>
+          <p className="text-foreground">{row.user?.name}</p>
           <p className="text-[11px] text-slate-400">{row.user?.email}{row.user?.phone ? ` · ${row.user.phone}` : ""} · customer since {when(row.user?.createdAt)}</p>
         </div>
         <span className={cn("px-2 py-0.5 rounded-full border text-[11px] capitalize", STATUS_STYLE[row.status])}>{row.status}</span>
@@ -113,7 +113,7 @@ function RequestItem({ row }: { row: DeletionRow }) {
           ) : null}
           {rejecting ? (
             <div className="space-y-2">
-              <textarea value={note} onChange={(e) => setNote(e.target.value.slice(0, 1000))} rows={2} placeholder="Explain to the customer (e.g. an open payment dispute must be settled first)" className="w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-xs" />
+              <textarea value={note} onChange={(e) => setNote(e.target.value.slice(0, 1000))} rows={2} placeholder="Explain to the customer (e.g. an open payment dispute must be settled first)" className="w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-xs" />
               <div className="flex gap-2">
                 <button type="button" disabled={act.isPending || note.trim().length < 10} onClick={() => act.mutate("reject")} className="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs disabled:opacity-40">Send and reject</button>
                 <button type="button" onClick={() => setRejecting(false)} className="px-3 py-1.5 rounded-lg border border-slate-700 text-xs text-slate-200">Cancel</button>

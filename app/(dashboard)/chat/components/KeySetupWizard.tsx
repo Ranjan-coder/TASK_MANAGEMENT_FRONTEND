@@ -77,12 +77,12 @@ export function KeySetupWizard({ onClose }: KeySetupWizardProps) {
             <ShieldCheck className="h-5 w-5" />
           </span>
           <div>
-            <h2 className="text-base font-semibold text-white">End-to-end encryption</h2>
+            <h2 className="text-base font-semibold text-foreground">End-to-end encryption</h2>
             <p className="text-xs text-slate-400">Your messages can only be read by the people in the chat.</p>
           </div>
         </div>
         {onClose && (
-          <button onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-white">
+          <button onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-foreground">
             <X className="h-4 w-4" />
           </button>
         )}
@@ -108,7 +108,7 @@ export function KeySetupWizard({ onClose }: KeySetupWizardProps) {
               <code className="flex-1 text-[11px] leading-relaxed font-mono break-all text-slate-300 bg-slate-950/60 border border-slate-800 rounded-lg p-2.5 select-all">
                 {fingerprint}
               </code>
-              <button onClick={copy} aria-label="Copy fingerprint" className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+              <button onClick={copy} aria-label="Copy fingerprint" className="p-2 rounded-lg text-slate-400 hover:text-foreground hover:bg-slate-800">
                 {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
               </button>
             </div>

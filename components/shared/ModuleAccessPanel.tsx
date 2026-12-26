@@ -85,7 +85,7 @@ export function ModuleAccessPanel({ user, onSaved }: { user: User; onSaved: () =
             role="radio"
             aria-checked={everything === o.v}
             onClick={() => setEverything(o.v)}
-            className={cn("px-3 py-1.5 rounded-lg border text-sm", everything === o.v ? "bg-violet-600/25 border-violet-500/50 text-white" : "border-slate-700 text-slate-300")}
+            className={cn("px-3 py-1.5 rounded-lg border text-sm", everything === o.v ? "bg-violet-600/25 border-violet-500/50 text-foreground" : "border-slate-700 text-slate-300")}
           >
             {o.label}
           </button>
@@ -101,7 +101,7 @@ export function ModuleAccessPanel({ user, onSaved }: { user: User; onSaved: () =
               <label className={cn("flex gap-2 items-start rounded-lg border px-3 py-2", on ? "border-violet-500/50 bg-violet-600/10" : "border-slate-700", everything ? "opacity-70" : "cursor-pointer")}>
                 <input type="checkbox" className="mt-1 accent-violet-600" disabled={everything} checked={on} onChange={(e) => setPicked((s) => toggleModule(s, m, e.target.checked))} />
                 <span className="text-sm flex-1">
-                  <span className="text-white">{m.label}</span>
+                  <span className="text-foreground">{m.label}</span>
                   <span className={cn("block text-[11px]", full ? "text-amber-300" : "text-slate-500")}>
                     {seatLabel(m)}
                     {full && " — full"}
@@ -127,7 +127,7 @@ export function ModuleAccessPanel({ user, onSaved }: { user: User; onSaved: () =
 function Panel({ children }: { children: React.ReactNode }) {
   return (
     <div className="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
-      <h2 className="text-white font-semibold mb-1 flex items-center gap-2">
+      <h2 className="text-foreground font-semibold mb-1 flex items-center gap-2">
         <LayoutGrid className="h-4 w-4 text-violet-400" /> Module access
       </h2>
       {children}

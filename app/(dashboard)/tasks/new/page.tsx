@@ -170,12 +170,12 @@ export default function NewTaskPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/tasks"
-            className="h-9 w-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-700 transition"
+            className="h-9 w-9 rounded-xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-foreground hover:border-slate-700 transition"
           >
             <ArrowLeft className="h-4 w-4" />
           </Link>
           <div>
-            <h1 className="text-xl font-bold text-white tracking-tight">Create New Task</h1>
+            <h1 className="text-xl font-bold text-foreground tracking-tight">Create New Task</h1>
             <p className="text-xs text-slate-400 mt-0.5">Define specifications, assign team members, and set milestone dates</p>
           </div>
         </div>
@@ -184,7 +184,7 @@ export default function NewTaskPage() {
           <button
             type="button"
             onClick={() => router.back()}
-            className="px-4 py-2 rounded-xl border border-slate-800 text-slate-400 hover:text-white hover:bg-slate-800 text-xs font-medium transition"
+            className="px-4 py-2 rounded-xl border border-slate-800 text-slate-400 hover:text-foreground hover:bg-slate-800 text-xs font-medium transition"
           >
             Cancel
           </button>
@@ -230,7 +230,7 @@ export default function NewTaskPage() {
                 value={form.title}
                 onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
                 placeholder="e.g. Build multi-factor authentication endpoints"
-                className="w-full px-4 py-3 rounded-xl bg-slate-950/60 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition text-sm font-medium"
+                className="w-full px-4 py-3 rounded-xl bg-slate-950/60 border border-slate-800 text-foreground placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition text-sm font-medium"
               />
             </div>
 
@@ -247,7 +247,7 @@ export default function NewTaskPage() {
                 value={form.description}
                 onChange={(e) => setForm((f) => ({ ...f, description: e.target.value }))}
                 placeholder="Provide detailed instructions, acceptance criteria, or context for the assignees..."
-                className="w-full px-4 py-3 rounded-xl bg-slate-950/60 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition text-sm resize-none leading-relaxed"
+                className="w-full px-4 py-3 rounded-xl bg-slate-950/60 border border-slate-800 text-foreground placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:border-transparent transition text-sm resize-none leading-relaxed"
               />
             </div>
 
@@ -261,7 +261,7 @@ export default function NewTaskPage() {
                 value={form.tags}
                 onChange={(e) => setForm((f) => ({ ...f, tags: e.target.value }))}
                 placeholder="Type tags separated by commas..."
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-950/60 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500 transition text-xs mb-2"
+                className="w-full px-4 py-2.5 rounded-xl bg-slate-950/60 border border-slate-800 text-foreground placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500 transition text-xs mb-2"
               />
               <div className="flex flex-wrap gap-1.5 items-center">
                 <span className="text-[11px] text-slate-500 mr-1">Suggestions:</span>
@@ -319,7 +319,7 @@ export default function NewTaskPage() {
                 value={form.category}
                 onChange={(e) => setForm((f) => ({ ...f, category: e.target.value }))}
                 placeholder="e.g. Engineering, Operations"
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-950/60 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500 transition text-xs mb-2"
+                className="w-full px-4 py-2.5 rounded-xl bg-slate-950/60 border border-slate-800 text-foreground placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500 transition text-xs mb-2"
               />
               <div className="flex flex-wrap gap-1.5">
                 {SUGGESTED_CATEGORIES.map((cat) => (
@@ -361,7 +361,7 @@ export default function NewTaskPage() {
                         return updated;
                       });
                     }}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950/60 border border-slate-800 text-white focus:outline-none focus:ring-2 focus:ring-violet-500 transition text-xs"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-950/60 border border-slate-800 text-foreground focus:outline-none focus:ring-2 focus:ring-violet-500 transition text-xs"
                   />
                 </div>
 
@@ -376,7 +376,7 @@ export default function NewTaskPage() {
                     min={form.startDate || todayStr}
                     value={form.dueDate}
                     onChange={(e) => setForm((f) => ({ ...f, dueDate: e.target.value }))}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950/60 border border-slate-800 text-white focus:outline-none focus:ring-2 focus:ring-violet-500 transition text-xs"
+                    className="w-full px-3 py-2 rounded-xl bg-slate-950/60 border border-slate-800 text-foreground focus:outline-none focus:ring-2 focus:ring-violet-500 transition text-xs"
                   />
                 </div>
               </div>
@@ -416,7 +416,7 @@ export default function NewTaskPage() {
               placeholder="Search by name or email..."
               value={userSearch}
               onChange={(e) => setUserSearch(e.target.value)}
-              className="w-full px-3 py-1.5 rounded-lg bg-slate-950/60 border border-slate-800 text-white placeholder-slate-500 text-xs focus:outline-none focus:ring-1 focus:ring-violet-500"
+              className="w-full px-3 py-1.5 rounded-lg bg-slate-950/60 border border-slate-800 text-foreground placeholder-slate-500 text-xs focus:outline-none focus:ring-1 focus:ring-violet-500"
             />
 
             {/* List */}
@@ -432,7 +432,7 @@ export default function NewTaskPage() {
                     <label
                       key={u._id}
                       className={`flex items-center justify-between p-2.5 rounded-xl cursor-pointer transition-all border ${isChecked
-                          ? "bg-violet-600/15 border-violet-500/40 text-white"
+                          ? "bg-violet-600/15 border-violet-500/40 text-foreground"
                           : "bg-slate-950/40 border-slate-800/80 text-slate-400 hover:bg-slate-800/50 hover:text-slate-200"
                         }`}
                     >

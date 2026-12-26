@@ -48,7 +48,7 @@ export default function AuditLogsPage() {
   return (
     <div className="max-w-7xl space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">Audit Logs</h1>
+        <h1 className="text-2xl font-bold text-foreground">Audit Logs</h1>
         <p className="text-slate-400 text-sm mt-0.5">Tamper-evident log of all sensitive system actions</p>
       </div>
 
@@ -85,7 +85,7 @@ export default function AuditLogsPage() {
         </select>
 
         {(actionFilter || targetTypeFilter) && (
-          <button onClick={() => { setActionFilter(""); setTargetTypeFilter(""); setPage(1); }} className="text-slate-400 hover:text-white text-sm">
+          <button onClick={() => { setActionFilter(""); setTargetTypeFilter(""); setPage(1); }} className="text-slate-400 hover:text-foreground text-sm">
             Clear ✕
           </button>
         )}
@@ -153,7 +153,7 @@ export default function AuditLogsPage() {
           <button
             onClick={() => setPage((p) => Math.max(p - 1, 1))}
             disabled={page === 1}
-            className="px-4 py-2 rounded-xl border border-slate-700 text-slate-400 hover:text-white disabled:opacity-40 text-sm transition"
+            className="px-4 py-2 rounded-xl border border-slate-700 text-slate-400 hover:text-foreground disabled:opacity-40 text-sm transition"
           >
             ← Prev
           </button>
@@ -163,7 +163,7 @@ export default function AuditLogsPage() {
           <button
             onClick={() => setPage((p) => Math.min(p + 1, meta.pages))}
             disabled={page === meta.pages}
-            className="px-4 py-2 rounded-xl border border-slate-700 text-slate-400 hover:text-white disabled:opacity-40 text-sm transition"
+            className="px-4 py-2 rounded-xl border border-slate-700 text-slate-400 hover:text-foreground disabled:opacity-40 text-sm transition"
           >
             Next →
           </button>

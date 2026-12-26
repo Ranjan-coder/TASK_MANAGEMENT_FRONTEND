@@ -162,7 +162,7 @@ export function MediaUploader({ purpose, accept, onUploaded, label = "Upload" }:
             <div className="w-full max-w-xs h-1.5 rounded bg-slate-800 overflow-hidden">
               <div className="h-full bg-violet-500 transition-all" style={{ width: `${progress}%` }} />
             </div>
-            <button type="button" onClick={() => abortRef.current?.abort()} className="text-[11px] text-slate-400 hover:text-white">
+            <button type="button" onClick={() => abortRef.current?.abort()} className="text-[11px] text-slate-400 hover:text-foreground">
               Cancel
             </button>
           </>

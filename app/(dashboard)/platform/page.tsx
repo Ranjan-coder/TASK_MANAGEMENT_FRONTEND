@@ -11,7 +11,7 @@ import { ORG_CODE_RE } from "@/lib/auth/credentials";
 import { cn } from "@/lib/utils";
 import { STATUS_STYLE, describeAction, toggleWithDeps } from "@/components/platform/helpers";
 
-const input = "w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-500";
+const input = "w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-violet-500";
 const errMsg = (err: unknown, fallback: string) =>
   (err as { response?: { data?: { message?: string } } })?.response?.data?.message || fallback;
 
@@ -51,7 +51,7 @@ export default function PlatformPage() {
           <Globe className="h-5 w-5 text-violet-300" />
         </div>
         <div className="flex-1 min-w-[200px]">
-          <h1 className="text-2xl font-bold text-white">Organisations</h1>
+          <h1 className="text-2xl font-bold text-foreground">Organisations</h1>
           <p className="text-sm text-slate-400">Switch modules on for each organisation. You see usage counts, never their people or data.</p>
         </div>
         <button onClick={() => setCreating(true)} className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold">
@@ -91,7 +91,7 @@ export default function PlatformPage() {
         <ul className="divide-y divide-slate-800 border border-slate-800 rounded-xl text-sm">
           {(audit.data || []).slice(0, 15).map((a) => (
             <li key={a._id} className="px-4 py-2.5 flex flex-wrap gap-x-3 text-slate-300">
-              <span className="text-white">{describeAction(a.action, a.metadata, labels)}</span>
+              <span className="text-foreground">{describeAction(a.action, a.metadata, labels)}</span>
               <span className="text-slate-500">
                 {orgs.data?.find((o) => o._id === a.targetId)?.name || "—"} · {a.actor?.name || "system"} ·{" "}
                 {new Date(a.createdAt).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })}
@@ -112,7 +112,7 @@ function OrgCard({ org, labels }: { org: PlatformOrg; labels: Map<string, string
       <Link href={`/platform/${org._id}`} className="block rounded-2xl bg-slate-900 border border-slate-800 hover:border-violet-500/50 p-4 space-y-3 transition">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-white font-semibold truncate">{org.name}</p>
+            <p className="text-foreground font-semibold truncate">{org.name}</p>
             <p className="text-xs text-slate-500 font-mono">{org.slug}</p>
           </div>
           <span className={cn("px-2 py-0.5 rounded-full border text-[11px] capitalize", STATUS_STYLE[org.status])}>{org.status}</span>
@@ -173,8 +173,8 @@ function CreateOrg({ catalog, onClose }: { catalog: ModuleInfo[]; onClose: () =>
   return (
     <form onSubmit={submit} className="rounded-2xl bg-slate-900 border border-violet-500/40 p-5 space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-semibold text-white">New organisation</h2>
-        <button type="button" onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-white"><X className="h-5 w-5" /></button>
+        <h2 className="text-lg font-semibold text-foreground">New organisation</h2>
+        <button type="button" onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-foreground"><X className="h-5 w-5" /></button>
       </div>
       {error && <p role="alert" className="text-sm text-red-400 bg-red-500/10 border border-red-500/30 rounded-lg p-2.5">{error}</p>}
 
@@ -196,7 +196,7 @@ function CreateOrg({ catalog, onClose }: { catalog: ModuleInfo[]; onClose: () =>
             <label key={m.key} className={cn("flex gap-2 items-start rounded-lg border px-3 py-2 cursor-pointer", selected.has(m.key) ? "border-violet-500/50 bg-violet-600/10" : "border-slate-700")}>
               <input type="checkbox" className="mt-1 accent-violet-600" checked={selected.has(m.key)} onChange={(e) => setSelected((s) => toggleWithDeps(s, m, e.target.checked))} />
               <span className="text-sm">
-                <span className="text-white">{m.label}</span>
+                <span className="text-foreground">{m.label}</span>
                 <span className="block text-xs text-slate-400">{m.description}</span>
                 {m.requiresAll.length > 0 && <span className="block text-[11px] text-slate-500">Needs {m.requiresAll.map((k) => catalog.find((c) => c.key === k)?.label || k).join(", ")}</span>}
               </span>

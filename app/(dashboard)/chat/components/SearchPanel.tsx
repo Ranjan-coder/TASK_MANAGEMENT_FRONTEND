@@ -93,7 +93,7 @@ export function SearchPanel({ messages, myId, members, hasMore, loadOlder, onPic
           aria-label="Search this chat"
           className="flex-1 bg-transparent text-sm text-slate-100 placeholder:text-slate-500 focus:outline-none"
         />
-        <button onClick={onClose} aria-label="Close search" className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800">
+        <button onClick={onClose} aria-label="Close search" className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-foreground hover:bg-slate-800">
           <X className="h-4 w-4" />
         </button>
       </div>

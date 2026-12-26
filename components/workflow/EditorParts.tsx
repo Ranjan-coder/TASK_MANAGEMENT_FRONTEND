@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
  * handlers: those belong to each company, so `companyFields` is off there).
  */
 
-export const input = "w-full px-2.5 py-1.5 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 disabled:opacity-50";
+export const input = "w-full px-2.5 py-1.5 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-violet-500 disabled:opacity-50";
 export const small = "px-2 py-1 rounded-md border border-slate-700 text-xs text-slate-300 hover:border-slate-500 disabled:opacity-30";
 export const clone = <T,>(x: T): T => JSON.parse(JSON.stringify(x));
 export const LIMITS = { stages: 20, subs: 15, checklist: 10 };
@@ -52,12 +52,12 @@ export function StageCard({
   return (
     <section className={cn("rounded-2xl border bg-slate-900/70", open ? "border-violet-500/40" : "border-slate-800")}>
       <header className="flex items-center gap-2 px-4 py-3">
-        <button onClick={onToggle} className="text-slate-400 hover:text-white" aria-expanded={open} aria-label={open ? "Collapse" : "Expand"}>
+        <button onClick={onToggle} className="text-slate-400 hover:text-foreground" aria-expanded={open} aria-label={open ? "Collapse" : "Expand"}>
           {open ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
         </button>
         <span className="h-6 w-6 rounded-full bg-violet-600/30 text-violet-200 text-xs flex items-center justify-center font-semibold">{index + 1}</span>
         <button onClick={onToggle} className="flex-1 text-left min-w-0">
-          <p className="text-sm font-semibold text-white truncate">{stage.name}</p>
+          <p className="text-sm font-semibold text-foreground truncate">{stage.name}</p>
           <p className="text-[11px] text-slate-500 truncate">
             {subs.length ? `${subs.length} sub-stage(s) · ${stage.subOrder === "any" ? "any order" : "in order"}` : "No sub-stages"}
             {stage.durationDays ? ` · ${stage.durationDays} days` : ""}

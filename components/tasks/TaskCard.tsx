@@ -21,7 +21,7 @@ export function TaskCard({ task }: TaskCardProps) {
 
   return (
     <Link href={`/tasks/${task._id}`}>
-      <Card className="hover:shadow-md transition-shadow cursor-pointer border-slate-200 dark:border-slate-800">
+      <Card className="hover:shadow-md transition-shadow cursor-pointer border-slate-800">
         <CardContent className="p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <Badge variant={priorityColors[task.priority] || "secondary"} className="capitalize text-[10px]">
@@ -30,17 +30,17 @@ export function TaskCard({ task }: TaskCardProps) {
             <span className="text-[11px] text-slate-400 font-mono">#{task._id.slice(-4)}</span>
           </div>
 
-          <h4 className="font-semibold text-sm line-clamp-2 text-slate-900 dark:text-slate-100">
+          <h4 className="font-semibold text-sm line-clamp-2 text-slate-100">
             {task.title}
           </h4>
 
           {task.description && (
-            <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2">
+            <p className="text-xs text-slate-400 line-clamp-2">
               {task.description.replace(/<[^>]*>?/gm, "")}
             </p>
           )}
 
-          <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500">
+          <div className="flex items-center justify-between pt-2 border-t border-slate-800 text-xs text-slate-500">
             <div className="flex items-center gap-1">
               <Calendar className="h-3.5 w-3.5" />
               <span>{formatDate(task.dueDate)}</span>
@@ -59,7 +59,7 @@ export function TaskCard({ task }: TaskCardProps) {
                   <div
                     key={assignee._id}
                     title={assignee.name}
-                    className="inline-block h-5 w-5 rounded-full bg-blue-500 ring-2 ring-white dark:ring-slate-900 text-[9px] font-bold text-white flex items-center justify-center"
+                    className="inline-block h-5 w-5 rounded-full bg-blue-500 ring-2 ring-slate-900 text-[9px] font-bold text-white flex items-center justify-center"
                   >
                     {assignee.name?.[0] || "U"}
                   </div>

@@ -83,15 +83,15 @@ export function QuickReplyButton({
         // (screen height minus top bar + chat header + input), scrolling inside if needed.
         <div className="absolute bottom-10 left-0 z-40 w-80 max-w-[85vw] max-h-[min(28rem,calc(100dvh-15rem))] flex flex-col rounded-xl border border-slate-700 bg-slate-900 shadow-2xl">
           <div className="shrink-0 flex items-center justify-between px-3 py-2 border-b border-slate-800">
-            <p className="text-xs font-semibold text-white">Quick replies</p>
+            <p className="text-xs font-semibold text-foreground">Quick replies</p>
             <button type="button" onClick={() => { setAdding((v) => !v); setText(currentText()); }} className="inline-flex items-center gap-1 text-[11px] text-violet-300 hover:underline">
               {adding ? <X className="h-3 w-3" /> : <Plus className="h-3 w-3" />} {adding ? "Cancel" : "New"}
             </button>
           </div>
           {adding ? (
             <div className="p-3 space-y-2 overflow-y-auto">
-              <input autoFocus value={title} onChange={(e) => setTitle(e.target.value.slice(0, 60))} placeholder="Name, e.g. Site visit" className="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs" />
-              <textarea value={text} onChange={(e) => setText(e.target.value.slice(0, 1000))} rows={3} placeholder="Hi {customer}, …" className="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs" />
+              <input autoFocus value={title} onChange={(e) => setTitle(e.target.value.slice(0, 60))} placeholder="Name, e.g. Site visit" className="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-foreground text-xs" />
+              <textarea value={text} onChange={(e) => setText(e.target.value.slice(0, 1000))} rows={3} placeholder="Hi {customer}, …" className="w-full px-2 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-foreground text-xs" />
               <p className="text-[10px] text-slate-500">{"{customer}"} and {"{designer}"} are filled in with first names.</p>
               <button type="button" disabled={!title.trim() || !text.trim()} onClick={save} className="w-full py-1.5 rounded-lg bg-violet-600 text-white text-xs disabled:opacity-40">Save</button>
             </div>
@@ -111,7 +111,7 @@ export function QuickReplyButton({
                     }}
                     className="flex-1 text-left px-2 py-1.5 rounded-lg hover:bg-slate-800"
                   >
-                    <span className="block text-xs text-white">
+                    <span className="block text-xs text-foreground">
                       {r.title} {r.shared && <span className="text-[10px] text-slate-500">· team</span>}
                     </span>
                     <span className="block text-[11px] text-slate-400 line-clamp-2">{fill(r.text)}</span>

@@ -60,7 +60,7 @@ export function NotesTab({ vaultKey }: { vaultKey: CryptoKey }) {
             <li key={n._id}>
               <button onClick={() => setOpenId(n._id)} className={cn("w-full text-left rounded-2xl border p-4 h-40 overflow-hidden hover:border-violet-500/50 transition", NOTE_COLORS[n.color])}>
                 <span className="flex items-start justify-between gap-2">
-                  <span className="font-semibold text-white truncate">{n.broken ? "Can't open this note" : n.title || "Untitled"}</span>
+                  <span className="font-semibold text-foreground truncate">{n.broken ? "Can't open this note" : n.title || "Untitled"}</span>
                   {n.pinned && <Pin className="h-3.5 w-3.5 text-amber-300 shrink-0" />}
                 </span>
                 <span className="block text-sm text-slate-300 mt-1 line-clamp-4 whitespace-pre-line">{n.body}</span>
@@ -152,7 +152,7 @@ function NoteEditor({ note, saving, onSave, onDelete, onClose }: { note: Note; s
             </button>
           </div>
         </div>
-        <input value={title} onChange={change(setTitle)} placeholder="Title" maxLength={200} className="w-full bg-transparent text-xl font-semibold text-white placeholder-slate-600 focus:outline-none" autoFocus={!note.title} />
+        <input value={title} onChange={change(setTitle)} placeholder="Title" maxLength={200} className="w-full bg-transparent text-xl font-semibold text-foreground placeholder-slate-600 focus:outline-none" autoFocus={!note.title} />
         <textarea value={body} onChange={change(setBody)} placeholder="Write something…" rows={16} maxLength={60000} className="w-full bg-transparent text-sm text-slate-200 placeholder-slate-600 focus:outline-none resize-y leading-relaxed" />
         <input value={tags} onChange={change(setTags)} placeholder="Tags, separated by commas" className={input} />
         <div className="flex gap-1.5" role="radiogroup" aria-label="Colour">

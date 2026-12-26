@@ -45,7 +45,7 @@ export function ModuleMembers() {
               onClick={() => setKey(m.key)}
               className={cn("w-full text-left rounded-xl border px-3 py-2", selected?.key === m.key ? "border-violet-500/50 bg-violet-600/15" : "border-slate-800 hover:border-slate-600")}
             >
-              <span className="block text-sm text-white">{m.label}</span>
+              <span className="block text-sm text-foreground">{m.label}</span>
               <span className={cn("block text-[11px]", m.seatLimit != null && (m.seatsUsed ?? 0) >= m.seatLimit ? "text-amber-300" : "text-slate-500")}>{seatLabel(m)}</span>
             </button>
           </li>
@@ -83,12 +83,12 @@ function EveryoneModules({ rows, onChanged }: { rows: OrgModuleRow[]; onChanged:
   });
   return (
     <section className="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-2">
-      <h3 className="text-sm font-semibold text-white">For everyone on your team</h3>
+      <h3 className="text-sm font-semibold text-foreground">For everyone on your team</h3>
       <ul className="space-y-2">
         {rows.map((m) => (
           <li key={m.key} className="flex flex-wrap items-center gap-3">
             <span className="flex-1 min-w-[200px]">
-              <span className="text-sm text-white">{m.label}</span>
+              <span className="text-sm text-foreground">{m.label}</span>
               <span className="block text-xs text-slate-500">{m.description}</span>
             </span>
             {m.customerOptIn && (
@@ -134,14 +134,14 @@ function Members({ module: m, people, onSaved }: { module: OrgModuleRow; people:
   return (
     <section className="rounded-2xl bg-slate-900 border border-slate-800 p-4 space-y-3">
       <div>
-        <h3 className="text-white font-semibold">{m.label}</h3>
+        <h3 className="text-foreground font-semibold">{m.label}</h3>
         <p className="text-xs text-slate-400">{m.description}</p>
         {m.requiresAll.length > 0 && <p className="text-[11px] text-slate-500 mt-1">Giving it also gives what it needs; taking it away also removes what depends on it.</p>}
       </div>
       <label className="relative block">
         <span className="sr-only">Search people</span>
         <Search className="h-4 w-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
-        <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search people" className="w-full pl-9 pr-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" />
+        <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search people" className="w-full pl-9 pr-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-violet-500" />
       </label>
       <ul className="max-h-[420px] overflow-y-auto divide-y divide-slate-800 border border-slate-800 rounded-xl">
         {shown.map((u) => {
@@ -164,7 +164,7 @@ function Members({ module: m, people, onSaved }: { module: OrgModuleRow; people:
                   }
                 />
                 <span className="flex-1 min-w-0">
-                  <span className="text-white block truncate">{u.name}</span>
+                  <span className="text-foreground block truncate">{u.name}</span>
                   <span className="text-[11px] text-slate-500">
                     {ROLE_LABELS[u.role]}
                     {holdsAll(u) && !locked && " · has every module"}

@@ -153,8 +153,8 @@ function RatingDialog({ conversationId, onClose }: { conversationId: string; onC
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
       <div role="dialog" aria-modal="true" aria-labelledby="rating-title" className="w-full max-w-sm bg-slate-900 rounded-2xl border border-slate-700 shadow-2xl">
         <div className="flex items-center justify-between px-5 py-3 border-b border-slate-800">
-          <h2 id="rating-title" className="text-base font-semibold text-white">Rate {name}</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-white">
+          <h2 id="rating-title" className="text-base font-semibold text-foreground">Rate {name}</h2>
+          <button type="button" onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-foreground">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -199,7 +199,7 @@ function RatingDialog({ conversationId, onClose }: { conversationId: string; onC
               onChange={(e) => setComment(e.target.value.slice(0, 1000))}
               rows={3}
               placeholder="Anything you'd like to add? (optional)"
-              className="w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500"
+              className="w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500"
             />
             <p className="text-[11px] text-slate-500">Your designer sees only an overall average, never your individual rating.</p>
             <button type="button" onClick={save} disabled={!stars || saving} className="w-full py-2 rounded-lg bg-violet-600 text-white text-sm font-medium hover:bg-violet-500 disabled:opacity-40">

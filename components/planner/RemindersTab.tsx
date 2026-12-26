@@ -74,7 +74,7 @@ export function RemindersTab({ vaultKey }: { vaultKey: CryptoKey }) {
                   key={d}
                   aria-pressed={days.includes(i)}
                   onClick={() => setDays((s) => (s.includes(i) ? s.filter((x) => x !== i) : [...s, i]))}
-                  className={cn("px-2 py-1 rounded-md text-xs border", days.includes(i) ? "bg-violet-600/30 border-violet-500 text-white" : "border-slate-700 text-slate-400")}
+                  className={cn("px-2 py-1 rounded-md text-xs border", days.includes(i) ? "bg-violet-600/30 border-violet-500 text-foreground" : "border-slate-700 text-slate-400")}
                 >
                   {d}
                 </button>
@@ -101,7 +101,7 @@ export function RemindersTab({ vaultKey }: { vaultKey: CryptoKey }) {
                 {groups[k].map((r) => (
                   <li key={r._id} className="flex flex-wrap items-center gap-2 px-3 py-2">
                     <span className="flex-1 min-w-[160px]">
-                      <span className="text-sm text-white block">{r.broken ? "Can't open this reminder" : r.text}</span>
+                      <span className="text-sm text-foreground block">{r.broken ? "Can't open this reminder" : r.text}</span>
                       <span className="text-[11px] text-slate-500 inline-flex items-center gap-1">
                         {fmtWhen(r.nextAt)}
                         {r.recurrence?.freq && r.recurrence.freq !== "none" && (
@@ -129,7 +129,7 @@ export function RemindersTab({ vaultKey }: { vaultKey: CryptoKey }) {
       )}
 
       <div>
-        <button onClick={() => setShowDone((s) => !s)} className="text-xs text-slate-400 hover:text-white">
+        <button onClick={() => setShowDone((s) => !s)} className="text-xs text-slate-400 hover:text-foreground">
           {showDone ? "Hide done" : "Show done"}
         </button>
         {showDone && (

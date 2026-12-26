@@ -52,7 +52,7 @@ export default function ResetPasswordPage() {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
             </svg>
           </div>
-          <h1 className="text-2xl font-bold text-white">Reset Password</h1>
+          <h1 className="text-2xl font-bold text-foreground">Reset Password</h1>
           <p className="text-slate-400 mt-1 text-sm">Enter your new password below</p>
         </div>
 
@@ -63,7 +63,7 @@ export default function ResetPasswordPage() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
             </div>
-            <h2 className="text-white font-semibold text-lg mb-2">Password Reset!</h2>
+            <h2 className="text-foreground font-semibold text-lg mb-2">Password Reset!</h2>
             <p className="text-slate-400 text-sm">Redirecting to login...</p>
           </div>
         ) : (
@@ -80,7 +80,7 @@ export default function ResetPasswordPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Min 8 chars, 1 uppercase, 1 number"
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-700/50 border border-slate-600 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500 transition"
+                className="w-full px-4 py-2.5 rounded-xl bg-slate-700/50 border border-slate-600 text-foreground placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500 transition"
               />
             </div>
             <div>
@@ -92,7 +92,7 @@ export default function ResetPasswordPage() {
                 value={confirm}
                 onChange={(e) => setConfirm(e.target.value)}
                 placeholder="Re-enter new password"
-                className="w-full px-4 py-2.5 rounded-xl bg-slate-700/50 border border-slate-600 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500 transition"
+                className="w-full px-4 py-2.5 rounded-xl bg-slate-700/50 border border-slate-600 text-foreground placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500 transition"
               />
             </div>
             <button

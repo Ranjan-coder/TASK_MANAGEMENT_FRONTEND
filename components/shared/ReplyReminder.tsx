@@ -120,12 +120,12 @@ export function ReplyReminderPopup() {
             <AlarmClock className="h-5 w-5 text-amber-300" />
           </div>
           <div className="min-w-0">
-            <h2 id="reply-reminder-title" className="text-base font-semibold text-white">
+            <h2 id="reply-reminder-title" className="text-base font-semibold text-foreground">
               {current.customerName} is waiting for a reply
             </h2>
             <p id="reply-reminder-body" className="mt-1 text-sm text-slate-300">
               No reply for <strong className="text-amber-200">{minutesNow} working minutes</strong> in{" "}
-              <span className="text-white">{current.projectName}</span>.
+              <span className="text-foreground">{current.projectName}</span>.
               {current.escalated ? " This has been escalated to the admin team." : " Please reply now."}
             </p>
           </div>

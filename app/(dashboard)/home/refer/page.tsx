@@ -41,7 +41,7 @@ export default function ReferPage() {
 
   return (
     <div className="max-w-2xl mx-auto space-y-6 pb-6">
-      <Link href="/home" className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-white">
+      <Link href="/home" className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-foreground">
         <ArrowLeft className="h-4 w-4" /> Home
       </Link>
       {isLoading || !data ? (
@@ -52,7 +52,7 @@ export default function ReferPage() {
         <>
           <section className="rounded-2xl bg-gradient-to-br from-violet-600/25 to-slate-900 border border-violet-500/30 p-5 space-y-3">
             <Gift className="h-7 w-7 text-amber-300" aria-hidden />
-            <h1 className="text-2xl font-bold text-white">Refer a friend</h1>
+            <h1 className="text-2xl font-bold text-foreground">Refer a friend</h1>
             <p className="text-sm text-slate-200">
               You get <strong>{data.referrerReward}</strong>. Your friend gets <strong>{data.friendReward}</strong>.
             </p>
@@ -60,7 +60,7 @@ export default function ReferPage() {
               <p className="text-sm text-amber-200">Verify your mobile number to get your referral code.</p>
             ) : (
               <>
-                <button type="button" onClick={() => navigator.clipboard?.writeText(data.code!).then(() => toast.success("Code copied"))} className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-950/70 border border-slate-700 text-white font-mono text-lg tracking-wider">
+                <button type="button" onClick={() => navigator.clipboard?.writeText(data.code!).then(() => toast.success("Code copied"))} className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-950/70 border border-slate-700 text-foreground font-mono text-lg tracking-wider">
                   {data.code} <Copy className="h-4 w-4 text-slate-400" />
                 </button>
                 <div className="flex flex-wrap gap-2">
@@ -87,7 +87,7 @@ export default function ReferPage() {
               <ul className="divide-y divide-slate-800 border border-slate-800 rounded-xl">
                 {data.referrals.map((r) => (
                   <li key={r._id} className="flex items-center justify-between gap-2 px-4 py-3 text-sm">
-                    <span className="text-white">{r.friend} <span className="text-xs text-slate-500">· {new Date(r.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</span></span>
+                    <span className="text-foreground">{r.friend} <span className="text-xs text-slate-500">· {new Date(r.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}</span></span>
                     <span className={cn("px-2 py-0.5 rounded-full border text-[11px]", STATUS[r.status].style)}>{STATUS[r.status].label}</span>
                   </li>
                 ))}

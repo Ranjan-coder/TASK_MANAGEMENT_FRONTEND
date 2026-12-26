@@ -76,7 +76,7 @@ const toInput = (c: AdminCampaign): CampaignInput => ({
 });
 
 const inputClass =
-  "w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500";
+  "w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500";
 const labelClass = "block text-xs font-medium text-slate-300 mb-1";
 
 // ── Page ──────────────────────────────────────────────────────────────────────
@@ -103,7 +103,7 @@ export default function CampaignsAdminPage() {
     <div className="max-w-6xl mx-auto space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-white">Campaigns &amp; offers</h1>
+          <h1 className="text-2xl font-bold text-foreground">Campaigns &amp; offers</h1>
           <p className="text-sm text-slate-400">What customers see on their Home page. Published items go live on their start date.</p>
         </div>
         <button
@@ -118,7 +118,7 @@ export default function CampaignsAdminPage() {
         <div className="h-40 rounded-2xl bg-slate-900 border border-slate-800 animate-pulse" />
       ) : !campaigns || campaigns.length === 0 ? (
         <div className="p-8 rounded-2xl border border-dashed border-slate-700 text-center space-y-2">
-          <p className="text-white font-semibold">No campaigns yet</p>
+          <p className="text-foreground font-semibold">No campaigns yet</p>
           <p className="text-sm text-slate-400">Create your first offer, video or poster for customers.</p>
         </div>
       ) : (
@@ -142,7 +142,7 @@ export default function CampaignsAdminPage() {
                     <span className="text-[11px] text-slate-500 capitalize">{c.kind === "image" ? "Image / poster" : c.kind}</span>
                     <span className="text-[11px] text-slate-500">Priority {c.priority}</span>
                   </div>
-                  <p className="font-semibold text-white truncate">{c.title}</p>
+                  <p className="font-semibold text-foreground truncate">{c.title}</p>
                   <p className="text-xs text-slate-400">
                     {fmtDate(c.startAt)} → {fmtDate(c.endAt)}
                     {c.targetCities.length > 0 && ` · ${c.targetCities.join(", ")}`}
@@ -187,7 +187,7 @@ export default function CampaignsAdminPage() {
       {confirmDelete && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70" role="dialog" aria-modal="true">
           <div className="w-full max-w-sm rounded-2xl bg-slate-900 border border-slate-700 p-5 space-y-4">
-            <p className="text-white font-semibold">Delete “{confirmDelete.title}”?</p>
+            <p className="text-foreground font-semibold">Delete “{confirmDelete.title}”?</p>
             <p className="text-sm text-slate-400">Its media and statistics are removed. To just hide it, edit it and set the status to Archived.</p>
             <div className="flex justify-end gap-2">
               <button onClick={() => setConfirmDelete(null)} className="px-3 py-1.5 rounded-lg text-sm text-slate-300 hover:bg-slate-800">Cancel</button>
@@ -250,8 +250,8 @@ function CampaignEditor({ id, initial, onClose, onSaved }: { id: string | null; 
         className="w-full max-w-5xl max-h-full sm:max-h-[92vh] overflow-y-auto bg-slate-900 sm:rounded-2xl border border-slate-700 shadow-2xl"
       >
         <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-3 border-b border-slate-800 bg-slate-900">
-          <h2 id="campaign-editor-title" className="text-lg font-semibold text-white">{id ? "Edit campaign" : "New campaign"}</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-white"><X className="h-5 w-5" /></button>
+          <h2 id="campaign-editor-title" className="text-lg font-semibold text-foreground">{id ? "Edit campaign" : "New campaign"}</h2>
+          <button type="button" onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-foreground"><X className="h-5 w-5" /></button>
         </div>
 
         <div className="grid gap-6 p-5 lg:grid-cols-[1fr_380px]">
@@ -395,10 +395,10 @@ function LeadsDrawer({ campaign, onClose }: { campaign: AdminCampaign; onClose: 
       <div className="w-full max-w-md h-full overflow-y-auto bg-slate-900 border-l border-slate-700 p-5 space-y-4">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 id="leads-title" className="text-lg font-semibold text-white">Consultation requests</h2>
+            <h2 id="leads-title" className="text-lg font-semibold text-foreground">Consultation requests</h2>
             <p className="text-xs text-slate-400">{campaign.title}</p>
           </div>
-          <button onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-white"><X className="h-5 w-5" /></button>
+          <button onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-foreground"><X className="h-5 w-5" /></button>
         </div>
         {isLoading ? (
           <div className="h-24 rounded-xl bg-slate-800 animate-pulse" />
@@ -408,7 +408,7 @@ function LeadsDrawer({ campaign, onClose }: { campaign: AdminCampaign; onClose: 
           <ul className="space-y-2.5">
             {leads.map((l) => (
               <li key={l._id} className="p-3 rounded-xl border border-slate-800 bg-slate-950/50 space-y-1">
-                <p className="text-sm font-semibold text-white">{l.customer?.name ?? "Deleted account"}</p>
+                <p className="text-sm font-semibold text-foreground">{l.customer?.name ?? "Deleted account"}</p>
                 {l.customer?.phone && <p className="text-xs text-slate-300 select-all">{l.customer.phone}</p>}
                 {l.customer?.email && <p className="text-xs text-slate-400 select-all">{l.customer.email}</p>}
                 {l.message && <p className="text-xs text-slate-300 whitespace-pre-line">“{l.message}”</p>}

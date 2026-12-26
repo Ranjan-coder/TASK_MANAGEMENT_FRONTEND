@@ -69,7 +69,7 @@ export default function CustomerHomePage() {
   return (
     <div className="max-w-5xl mx-auto space-y-10 pb-6">
       <section className="space-y-1.5">
-        <h1 className="text-2xl md:text-3xl font-bold text-white tracking-tight">
+        <h1 className="text-2xl md:text-3xl font-bold text-foreground tracking-tight">
           {greeting()}, {firstName}
         </h1>
         <p className="text-slate-400">Ideas, offers and your projects with <OrgName fallback="your designers" />.</p>
@@ -98,7 +98,7 @@ export default function CustomerHomePage() {
                 <li key={o._id} className="flex flex-col rounded-2xl bg-gradient-to-br from-violet-600/20 to-slate-900 border border-violet-500/25 p-4 gap-2">
                   <div className="flex flex-wrap items-center gap-2">
                     {o.offer?.badge && (
-                      <span className="px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 text-xs font-bold">{o.offer.badge}</span>
+                      <span className="theme-static px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 text-xs font-bold">{o.offer.badge}</span>
                     )}
                     {ends && (
                       <span className="inline-flex items-center gap-1 text-xs text-amber-200">
@@ -106,7 +106,7 @@ export default function CustomerHomePage() {
                       </span>
                     )}
                   </div>
-                  <h3 className="font-semibold text-white">{o.title}</h3>
+                  <h3 className="font-semibold text-foreground">{o.title}</h3>
                   {o.description && <p className="text-sm text-slate-300 line-clamp-3 whitespace-pre-line">{o.description}</p>}
                   {o.offer?.terms && <p className="text-[11px] text-slate-500">{o.offer.terms}</p>}
                   {o.cta.type === "consultation" && hasModule(user, "leads") && (
@@ -138,7 +138,7 @@ export default function CustomerHomePage() {
               <IndianRupee className="h-5 w-5" />
             </span>
             <span className="flex-1 min-w-0">
-              <span className="block font-semibold text-white">Payments</span>
+              <span className="block font-semibold text-foreground">Payments</span>
               <span className={cn("block text-xs truncate", nextPayment?.overdue ? "text-rose-200" : "text-slate-400")}>
                 {nextPayment
                   ? nextPayment.status === "verifying"
@@ -167,7 +167,7 @@ export default function CustomerHomePage() {
                     <MessageSquare className="h-5 w-5" />
                   </span>
                   <span className="flex-1 min-w-0">
-                    <span className="block font-semibold text-white truncate">{p.name || "Project chat"}</span>
+                    <span className="block font-semibold text-foreground truncate">{p.name || "Project chat"}</span>
                     <span className="block text-xs text-slate-400">{p.members.length} people in this chat</span>
                   </span>
                   <ChevronRight className="h-4 w-4 text-slate-500" />
@@ -181,7 +181,7 @@ export default function CustomerHomePage() {
               <Clock className="h-5 w-5" />
             </span>
             <div className="space-y-1">
-              <p className="font-semibold text-white">No project chat yet</p>
+              <p className="font-semibold text-foreground">No project chat yet</p>
               <p className="text-sm text-slate-400">
                 Once your consultation is booked, <OrgName fallback="your designers" /> will add you to a project chat with your designer. You&apos;ll get a notification when it&apos;s ready.
               </p>
@@ -204,7 +204,7 @@ export default function CustomerHomePage() {
                   <img src={sizedImage(w.images[0].url, 480)} loading="lazy" decoding="async" alt={w.name} className="aspect-[4/3] w-full rounded-xl object-cover" />
                 ) : null}
                 <Link href={`/home/catalog/${w.slug}`} className="block group">
-                  <span className="block font-semibold text-white group-hover:text-violet-200">{w.name}</span>
+                  <span className="block font-semibold text-foreground group-hover:text-violet-200">{w.name}</span>
                   <span className="block text-xs text-slate-400">
                     {w.category}
                     {w.location && (
@@ -242,7 +242,7 @@ export default function CustomerHomePage() {
                     <img src={sizedImage(t.photo.url, 36)} loading="lazy" decoding="async" alt="" className="h-9 w-9 rounded-full object-cover" />
                   )}
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold text-white truncate">{t.customerName}</p>
+                    <p className="text-sm font-semibold text-foreground truncate">{t.customerName}</p>
                     <p className="text-[11px] text-slate-400 truncate">{[t.projectType, t.location].filter(Boolean).join(" · ")}</p>
                   </div>
                   {t.portfolioSlug && (
@@ -261,7 +261,7 @@ export default function CustomerHomePage() {
       <Link href="/home/refer" className="flex items-center gap-3 p-4 rounded-2xl bg-gradient-to-r from-amber-500/10 to-violet-600/10 border border-amber-500/25 hover:border-amber-400/50 transition">
         <Gift className="h-6 w-6 text-amber-300 shrink-0" aria-hidden />
         <span className="flex-1">
-          <span className="block font-semibold text-white">Refer a friend</span>
+          <span className="block font-semibold text-foreground">Refer a friend</span>
           <span className="block text-xs text-slate-300">Share your code — you both get a reward when their project starts.</span>
         </span>
         <ChevronRight className="h-4 w-4 text-slate-500" />
@@ -321,7 +321,7 @@ export default function CustomerHomePage() {
             <Sparkles className="h-5 w-5" />
           </span>
           <div className="space-y-1">
-            <p className="font-semibold text-white">New offers are on the way</p>
+            <p className="font-semibold text-foreground">New offers are on the way</p>
             <p className="text-sm text-slate-400">Kitchen, wardrobe and full-home offers will appear here soon.</p>
           </div>
         </div>

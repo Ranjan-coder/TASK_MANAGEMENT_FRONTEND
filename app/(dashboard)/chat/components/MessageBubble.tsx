@@ -301,7 +301,7 @@ export function MessageBubble({
                 aria-expanded={menuOpen}
                 className={cn(
                   // Just outside the bubble, at its end: never covers the text
-                  "absolute top-1/2 -translate-y-1/2 z-10 h-7 w-7 rounded-full flex items-center justify-center text-slate-300 hover:text-white transition-opacity border border-slate-700",
+                  "absolute top-1/2 -translate-y-1/2 z-10 h-7 w-7 rounded-full flex items-center justify-center text-slate-300 hover:text-foreground transition-opacity border border-slate-700",
                   isMine ? "right-full mr-1.5" : "left-full ml-1.5",
                   "bg-slate-800 hover:bg-slate-700",
                   menuOpen
@@ -340,7 +340,7 @@ export function MessageBubble({
                     if (e.key === "Escape") setEditing(false);
                   }}
                   rows={2}
-                  className="w-full bg-slate-700/60 border border-violet-500/40 rounded-xl px-3 py-2 text-sm text-white resize-none focus:outline-none focus:ring-1 focus:ring-violet-500/40"
+                  className="w-full bg-slate-700/60 border border-violet-500/40 rounded-xl px-3 py-2 text-sm text-foreground resize-none focus:outline-none focus:ring-1 focus:ring-violet-500/40"
                 />
                 <div className="flex gap-2">
                   <button

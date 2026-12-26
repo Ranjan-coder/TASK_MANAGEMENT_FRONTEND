@@ -24,17 +24,17 @@ export function KanbanBoard({ tasks }: KanbanBoardProps) {
         return (
           <div
             key={column.id}
-            className="bg-slate-50 dark:bg-slate-900/50 rounded-xl p-4 border border-slate-200 dark:border-slate-800 flex flex-col space-y-4 min-h-[500px]"
+            className="bg-slate-900/50 rounded-xl p-4 border border-slate-800 flex flex-col space-y-4 min-h-[500px]"
           >
             {/* Column Header */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className={`h-2.5 w-2.5 rounded-full ${column.dotColor}`} />
-                <h3 className="font-semibold text-sm text-slate-800 dark:text-slate-200">
+                <h3 className="font-semibold text-sm text-slate-200">
                   {column.label}
                 </h3>
               </div>
-              <span className="text-xs font-semibold px-2 py-0.5 bg-white dark:bg-slate-800 rounded-full border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400">
+              <span className="text-xs font-semibold px-2 py-0.5 bg-slate-800 rounded-full border border-slate-700 text-slate-400">
                 {columnTasks.length}
               </span>
             </div>
@@ -46,7 +46,7 @@ export function KanbanBoard({ tasks }: KanbanBoardProps) {
               ))}
 
               {columnTasks.length === 0 && (
-                <div className="h-32 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-lg flex items-center justify-center text-xs text-slate-400">
+                <div className="h-32 border-2 border-dashed border-slate-800 rounded-lg flex items-center justify-center text-xs text-slate-400">
                   No tasks
                 </div>
               )}

@@ -117,7 +117,7 @@ export default function UsersPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">User Management</h1>
+          <h1 className="text-2xl font-bold text-foreground">User Management</h1>
           <p className="text-slate-400 text-sm mt-0.5">
             {data?.meta?.total ?? 0} staff
             {canOpenPage(currentUser, "/admin/customers") && (
@@ -288,7 +288,7 @@ export default function UsersPage() {
       {showCreateModal && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
           <div className="bg-slate-800 border border-slate-700 rounded-2xl w-full max-w-lg p-6 shadow-2xl max-h-[calc(100dvh-2rem)] overflow-y-auto">
-            <h2 className="text-white font-bold text-lg mb-5">Create New User</h2>
+            <h2 className="text-foreground font-bold text-lg mb-5">Create New User</h2>
             {createError && <div className="mb-4 p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-sm">{createError}</div>}
             <div className="space-y-4">
               {(["name", "email", "password"] as const).map((field) => (
@@ -300,7 +300,7 @@ export default function UsersPage() {
                     required
                     value={createForm[field]}
                     onChange={(e) => setCreateForm((f) => ({ ...f, [field]: e.target.value }))}
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-700/50 border border-slate-600 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500 transition"
+                    className="w-full px-4 py-2.5 rounded-xl bg-slate-700/50 border border-slate-600 text-foreground placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500 transition"
                   />
                 </div>
               ))}
@@ -322,7 +322,7 @@ export default function UsersPage() {
                     // Customers have no department, designation or manager
                     setCreateForm((f) => ({ ...f, role, ...(role === "customer" && { departmentId: null, designationId: null, reportsTo: null }) }));
                   }}
-                  className="w-full px-3 py-2.5 rounded-xl bg-slate-700/50 border border-slate-600 text-white focus:outline-none focus:ring-2 focus:ring-violet-500"
+                  className="w-full px-3 py-2.5 rounded-xl bg-slate-700/50 border border-slate-600 text-foreground focus:outline-none focus:ring-2 focus:ring-violet-500"
                 >
                   {creatableRoles.map((r) => (
                     <option key={r} value={r}>{ROLE_LABELS[r]}</option>
@@ -344,7 +344,7 @@ export default function UsersPage() {
                     value={createForm.referralCode ?? ""}
                     onChange={(e) => setCreateForm((f) => ({ ...f, referralCode: e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, "") }))}
                     placeholder="e.g. BON-AB12CD"
-                    className="w-full px-4 py-2.5 rounded-xl bg-slate-700/50 border border-slate-600 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500 transition"
+                    className="w-full px-4 py-2.5 rounded-xl bg-slate-700/50 border border-slate-600 text-foreground placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500 transition"
                   />
                   <p className="text-xs text-slate-500 mt-1.5">The code of the customer who referred them, if they gave one.</p>
                 </div>

@@ -54,8 +54,8 @@ export function FilesPanel({ conversationId, crypto, onJump, onClose }: { conver
   return (
     <aside className="h-full flex flex-col bg-slate-950 border-l border-slate-800" aria-label="Shared files">
       <div className="h-14 px-4 flex items-center justify-between border-b border-slate-800 shrink-0">
-        <p className="text-sm font-semibold text-white">Shared in this chat</p>
-        <button onClick={onClose} aria-label="Close" className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800">
+        <p className="text-sm font-semibold text-foreground">Shared in this chat</p>
+        <button onClick={onClose} aria-label="Close" className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-foreground hover:bg-slate-800">
           <X className="h-4 w-4" />
         </button>
       </div>

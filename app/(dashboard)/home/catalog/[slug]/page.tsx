@@ -25,7 +25,7 @@ export default function CatalogItemPage() {
   if (isError || !item) {
     return (
       <div className="max-w-md mx-auto text-center space-y-3 py-16">
-        <p className="text-white font-semibold">This item isn&apos;t available any more.</p>
+        <p className="text-foreground font-semibold">This item isn&apos;t available any more.</p>
         <Link href="/home" className="text-violet-400 hover:text-violet-300 text-sm">Back to Home</Link>
       </div>
     );
@@ -36,7 +36,7 @@ export default function CatalogItemPage() {
 
   return (
     <div className="max-w-4xl mx-auto space-y-6 pb-6">
-      <Link href="/home" className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-white">
+      <Link href="/home" className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-foreground">
         <ArrowLeft className="h-4 w-4" /> Back
       </Link>
 
@@ -84,7 +84,7 @@ export default function CatalogItemPage() {
                 <MapPin className="h-3 w-3" /> {item.location}
               </p>
             )}
-            <h1 className="text-2xl font-bold text-white">{item.name}</h1>
+            <h1 className="text-2xl font-bold text-foreground">{item.name}</h1>
             {price && <p className="text-lg font-semibold text-emerald-400">{price}</p>}
           </div>
           {item.summary && <p className="text-slate-300">{item.summary}</p>}

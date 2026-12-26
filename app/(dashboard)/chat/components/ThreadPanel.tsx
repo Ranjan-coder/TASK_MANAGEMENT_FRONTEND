@@ -95,13 +95,13 @@ export function ThreadPanel({ conversationId, rootId, onClose, decrypt, onSend, 
     <aside className="h-full flex flex-col bg-slate-950 border-l border-slate-800" aria-label="Thread">
       <div className="h-14 px-4 flex items-center justify-between border-b border-slate-800 shrink-0">
         <div>
-          <p className="text-sm font-semibold text-white">Thread</p>
+          <p className="text-sm font-semibold text-foreground">Thread</p>
           <p className="text-[11px] text-slate-500">
             {replies.length} {replies.length === 1 ? "reply" : "replies"}
             {hasMore ? "+" : ""}
           </p>
         </div>
-        <button onClick={onClose} aria-label="Close thread" className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800">
+        <button onClick={onClose} aria-label="Close thread" className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-foreground hover:bg-slate-800">
           <X className="h-4 w-4" />
         </button>
       </div>

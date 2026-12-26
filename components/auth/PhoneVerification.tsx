@@ -98,15 +98,15 @@ export function PhoneVerification({ step, onVerified, onCancel }: Props) {
           sendCode(phone);
         }}
       >
-        <p className="text-sm text-slate-600 dark:text-slate-400">
+        <p className="text-sm text-slate-400">
           Add your mobile number. We&apos;ll send a 6-digit code to verify it.
         </p>
         <div className="space-y-1">
-          <label htmlFor="verify-phone" className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <label htmlFor="verify-phone" className="text-xs font-semibold text-slate-300">
             Mobile number
           </label>
           <div className="flex gap-2">
-            <span className="flex items-center px-3 rounded-lg border border-slate-200 dark:border-slate-800 text-sm text-slate-500">
+            <span className="flex items-center px-3 rounded-lg border border-slate-800 text-sm text-slate-500">
               +91
             </span>
             <Input
@@ -138,11 +138,11 @@ export function PhoneVerification({ step, onVerified, onCancel }: Props) {
         verify(code);
       }}
     >
-      <p className="text-sm text-slate-600 dark:text-slate-400">
-        Enter the 6-digit code sent to <strong className="text-slate-900 dark:text-slate-200">{phoneMasked}</strong>.
+      <p className="text-sm text-slate-400">
+        Enter the 6-digit code sent to <strong className="text-slate-200">{phoneMasked}</strong>.
       </p>
       <div className="space-y-1">
-        <label htmlFor="verify-code" className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+        <label htmlFor="verify-code" className="text-xs font-semibold text-slate-300">
           Verification code
         </label>
         <Input
@@ -170,7 +170,7 @@ export function PhoneVerification({ step, onVerified, onCancel }: Props) {
       <div className="flex items-center justify-between text-xs">
         <button
           type="button"
-          className="text-blue-600 dark:text-blue-400 disabled:text-slate-400 disabled:cursor-not-allowed"
+          className="text-blue-400 disabled:text-slate-400 disabled:cursor-not-allowed"
           disabled={resendIn > 0 || busy}
           onClick={() => sendCode()}
         >
@@ -178,7 +178,7 @@ export function PhoneVerification({ step, onVerified, onCancel }: Props) {
         </button>
         <button
           type="button"
-          className="text-slate-500 hover:text-slate-700 dark:hover:text-slate-300"
+          className="text-slate-500 hover:text-slate-300"
           onClick={() => {
             setNeedsPhone(true);
             setError("");

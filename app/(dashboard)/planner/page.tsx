@@ -40,7 +40,7 @@ export default function PlannerPage() {
           <CalendarCheck className="h-5 w-5 text-violet-300" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-white">Planner</h1>
+          <h1 className="text-2xl font-bold text-foreground">Planner</h1>
           <p className="text-sm text-slate-400">Notes, todos, reminders and meetings, just for you.</p>
         </div>
       </div>
@@ -52,7 +52,7 @@ export default function PlannerPage() {
             role="tab"
             aria-selected={tab === key}
             onClick={() => select(key)}
-            className={cn("inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border text-sm whitespace-nowrap", tab === key ? "bg-violet-600/25 border-violet-500/50 text-white" : "border-slate-700 text-slate-300")}
+            className={cn("inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border text-sm whitespace-nowrap", tab === key ? "bg-violet-600/25 border-violet-500/50 text-foreground" : "border-slate-700 text-slate-300")}
           >
             <Icon className="h-4 w-4" /> {label}
           </button>

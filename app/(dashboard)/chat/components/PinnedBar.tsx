@@ -51,7 +51,7 @@ export function PinnedBar({ pins, canPin, onJump, onUnpin }: { pins: PinnedItem[
         </p>
         <p className="text-xs text-slate-300 truncate">{textOf(current.message)}</p>
       </button>
-      <button onClick={() => setOpen((v) => !v)} aria-label="All pinned messages" aria-expanded={open} className="h-7 w-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800">
+      <button onClick={() => setOpen((v) => !v)} aria-label="All pinned messages" aria-expanded={open} className="h-7 w-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-foreground hover:bg-slate-800">
         <ChevronDown className="h-4 w-4" />
       </button>
 

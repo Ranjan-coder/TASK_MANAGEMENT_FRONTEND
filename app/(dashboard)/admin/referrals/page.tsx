@@ -16,7 +16,7 @@ const STATUS: Record<AdminReferral["status"], { label: string; style: string }> 
   rejected: { label: "Rejected", style: "border-slate-600 text-slate-400" }
 };
 const when = (d?: string | null) => (d ? new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "");
-const input = "w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm";
+const input = "w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm";
 
 /** Admin: referral programme and rewards (R9). */
 export default function ReferralsAdminPage() {
@@ -30,7 +30,7 @@ export default function ReferralsAdminPage() {
           <Gift className="h-5 w-5 text-amber-300" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-white">Referrals</h1>
+          <h1 className="text-2xl font-bold text-foreground">Referrals</h1>
           <p className="text-sm text-slate-400">A referral qualifies when the friend has verified their phone and their first payment is confirmed. Then give the reward and mark it here.</p>
         </div>
       </div>
@@ -39,7 +39,7 @@ export default function ReferralsAdminPage() {
 
       <div className="flex gap-2 flex-wrap">
         {(["qualified", "signed_up", "rewarded", "rejected", ""] as const).map((s) => (
-          <button key={s || "all"} onClick={() => setStatus(s)} aria-pressed={status === s} className={cn("px-3 py-1.5 rounded-lg border text-xs", status === s ? "bg-violet-600/25 border-violet-500/50 text-white" : "border-slate-700 text-slate-300")}>
+          <button key={s || "all"} onClick={() => setStatus(s)} aria-pressed={status === s} className={cn("px-3 py-1.5 rounded-lg border text-xs", status === s ? "bg-violet-600/25 border-violet-500/50 text-foreground" : "border-slate-700 text-slate-300")}>
             {s ? STATUS[s].label.split(" —")[0] : "All"} {s && data?.counts?.[s] ? <span className="text-slate-400">{data.counts[s]}</span> : null}
           </button>
         ))}
@@ -76,7 +76,7 @@ function ReferralItem({ r }: { r: AdminReferral }) {
     <li className="bg-slate-900/80 border border-slate-800 rounded-xl p-4 space-y-2 text-sm">
       <div className="flex flex-wrap items-start gap-3">
         <div className="flex-1 min-w-[220px]">
-          <p className="text-white">
+          <p className="text-foreground">
             {r.referrer?.name} <span className="text-slate-500">referred</span> {r.referred?.name}
             {r.referred?.phoneVerified && <BadgeCheck className="inline h-3.5 w-3.5 ml-1 text-emerald-400" aria-label="phone verified" />}
           </p>
@@ -90,7 +90,7 @@ function ReferralItem({ r }: { r: AdminReferral }) {
       </div>
       {open && (
         <div className="flex flex-wrap gap-2 items-center">
-          <input value={note} onChange={(e) => setNote(e.target.value.slice(0, 500))} placeholder={r.status === "qualified" ? "e.g. ₹5,000 voucher emailed" : "Reason (e.g. same household)"} className="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-xs" />
+          <input value={note} onChange={(e) => setNote(e.target.value.slice(0, 500))} placeholder={r.status === "qualified" ? "e.g. ₹5,000 voucher emailed" : "Reason (e.g. same household)"} className="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-xs" />
           {r.status === "qualified" && (
             <button type="button" disabled={act.isPending} onClick={() => act.mutate("reward")} className="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold disabled:opacity-40">Reward given</button>
           )}
@@ -116,7 +116,7 @@ function Programme({ initial }: { initial: { enabled: boolean; referrerReward: s
   return (
     <section className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5 space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="text-base font-semibold text-white">Programme</h2>
+        <h2 className="text-base font-semibold text-foreground">Programme</h2>
         <label className="flex items-center gap-2 text-sm text-slate-200">
           <input type="checkbox" checked={form.enabled} onChange={(e) => setForm({ ...form, enabled: e.target.checked })} className="accent-violet-500 h-4 w-4" /> Running
         </label>

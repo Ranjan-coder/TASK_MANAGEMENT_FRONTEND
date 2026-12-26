@@ -129,10 +129,10 @@ export function GroupInfoPanel({ conversation, onClose, onConversationUpdated }:
     <div className="w-full h-full flex flex-col border-l border-slate-800 bg-slate-900 overflow-y-auto">
       {/* Header */}
       <div className="flex items-center justify-between px-4 py-3.5 border-b border-slate-800">
-        <span className="font-semibold text-white text-sm">Group Info</span>
+        <span className="font-semibold text-foreground text-sm">Group Info</span>
         <button
           onClick={onClose}
-          className="h-7 w-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition"
+          className="h-7 w-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-foreground hover:bg-slate-800 transition"
         >
           <X className="h-4 w-4" />
         </button>
@@ -151,7 +151,7 @@ export function GroupInfoPanel({ conversation, onClose, onConversationUpdated }:
               onChange={(e) => setNameInput(e.target.value)}
               onKeyDown={(e) => e.key === "Enter" && handleRename()}
               autoFocus
-              className="flex-1 px-2 py-1 rounded-lg bg-slate-800 border border-violet-500/50 text-white text-sm focus:outline-none"
+              className="flex-1 px-2 py-1 rounded-lg bg-slate-800 border border-violet-500/50 text-foreground text-sm focus:outline-none"
             />
             <button
               onClick={handleRename}
@@ -167,7 +167,7 @@ export function GroupInfoPanel({ conversation, onClose, onConversationUpdated }:
           </div>
         ) : (
           <div className="flex items-center gap-2">
-            <span className="font-semibold text-white text-base">{conversation.name}</span>
+            <span className="font-semibold text-foreground text-base">{conversation.name}</span>
             {isAdmin && (
               <button
                 onClick={() => setEditingName(true)}

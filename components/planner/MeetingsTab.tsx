@@ -100,7 +100,7 @@ function MeetingCard({ m, onEdit, onChanged }: { m: Meeting; onEdit: () => void;
     <li className={cn("rounded-xl border p-3 space-y-2", m.cancelled ? "border-slate-800 bg-slate-900/40 opacity-60" : "border-slate-800 bg-slate-900")}>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
-          <p className="text-white font-medium truncate">
+          <p className="text-foreground font-medium truncate">
             {m.cancelled && <span className="text-rose-300 mr-1">Cancelled ·</span>}
             {m.broken ? "Can't open this meeting's details" : m.title || "Meeting"}
           </p>
@@ -117,7 +117,7 @@ function MeetingCard({ m, onEdit, onChanged }: { m: Meeting; onEdit: () => void;
               </>
             ) : (
               (["accepted", "tentative", "declined"] as const).map((r) => (
-                <button key={r} onClick={() => respond(r)} className={cn(btn, m.myResponse === r && "border-violet-500 text-white")}>
+                <button key={r} onClick={() => respond(r)} className={cn(btn, m.myResponse === r && "border-violet-500 text-foreground")}>
                   {r === "accepted" ? "Accept" : r === "tentative" ? "Maybe" : "Decline"}
                 </button>
               ))
@@ -246,7 +246,7 @@ function MeetingEditor({ meeting, onClose, onSaved }: { meeting: Meeting | null;
     <div className="fixed inset-0 z-50 flex justify-end bg-black/60" role="dialog" aria-modal="true" aria-label={meeting ? "Edit meeting" : "New meeting"}>
       <div className="w-full max-w-lg h-full overflow-y-auto bg-slate-900 border-l border-slate-700 p-5 space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-white">{meeting ? "Edit meeting" : "New meeting"}</h2>
+          <h2 className="text-lg font-semibold text-foreground">{meeting ? "Edit meeting" : "New meeting"}</h2>
           <button onClick={onClose} className={btn} aria-label="Close"><X className="h-3.5 w-3.5" /></button>
         </div>
         {error && <p role="alert" className="text-sm text-red-400 bg-red-500/10 border border-red-500/30 rounded-lg p-2.5">{error}</p>}

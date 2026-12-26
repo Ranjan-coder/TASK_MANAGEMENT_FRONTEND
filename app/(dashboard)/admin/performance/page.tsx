@@ -41,7 +41,7 @@ export default function PerformancePage() {
 
   const Th = ({ k, children, className }: { k: SortKey; children: React.ReactNode; className?: string }) => (
     <th className={cn("py-2 px-3 font-medium", className)}>
-      <button onClick={() => setSort(k)} className={cn("hover:text-white", sort === k && "text-white underline underline-offset-4")}>
+      <button onClick={() => setSort(k)} className={cn("hover:text-foreground", sort === k && "text-foreground underline underline-offset-4")}>
         {children}
       </button>
     </th>
@@ -54,12 +54,12 @@ export default function PerformancePage() {
           <TrendingUp className="h-5 w-5 text-emerald-300" />
         </div>
         <div className="flex-1 min-w-[220px]">
-          <h1 className="text-2xl font-bold text-white">Designer performance</h1>
+          <h1 className="text-2xl font-bold text-foreground">Designer performance</h1>
           <p className="text-sm text-slate-400">Reply times count working hours only. Arrows compare with the previous {days} days.</p>
         </div>
         <div className="flex gap-1" role="group" aria-label="Period">
           {PERIODS.map((d) => (
-            <button key={d} onClick={() => setDays(d)} aria-pressed={days === d} className={cn("px-3 py-1.5 rounded-lg border text-xs", days === d ? "bg-violet-600/25 border-violet-500/50 text-white" : "border-slate-700 text-slate-300")}>
+            <button key={d} onClick={() => setDays(d)} aria-pressed={days === d} className={cn("px-3 py-1.5 rounded-lg border text-xs", days === d ? "bg-violet-600/25 border-violet-500/50 text-foreground" : "border-slate-700 text-slate-300")}>
               {d} days
             </button>
           ))}

@@ -10,7 +10,7 @@ import { STATUS_STYLE } from "@/components/platform/helpers";
 import { cn } from "@/lib/utils";
 import { APP_NAME } from "@/lib/brand";
 
-const input = "px-3 py-1.5 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-500";
+const input = "px-3 py-1.5 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-violet-500";
 const errMsg = (err: unknown, fallback: string) =>
   (err as { response?: { data?: { message?: string } } })?.response?.data?.message || fallback;
 const dateOnly = (iso: string | null) => (iso ? iso.slice(0, 10) : "");
@@ -46,7 +46,7 @@ export default function PlatformOrgPage({ params }: { params: Promise<{ orgId: s
 
   return (
     <div className="max-w-5xl mx-auto space-y-6">
-      <Link href="/platform" className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-white">
+      <Link href="/platform" className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-foreground">
         <ArrowLeft className="h-4 w-4" /> Organisations
       </Link>
 
@@ -112,7 +112,7 @@ function Stat({ icon: Icon, label, value }: { icon: React.ComponentType<{ classN
   return (
     <div className="rounded-xl bg-slate-900 border border-slate-800 p-3">
       <Icon className="h-4 w-4 text-slate-500" />
-      <p className="text-2xl font-bold text-white mt-1">{value}</p>
+      <p className="text-2xl font-bold text-foreground mt-1">{value}</p>
       <p className="text-xs text-slate-400">{label}</p>
     </div>
   );
@@ -164,9 +164,9 @@ function Rename({ name, busy, onSave }: { name: string; busy: boolean; onSave: (
   const [value, setValue] = useState(name);
   if (!editing) {
     return (
-      <h1 className="text-2xl font-bold text-white flex items-center gap-2">
+      <h1 className="text-2xl font-bold text-foreground flex items-center gap-2">
         {name}
-        <button onClick={() => { setValue(name); setEditing(true); }} aria-label="Rename" className="text-slate-500 hover:text-white"><Pencil className="h-4 w-4" /></button>
+        <button onClick={() => { setValue(name); setEditing(true); }} aria-label="Rename" className="text-slate-500 hover:text-foreground"><Pencil className="h-4 w-4" /></button>
       </h1>
     );
   }
@@ -216,7 +216,7 @@ function ModuleRow({
     return (
       <li className="px-4 py-3 flex flex-wrap items-center gap-3">
         <div className="flex-1 min-w-[200px]">
-          <p className="text-white text-sm font-medium">{info.label}</p>
+          <p className="text-foreground text-sm font-medium">{info.label}</p>
           <p className="text-xs text-slate-500">{info.description}</p>
         </div>
         <span className="text-xs text-slate-400">Always on</span>
@@ -246,7 +246,7 @@ function ModuleRow({
           onChange={(e) => save.mutate({ enabled: e.target.checked })}
         />
         <span>
-          <span className="text-white text-sm font-medium">{info.label}</span>
+          <span className="text-foreground text-sm font-medium">{info.label}</span>
           {state.enabled && !state.effective && (
             <span className="ml-2 text-[11px] text-amber-300">not in effect: {state.expiresAt && new Date(state.expiresAt) < new Date() ? "ended" : "something it needs is off"}</span>
           )}

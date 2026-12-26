@@ -1003,7 +1003,7 @@ export default function ConversationPage() {
           {mentionQueue.length > 0 && (
             <button
               onClick={jumpToNextMention}
-              className="absolute bottom-3 right-4 z-20 flex items-center gap-1 h-9 px-3 rounded-full bg-amber-500 text-slate-950 text-xs font-bold shadow-lg shadow-amber-500/20 hover:bg-amber-400 transition"
+              className="absolute bottom-3 right-4 z-20 theme-static flex items-center gap-1 h-9 px-3 rounded-full bg-amber-500 text-slate-950 text-xs font-bold shadow-lg shadow-amber-500/20 hover:bg-amber-400 transition"
               aria-label={`Jump to the next of ${mentionQueue.length} messages that mention you`}
             >
               <AtSign className="h-3.5 w-3.5" aria-hidden />

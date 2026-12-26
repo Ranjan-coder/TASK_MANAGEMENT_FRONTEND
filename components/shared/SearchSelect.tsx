@@ -141,10 +141,10 @@ export function SearchSelect({ id, value, onChange, options, placeholder = "Sele
             setOpen(true);
           }}
           onKeyDown={onKey}
-          className="flex-1 min-w-0 bg-transparent px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none"
+          className="flex-1 min-w-0 bg-transparent px-3 py-2.5 text-sm text-foreground placeholder-slate-500 focus:outline-none"
         />
         {selected && allowClear && !disabled && (
-          <button type="button" aria-label="Clear" onClick={() => onChange(null)} className="p-1 text-slate-500 hover:text-white">
+          <button type="button" aria-label="Clear" onClick={() => onChange(null)} className="p-1 text-slate-500 hover:text-foreground">
             <X className="h-3.5 w-3.5" />
           </button>
         )}

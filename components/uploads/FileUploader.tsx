@@ -68,9 +68,9 @@ export function FileUploader({ entityType, entityId, onUploaded }: FileUploaderP
   };
 
   return (
-    <div className="p-4 border border-dashed border-slate-200 dark:border-slate-800 rounded-xl bg-slate-50/50 dark:bg-slate-900/50 space-y-3">
+    <div className="p-4 border border-dashed border-slate-800 rounded-xl bg-slate-900/50 space-y-3">
       <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+        <span className="text-xs font-semibold text-slate-300">
           Attachments (PDF, Docs, Images, Links)
         </span>
         <Button
@@ -85,9 +85,9 @@ export function FileUploader({ entityType, entityId, onUploaded }: FileUploaderP
       </div>
 
       {!isLinkMode ? (
-        <label className="flex flex-col items-center justify-center p-4 border border-slate-200 dark:border-slate-800 rounded-lg bg-white dark:bg-slate-900 cursor-pointer hover:bg-slate-50 transition-colors">
+        <label className="flex flex-col items-center justify-center p-4 border border-slate-800 rounded-lg bg-slate-900 cursor-pointer hover:bg-slate-800 transition-colors">
           <UploadCloud className="h-6 w-6 text-slate-400 mb-1" />
-          <span className="text-xs text-slate-600 dark:text-slate-400">
+          <span className="text-xs text-slate-400">
             {isUploading ? "Uploading file..." : "Click or drag file to attach (max 20MB)"}
           </span>
           <input

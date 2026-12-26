@@ -100,18 +100,18 @@ export default function StandardWorkflowEditor() {
 
   return (
     <div className="max-w-6xl mx-auto space-y-5">
-      <Link href="/platform/workflows" className="inline-flex items-center gap-1 text-sm text-slate-400 hover:text-white">
+      <Link href="/platform/workflows" className="inline-flex items-center gap-1 text-sm text-slate-400 hover:text-foreground">
         <ArrowLeft className="h-4 w-4" /> Standard workflows
       </Link>
 
       <div className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 grid gap-3 sm:grid-cols-[1fr_1fr_auto] items-end">
         <label className="text-xs text-slate-400 space-y-1">
           <span>Name</span>
-          <input value={meta.name} onChange={(e) => setMeta((m) => ({ ...m, name: e.target.value.slice(0, 80) }))} className="w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm" />
+          <input value={meta.name} onChange={(e) => setMeta((m) => ({ ...m, name: e.target.value.slice(0, 80) }))} className="w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm" />
         </label>
         <label className="text-xs text-slate-400 space-y-1">
           <span>Description</span>
-          <input value={meta.description} onChange={(e) => setMeta((m) => ({ ...m, description: e.target.value.slice(0, 300) }))} className="w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm" />
+          <input value={meta.description} onChange={(e) => setMeta((m) => ({ ...m, description: e.target.value.slice(0, 300) }))} className="w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm" />
         </label>
         <button disabled={busy || (meta.name === t.name && meta.description === t.description)} onClick={() => run(() => workflowApi.updateTemplate(id, meta), "Saved")} className="px-3 py-2 rounded-lg border border-slate-600 text-sm text-slate-200 disabled:opacity-40">
           Save details

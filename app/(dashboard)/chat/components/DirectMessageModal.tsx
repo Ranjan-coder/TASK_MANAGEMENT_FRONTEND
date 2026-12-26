@@ -70,13 +70,13 @@ export function DirectMessageModal({ onClose }: Props) {
               <MessageSquare className="h-4 w-4 text-violet-400" />
             </div>
             <div>
-              <h3 className="font-semibold text-white text-sm">New Direct Message</h3>
+              <h3 className="font-semibold text-foreground text-sm">New Direct Message</h3>
               <p className="text-[11px] text-slate-400">Select a coworker to start chatting</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="h-7 w-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition"
+            className="h-7 w-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-foreground hover:bg-slate-800 transition"
           >
             <X className="h-4 w-4" />
           </button>
@@ -91,7 +91,7 @@ export function DirectMessageModal({ onClose }: Props) {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search coworkers by name…"
-              className="w-full pl-9 pr-8 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-violet-500/50 transition"
+              className="w-full pl-9 pr-8 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-foreground text-sm placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-violet-500/50 transition"
             />
             {loading && (
               <Loader2 className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 animate-spin" />
@@ -150,7 +150,7 @@ export function DirectMessageModal({ onClose }: Props) {
                 {/* Name & designation */}
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
-                    <p className="text-sm font-medium text-slate-200 group-hover:text-white truncate">
+                    <p className="text-sm font-medium text-slate-200 group-hover:text-foreground truncate">
                       {u.name}
                     </p>
                     {u.publicKey ? (

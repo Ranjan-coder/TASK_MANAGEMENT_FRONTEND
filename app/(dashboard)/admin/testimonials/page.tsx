@@ -12,7 +12,7 @@ import { cn } from "@/lib/utils";
 import { OrgName } from "@/lib/brand";
 
 
-const input = "w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-500";
+const input = "w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-violet-500";
 const label = "block text-xs font-medium text-slate-300 mb-1";
 
 interface Form {
@@ -63,7 +63,7 @@ export default function TestimonialsPage() {
           <Quote className="h-5 w-5 text-violet-300" />
         </div>
         <div className="flex-1">
-          <h1 className="text-2xl font-bold text-white">Testimonials</h1>
+          <h1 className="text-2xl font-bold text-foreground">Testimonials</h1>
           <p className="text-sm text-slate-400">Shown on the customer Home page. Only publish quotes the customer agreed to share.</p>
         </div>
         <button onClick={() => setEditing({ id: null, form: empty() })} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-violet-600 text-white text-sm hover:bg-violet-500">
@@ -80,7 +80,7 @@ export default function TestimonialsPage() {
           {data.map((t) => (
             <li key={t._id} className="bg-slate-900/80 border border-slate-800 rounded-xl p-4 space-y-2">
               <div className="flex items-center gap-2">
-                <p className="text-sm font-semibold text-white flex-1 truncate">{t.customerName}</p>
+                <p className="text-sm font-semibold text-foreground flex-1 truncate">{t.customerName}</p>
                 <span className={cn("px-2 py-0.5 rounded-full border text-[10px]", t.isPublished ? "border-emerald-500/40 text-emerald-200" : "border-slate-700 text-slate-400")}>{t.isPublished ? "Published" : "Hidden"}</span>
               </div>
               <p className="text-sm text-slate-300 line-clamp-3">“{t.quote}”</p>
@@ -131,8 +131,8 @@ function Editor({ id, initial, onClose }: { id: string | null; initial: Form; on
         className="w-full max-w-lg max-h-full sm:max-h-[92vh] overflow-y-auto bg-slate-900 sm:rounded-2xl border border-slate-700"
       >
         <div className="sticky top-0 flex items-center justify-between px-5 py-3 border-b border-slate-800 bg-slate-900">
-          <h2 id="t-title" className="text-lg font-semibold text-white">{id ? "Edit testimonial" : "New testimonial"}</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-white"><X className="h-5 w-5" /></button>
+          <h2 id="t-title" className="text-lg font-semibold text-foreground">{id ? "Edit testimonial" : "New testimonial"}</h2>
+          <button type="button" onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-foreground"><X className="h-5 w-5" /></button>
         </div>
         <div className="p-5 space-y-4">
           <div className="grid gap-3 sm:grid-cols-2">

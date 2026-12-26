@@ -38,7 +38,7 @@ function Line({ spans }: { spans: Inline[] }) {
       {spans.map((s, i) => {
         if (s.kind === "code") return <code key={i} className="rounded bg-slate-950/60 border border-slate-700/60 px-1 py-px text-[0.85em] font-mono text-emerald-200">{s.text}</code>;
         const inner = <WithMentions text={s.text} />;
-        if (s.kind === "bold") return <strong key={i} className="font-semibold text-white">{inner}</strong>;
+        if (s.kind === "bold") return <strong key={i} className="font-semibold text-foreground">{inner}</strong>;
         if (s.kind === "italic") return <em key={i}>{inner}</em>;
         if (s.kind === "strike") return <s key={i} className="text-slate-400">{inner}</s>;
         return <span key={i}>{inner}</span>;

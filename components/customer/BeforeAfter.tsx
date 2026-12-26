@@ -15,7 +15,7 @@ export function BeforeAfter({ before, after, alt }: { before: string; after: str
         <img src={sizedImage(before, 900)} loading="lazy" decoding="async" alt={`${alt} — before`} className="absolute inset-0 h-full w-full max-w-none object-cover" style={{ width: `${10000 / Math.max(pos, 1)}%` }} />
       </div>
       <div className="absolute inset-y-0 w-0.5 bg-white/90 shadow" style={{ left: `${pos}%` }} aria-hidden>
-        <span className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 h-8 w-8 rounded-full bg-white text-slate-900 text-xs font-bold flex items-center justify-center shadow-lg">⇆</span>
+        <span className="theme-static absolute top-1/2 -translate-y-1/2 -translate-x-1/2 h-8 w-8 rounded-full bg-white text-slate-900 text-xs font-bold flex items-center justify-center shadow-lg">⇆</span>
       </div>
       <span className="absolute top-2 left-2 px-2 py-0.5 rounded bg-black/60 text-white text-[10px] font-semibold">Before</span>
       <span className="absolute top-2 right-2 px-2 py-0.5 rounded bg-black/60 text-white text-[10px] font-semibold">After</span>

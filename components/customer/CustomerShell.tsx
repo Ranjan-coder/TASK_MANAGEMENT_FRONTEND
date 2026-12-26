@@ -7,6 +7,7 @@ import { Home, MessageSquare, Settings, LogOut, CalendarCheck } from "lucide-rea
 import { useAuth } from "@/hooks/useAuth";
 import { useChatStore } from "@/store/chatStore";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import { cn, getInitials, sizedImage } from "@/lib/utils";
 import { canOpenPage } from "@/lib/modules";
 import { AppName, ProductLogo } from "@/lib/brand";
@@ -48,7 +49,7 @@ export function CustomerShell({ children }: { children: React.ReactNode }) {
       <header className="h-14 md:h-16 shrink-0 border-b border-slate-800 bg-slate-900/90 backdrop-blur-xl px-4 md:px-6 flex items-center justify-between gap-4 z-30">
         <Link href="/home" className="flex items-center gap-2.5">
           <ProductLogo className="h-8 w-8" />
-          <span className="font-bold tracking-tight text-white truncate max-w-[50vw]"><AppName /></span>
+          <span className="font-bold tracking-tight text-foreground truncate max-w-[50vw]"><AppName /></span>
         </Link>
 
         <nav aria-label="Main" className="hidden md:flex items-center gap-1">
@@ -59,7 +60,7 @@ export function CustomerShell({ children }: { children: React.ReactNode }) {
               aria-current={isActive(href) ? "page" : undefined}
               className={cn(
                 "relative flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition",
-                isActive(href) ? "bg-violet-600/15 text-violet-300" : "text-slate-400 hover:text-white hover:bg-slate-800"
+                isActive(href) ? "bg-violet-600/15 text-violet-300" : "text-slate-400 hover:text-foreground hover:bg-slate-800"
               )}
             >
               <Icon className="h-4 w-4" />
@@ -74,6 +75,7 @@ export function CustomerShell({ children }: { children: React.ReactNode }) {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <NotificationBell />
           <div className="relative" ref={menuRef}>
             <button
@@ -94,7 +96,7 @@ export function CustomerShell({ children }: { children: React.ReactNode }) {
             {menuOpen && (
               <div role="menu" className="absolute right-0 mt-2 w-56 rounded-xl border border-slate-800 bg-slate-900 shadow-2xl p-1.5 z-50">
                 <div className="px-3 py-2 border-b border-slate-800 mb-1">
-                  <p className="text-sm font-semibold text-white truncate">{user?.name}</p>
+                  <p className="text-sm font-semibold text-foreground truncate">{user?.name}</p>
                   <p className="text-xs text-slate-400 truncate">{user?.email}</p>
                 </div>
                 <Link

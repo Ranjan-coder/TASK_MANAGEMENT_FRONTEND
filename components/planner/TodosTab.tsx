@@ -30,7 +30,7 @@ export function TodosTab({ vaultKey }: { vaultKey: CryptoKey }) {
             <li key={l._id}>
               <button
                 onClick={() => setActiveId(l._id)}
-                className={cn("w-full text-left px-3 py-2 rounded-lg text-sm truncate", l._id === activeId ? "bg-violet-600/25 text-white" : "text-slate-300 hover:bg-slate-800")}
+                className={cn("w-full text-left px-3 py-2 rounded-lg text-sm truncate", l._id === activeId ? "bg-violet-600/25 text-foreground" : "text-slate-300 hover:bg-slate-800")}
               >
                 {l.broken ? "Can't open this list" : l.title || "Untitled list"}
               </button>
@@ -121,7 +121,7 @@ function ListView({ vaultKey, listId, title, onRename, onDelete }: { vaultKey: C
             <button className={btn}>Save</button>
           </form>
         ) : (
-          <h2 className="text-lg font-semibold text-white truncate">{title || "Untitled list"}</h2>
+          <h2 className="text-lg font-semibold text-foreground truncate">{title || "Untitled list"}</h2>
         )}
         <div className="flex gap-1.5">
           <button onClick={() => setRenaming((r) => !r)} className={btn} aria-label="Rename list">
@@ -172,7 +172,7 @@ function ListView({ vaultKey, listId, title, onRename, onDelete }: { vaultKey: C
 
       {done.length > 0 && (
         <div>
-          <button onClick={() => setShowDone((s) => !s)} className="text-xs text-slate-400 hover:text-white">
+          <button onClick={() => setShowDone((s) => !s)} className="text-xs text-slate-400 hover:text-foreground">
             {showDone ? "Hide" : "Show"} done ({done.length})
           </button>
           {showDone && (
@@ -246,9 +246,9 @@ function Row({
           </button>
         ) : (
           <span className="flex items-center gap-1">
-            <input type="datetime-local" value={remindAt} onChange={(e) => setRemindAt(e.target.value)} aria-label="Remind me at" className="bg-slate-950/60 border border-slate-700 rounded-md px-1.5 py-0.5 text-xs text-white" />
-            <button onClick={() => onRemind(remindAt) && setRemindAt(null)} className="text-xs text-violet-300 hover:text-white">Set</button>
-            <button onClick={() => setRemindAt(null)} className="text-xs text-slate-500 hover:text-white">Cancel</button>
+            <input type="datetime-local" value={remindAt} onChange={(e) => setRemindAt(e.target.value)} aria-label="Remind me at" className="bg-slate-950/60 border border-slate-700 rounded-md px-1.5 py-0.5 text-xs text-foreground" />
+            <button onClick={() => onRemind(remindAt) && setRemindAt(null)} className="text-xs text-violet-300 hover:text-foreground">Set</button>
+            <button onClick={() => setRemindAt(null)} className="text-xs text-slate-500 hover:text-foreground">Cancel</button>
           </span>
         ))}
       <button onClick={onDelete} className="text-slate-600 hover:text-red-400" aria-label="Delete">

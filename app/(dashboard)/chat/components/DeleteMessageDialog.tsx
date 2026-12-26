@@ -32,11 +32,11 @@ export function DeleteMessageDialog({
         <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-800">
           <div className="flex items-center gap-2">
             <Trash2 className="h-4 w-4 text-rose-400" />
-            <span className="font-semibold text-white text-sm">Delete message?</span>
+            <span className="font-semibold text-foreground text-sm">Delete message?</span>
           </div>
           <button
             onClick={onCancel}
-            className="h-7 w-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition"
+            className="h-7 w-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-foreground hover:bg-slate-800 transition"
           >
             <X className="h-4 w-4" />
           </button>
@@ -83,7 +83,7 @@ export function DeleteMessageDialog({
 
           <button
             onClick={onCancel}
-            className="w-full py-2.5 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 text-sm font-medium transition"
+            className="w-full py-2.5 rounded-xl text-slate-400 hover:text-foreground hover:bg-slate-800 text-sm font-medium transition"
           >
             Cancel
           </button>

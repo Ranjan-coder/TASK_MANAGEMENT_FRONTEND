@@ -84,7 +84,7 @@ function StartOver({ onDone }: { onDone: () => void }) {
   };
   return (
     <div className="max-w-lg mx-auto rounded-2xl bg-slate-900 border border-amber-500/30 p-5 space-y-3 my-8">
-      <h2 className="text-white font-semibold">Your Planner can't be opened on this account</h2>
+      <h2 className="text-foreground font-semibold">Your Planner can't be opened on this account</h2>
       <p className="text-sm text-slate-300">
         It was encrypted with keys this account no longer has, for example after a password reset. If you saved your recovery key, restore it in{" "}
         <Link href="/settings?section=encryption" className="text-violet-300 underline">Settings → Chat encryption</Link>, then come back.
@@ -94,11 +94,11 @@ function StartOver({ onDone }: { onDone: () => void }) {
       </p>
       <label className="block text-xs text-slate-400">
         Type DELETE to start over
-        <input value={typed} onChange={(e) => setTyped(e.target.value)} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm" />
+        <input value={typed} onChange={(e) => setTyped(e.target.value)} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm" />
       </label>
       <label className="block text-xs text-slate-400">
         Your password
-        <input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm" />
+        <input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm" />
       </label>
       <button onClick={reset} disabled={typed !== "DELETE" || !password || busy} className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-40 text-white text-sm font-semibold">
         {busy ? "Resetting…" : "Start over"}

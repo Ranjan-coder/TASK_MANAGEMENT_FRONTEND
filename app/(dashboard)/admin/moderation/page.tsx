@@ -28,7 +28,7 @@ export default function ModerationPage() {
           <ShieldAlert className="h-5 w-5 text-amber-300" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-white">Moderation</h1>
+          <h1 className="text-2xl font-bold text-foreground">Moderation</h1>
           <p className="text-sm text-slate-400">
             Abuse alerts from project chats. Words are checked on people&apos;s devices; the server only receives counts, never the messages.
           </p>
@@ -36,7 +36,7 @@ export default function ModerationPage() {
       </div>
       <div className="flex gap-2">
         {(["alerts", "words"] as const).map((t) => (
-          <button key={t} onClick={() => setTab(t)} aria-pressed={tab === t} className={cn("px-3 py-1.5 rounded-lg border text-xs", tab === t ? "bg-violet-600/25 border-violet-500/50 text-white" : "border-slate-700 text-slate-300")}>
+          <button key={t} onClick={() => setTab(t)} aria-pressed={tab === t} className={cn("px-3 py-1.5 rounded-lg border text-xs", tab === t ? "bg-violet-600/25 border-violet-500/50 text-foreground" : "border-slate-700 text-slate-300")}>
             {t === "alerts" ? "Alerts" : "Word list & rules"}
           </button>
         ))}
@@ -55,7 +55,7 @@ function Alerts() {
     <>
       <div className="flex gap-2">
         {(["open", "resolved"] as const).map((s) => (
-          <button key={s} onClick={() => setStatus(s)} aria-pressed={status === s} className={cn("px-3 py-1.5 rounded-lg border text-xs", status === s ? "border-slate-400 text-white" : "border-slate-800 text-slate-400")}>
+          <button key={s} onClick={() => setStatus(s)} aria-pressed={status === s} className={cn("px-3 py-1.5 rounded-lg border text-xs", status === s ? "border-slate-400 text-foreground" : "border-slate-800 text-slate-400")}>
             {s === "open" ? "Open" : "Resolved"} {data?.counts?.[s] ? <span className="text-slate-500">{data.counts[s]}</span> : null}
           </button>
         ))}
@@ -71,7 +71,7 @@ function Alerts() {
               <button onClick={() => setOpenId(i._id)} className="w-full text-left bg-slate-900/80 border border-slate-800 hover:border-slate-600 rounded-xl p-4 flex flex-wrap items-center gap-3">
                 <span className={cn("px-2 py-0.5 rounded-full border text-[11px] capitalize", SEVERITY_STYLE[i.severity])}>{i.severity}</span>
                 <span className="flex-1 min-w-[220px]">
-                  <span className="block text-sm text-white">{i.conversation?.name || "Deleted chat"}</span>
+                  <span className="block text-sm text-foreground">{i.conversation?.name || "Deleted chat"}</span>
                   <span className="block text-[11px] text-slate-400">
                     {i.trigger === "threat" ? "Threat" : `${i.hitCount} flagged words`} ·{" "}
                     {i.offenders.map((o) => `${o.user?.name || "?"}${o.user?.role === "customer" ? " (customer)" : ""} ${o.hits}`).join(", ")}
@@ -107,8 +107,8 @@ function IncidentDrawer({ id, onClose }: { id: string; onClose: () => void }) {
     <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm" onClick={onClose}>
       <aside role="dialog" aria-modal="true" aria-labelledby="inc-title" onClick={(e) => e.stopPropagation()} className="w-full max-w-xl h-full overflow-y-auto bg-slate-900 border-l border-slate-700 shadow-2xl">
         <div className="sticky top-0 flex items-center justify-between px-5 py-3 border-b border-slate-800 bg-slate-900">
-          <h2 id="inc-title" className="text-lg font-semibold text-white">Abuse alert</h2>
-          <button onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-white"><X className="h-5 w-5" /></button>
+          <h2 id="inc-title" className="text-lg font-semibold text-foreground">Abuse alert</h2>
+          <button onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-foreground"><X className="h-5 w-5" /></button>
         </div>
         {isLoading || !i ? (
           <p className="p-5 text-sm text-slate-400">Loading…</p>
@@ -120,7 +120,7 @@ function IncidentDrawer({ id, onClose }: { id: string; onClose: () => void }) {
                 {i.trigger === "threat" ? "Raised at once for a threat" : `${i.threshold}+ flagged words within ${i.windowSize} messages`} · {when(i.createdAt)}
               </span>
             </div>
-            <p className="text-white font-medium">{i.conversation?.name}</p>
+            <p className="text-foreground font-medium">{i.conversation?.name}</p>
 
             <section>
               <h3 className="text-xs font-semibold text-slate-300 mb-1">Who sent the flagged words</h3>
@@ -165,7 +165,7 @@ function IncidentDrawer({ id, onClose }: { id: string; onClose: () => void }) {
               </p>
             ) : (
               <section className="border-t border-slate-800 pt-4 space-y-3">
-                <textarea value={note} onChange={(e) => setNote(e.target.value.slice(0, 2000))} rows={2} placeholder="Note (optional, internal)" className="w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-xs placeholder-slate-500" />
+                <textarea value={note} onChange={(e) => setNote(e.target.value.slice(0, 2000))} rows={2} placeholder="Note (optional, internal)" className="w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-xs placeholder-slate-500" />
                 <div className="flex flex-wrap gap-2">
                   <button type="button" disabled={Boolean(i.evidenceRequestedAt) || act.isPending} onClick={() => act.mutate("request_evidence")} className="px-3 py-2 rounded-lg border border-slate-700 text-xs text-slate-200 hover:border-slate-500 disabled:opacity-40">
                     {i.evidenceRequestedAt ? `Evidence requested ${when(i.evidenceRequestedAt)}` : "Ask participants for evidence"}
@@ -237,17 +237,17 @@ function Words() {
   return (
     <div className="space-y-5">
       <section className={card}>
-        <h2 className="text-base font-semibold text-white">Rules</h2>
+        <h2 className="text-base font-semibold text-foreground">Rules</h2>
         {rules && (
           <div className="mt-3 flex flex-wrap items-end gap-3 text-xs text-slate-300">
             <label>
               Alert at
-              <input type="number" min={2} max={50} value={rules.threshold} onChange={(e) => setRules({ ...rules, threshold: Number(e.target.value) })} className="block mt-1 w-24 px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm" />
+              <input type="number" min={2} max={50} value={rules.threshold} onChange={(e) => setRules({ ...rules, threshold: Number(e.target.value) })} className="block mt-1 w-24 px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm" />
             </label>
             <span className="pb-2">flagged words within the last</span>
             <label>
               Messages
-              <input type="number" min={10} max={500} value={rules.window} onChange={(e) => setRules({ ...rules, window: Number(e.target.value) })} className="block mt-1 w-24 px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm" />
+              <input type="number" min={10} max={500} value={rules.window} onChange={(e) => setRules({ ...rules, window: Number(e.target.value) })} className="block mt-1 w-24 px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm" />
             </label>
             <button type="button" onClick={() => saveRules.mutate()} disabled={saveRules.isPending || rules.threshold > rules.window} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-violet-600 text-white text-xs hover:bg-violet-500 disabled:opacity-40">
               <Save className="h-3.5 w-3.5" /> Save
@@ -264,7 +264,7 @@ function Words() {
       </section>
 
       <section className={card}>
-        <h2 className="text-base font-semibold text-white">Add a word or phrase</h2>
+        <h2 className="text-base font-semibold text-foreground">Add a word or phrase</h2>
         <form
           className="mt-3 flex flex-wrap items-end gap-2"
           onSubmit={(e) => {
@@ -274,11 +274,11 @@ function Words() {
         >
           <label className="text-xs text-slate-300 flex-1 min-w-[180px]">
             Word or phrase
-            <input value={form.display} maxLength={60} onChange={(e) => setForm({ ...form, display: e.target.value })} className="block mt-1 w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm" placeholder="e.g. tod dunga" />
+            <input value={form.display} maxLength={60} onChange={(e) => setForm({ ...form, display: e.target.value })} className="block mt-1 w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm" placeholder="e.g. tod dunga" />
           </label>
           <label className="text-xs text-slate-300">
             Severity
-            <select value={form.severity} onChange={(e) => setForm({ ...form, severity: e.target.value as Severity })} className="block mt-1 px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm">
+            <select value={form.severity} onChange={(e) => setForm({ ...form, severity: e.target.value as Severity })} className="block mt-1 px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm">
               <option value="mild">Mild</option>
               <option value="abusive">Abusive</option>
               <option value="threat">Threat (alerts at once)</option>
@@ -286,7 +286,7 @@ function Words() {
           </label>
           <label className="text-xs text-slate-300">
             Language
-            <select value={form.language} onChange={(e) => setForm({ ...form, language: e.target.value as Term["language"] })} className="block mt-1 px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm">
+            <select value={form.language} onChange={(e) => setForm({ ...form, language: e.target.value as Term["language"] })} className="block mt-1 px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm">
               {Object.entries(LANG_LABEL).map(([v, l]) => (
                 <option key={v} value={v}>{l}</option>
               ))}
@@ -301,12 +301,12 @@ function Words() {
 
       <section className={card}>
         <div className="flex flex-wrap items-center gap-2">
-          <h2 className="text-base font-semibold text-white mr-auto">Word list ({data?.terms.length ?? 0})</h2>
+          <h2 className="text-base font-semibold text-foreground mr-auto">Word list ({data?.terms.length ?? 0})</h2>
           <div className="relative">
             <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-500" />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" aria-label="Search words" className="pl-8 pr-3 py-1.5 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-xs" />
+            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search" aria-label="Search words" className="pl-8 pr-3 py-1.5 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-xs" />
           </div>
-          <select value={sev} onChange={(e) => setSev(e.target.value as Severity | "")} aria-label="Filter by severity" className="px-3 py-1.5 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-xs">
+          <select value={sev} onChange={(e) => setSev(e.target.value as Severity | "")} aria-label="Filter by severity" className="px-3 py-1.5 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-xs">
             <option value="">All</option>
             <option value="mild">Mild</option>
             <option value="abusive">Abusive</option>

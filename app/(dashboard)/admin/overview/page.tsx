@@ -20,7 +20,7 @@ function Tile({ href, icon: Icon, label, value, sub, alert }: { href: string; ic
       <div className="flex items-center gap-2 text-xs text-slate-400">
         <Icon className={cn("h-4 w-4", alert ? "text-rose-300" : "text-slate-400")} /> {label}
       </div>
-      <p className={cn("mt-2 text-2xl font-bold", alert ? "text-rose-200" : "text-white")}>{value}</p>
+      <p className={cn("mt-2 text-2xl font-bold", alert ? "text-rose-200" : "text-foreground")}>{value}</p>
       {sub && <p className="mt-0.5 text-[11px] text-slate-400">{sub}</p>}
     </Link>
   );
@@ -41,10 +41,10 @@ export default function OverviewPage() {
           <Gauge className="h-5 w-5 text-violet-300" />
         </div>
         <div className="flex-1">
-          <h1 className="text-2xl font-bold text-white">Overview</h1>
+          <h1 className="text-2xl font-bold text-foreground">Overview</h1>
           <p className="text-sm text-slate-400">Customer projects at a glance. Refreshes every minute.</p>
         </div>
-        <button onClick={() => refetch()} aria-label="Refresh" className="h-9 w-9 rounded-lg border border-slate-700 flex items-center justify-center text-slate-300 hover:text-white">
+        <button onClick={() => refetch()} aria-label="Refresh" className="h-9 w-9 rounded-lg border border-slate-700 flex items-center justify-center text-slate-300 hover:text-foreground">
           <RefreshCw className={cn("h-4 w-4", isFetching && "animate-spin")} />
         </button>
       </div>
@@ -74,7 +74,7 @@ export default function OverviewPage() {
           </section>
 
           <section id="waiting" className="bg-slate-900/80 border border-slate-800 rounded-2xl p-5">
-            <h2 className="text-base font-semibold text-white">Longest-waiting customers</h2>
+            <h2 className="text-base font-semibold text-foreground">Longest-waiting customers</h2>
             {o.waiting.longest.length === 0 ? (
               <p className="mt-2 text-sm text-slate-400">Everyone has a reply. 🎉</p>
             ) : (
@@ -82,7 +82,7 @@ export default function OverviewPage() {
                 {o.waiting.longest.map((w) => (
                   <li key={w.conversationId} className="py-2.5 flex flex-wrap items-center gap-3 text-sm">
                     <span className="flex-1 min-w-[200px]">
-                      <span className="text-white">{w.customerName}</span> <span className="text-slate-400">in {w.projectName}</span>
+                      <span className="text-foreground">{w.customerName}</span> <span className="text-slate-400">in {w.projectName}</span>
                       <span className="block text-[11px] text-slate-500">Lead: {w.designerName || "—"}</span>
                     </span>
                     <span className="text-xs text-slate-300">

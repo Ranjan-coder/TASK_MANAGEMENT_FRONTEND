@@ -40,7 +40,7 @@ export function useOffensiveConfirm() {
   const offensiveDialog = pending ? (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
       <div role="alertdialog" aria-modal="true" aria-labelledby="offensive-title" aria-describedby="offensive-body" className="w-full max-w-sm rounded-2xl border border-amber-500/30 bg-slate-900 p-5 shadow-2xl">
-        <h2 id="offensive-title" className="text-base font-semibold text-white flex items-center gap-2">
+        <h2 id="offensive-title" className="text-base font-semibold text-foreground flex items-center gap-2">
           <AlertTriangle className="h-5 w-5 text-amber-300" /> Send anyway?
         </h2>
         <p id="offensive-body" className="mt-2 text-sm text-slate-300">
@@ -111,7 +111,7 @@ export function ModerationWarningPopup({ conversationId, warningAt, active }: { 
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
       <div role="alertdialog" aria-modal="true" aria-labelledby="modwarn-title" className="w-full max-w-md rounded-2xl border border-rose-500/30 bg-slate-900 p-6 shadow-2xl text-center">
         <AlertTriangle className="h-10 w-10 text-amber-300 mx-auto" />
-        <h2 id="modwarn-title" className="mt-3 text-base font-semibold text-white">Please keep it respectful</h2>
+        <h2 id="modwarn-title" className="mt-3 text-base font-semibold text-foreground">Please keep it respectful</h2>
         <p className="mt-2 text-sm text-slate-300">
           This conversation is moving towards abusive language. This chat has been flagged for review by the management team.
         </p>

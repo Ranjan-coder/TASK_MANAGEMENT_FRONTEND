@@ -23,7 +23,7 @@ export default function ReceiptPage() {
   return (
     <div className="max-w-2xl mx-auto space-y-4 pb-6">
       <div className="flex items-center justify-between print:hidden">
-        <button onClick={() => router.back()} className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-white">
+        <button onClick={() => router.back()} className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-foreground">
           <ArrowLeft className="h-4 w-4" /> Back
         </button>
         <button onClick={() => window.print()} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-violet-600 text-white text-xs font-semibold">
@@ -31,7 +31,7 @@ export default function ReceiptPage() {
         </button>
       </div>
 
-      <article className="bg-white text-slate-900 rounded-2xl p-6 sm:p-10 shadow-xl print:shadow-none print:rounded-none print:p-0" aria-label="Payment receipt">
+      <article className="theme-static bg-white text-slate-900 rounded-2xl p-6 sm:p-10 shadow-xl print:shadow-none print:rounded-none print:p-0" aria-label="Payment receipt">
         <header className="flex flex-wrap justify-between gap-4 border-b border-slate-200 pb-5">
           <div>
             <p className="text-xl font-bold">{r.company.name}</p>

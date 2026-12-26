@@ -20,8 +20,10 @@ import {
   Key,
   Flag,
   BellRing,
-  ShieldCheck
+  ShieldCheck,
+  Palette
 } from "lucide-react";
+import { ThemePicker } from "@/components/theme/ThemePicker";
 import { KeySetupWizard } from "../chat/components/KeySetupWizard";
 import { LeaveStatus } from "@/components/shared/LeaveStatus";
 import { ReportsSection } from "@/components/shared/ReportsSection";
@@ -36,7 +38,7 @@ export default function SettingsPage() {
   const user = useAuthStore((s) => s.user);
   const setUser = useAuthStore((s) => s.setUser);
 
-  const [activeSection, setActiveSection] = useState<"profile" | "security" | "sessions" | "encryption" | "reports" | "notifications" | "privacy">("profile");
+  const [activeSection, setActiveSection] = useState<"profile" | "security" | "sessions" | "encryption" | "reports" | "notifications" | "privacy" | "appearance">("profile");
   // Department and designation are assigned by an admin (Users), so only name and photo are editable here
   const [profileForm, setProfileForm] = useState({
     name: user?.name ?? "",
@@ -51,7 +53,7 @@ export default function SettingsPage() {
   // Deep link: /settings?section=security (used for forced password changes)
   useEffect(() => {
     const section = new URLSearchParams(window.location.search).get("section");
-    if (section === "security" || section === "sessions" || section === "encryption" || section === "profile" || section === "reports" || section === "notifications" || section === "privacy") {
+    if (section === "security" || section === "sessions" || section === "encryption" || section === "profile" || section === "reports" || section === "notifications" || section === "privacy" || section === "appearance") {
       setActiveSection(section);
     }
   }, []);
@@ -63,7 +65,7 @@ export default function SettingsPage() {
   // The product owner has no organisation profile, chats or personal data here
   const isPlatformOwner = user?.role === "platform_owner";
   useEffect(() => {
-    if (isPlatformOwner && !["security", "sessions"].includes(activeSection)) setActiveSection("security");
+    if (isPlatformOwner && !["security", "sessions", "appearance"].includes(activeSection)) setActiveSection("security");
   }, [isPlatformOwner, activeSection]);
 
   const passwordMutation = useMutation({
@@ -217,7 +219,8 @@ export default function SettingsPage() {
   const sections = isPlatformOwner
     ? [
         { id: "security", label: "Security", icon: Shield },
-        { id: "sessions", label: "Devices", icon: Laptop }
+        { id: "sessions", label: "Devices", icon: Laptop },
+        { id: "appearance", label: "Appearance", icon: Palette }
       ]
     : [
     { id: "profile", label: "Profile & Avatar", icon: User },
@@ -227,13 +230,14 @@ export default function SettingsPage() {
     // Org-wide: anyone who can be reported or file a report needs this tab (not only reviewers)
     ...(user && user.role !== "marketing" && orgHasModule(user, "reports") ? [{ id: "reports", label: "Reports", icon: Flag }] : []),
     { id: "notifications", label: "Notifications", icon: BellRing },
+    { id: "appearance", label: "Appearance", icon: Palette },
     { id: "privacy", label: "Privacy & data", icon: ShieldCheck }
   ];
 
   return (
     <div className="max-w-4xl space-y-6 pb-20">
       <div>
-        <h1 className="text-2xl font-bold text-white tracking-tight">Settings</h1>
+        <h1 className="text-2xl font-bold text-foreground tracking-tight">Settings</h1>
         <p className="text-slate-400 text-xs mt-1">Manage your profile, security, signed-in devices and chat encryption</p>
       </div>
 
@@ -254,7 +258,7 @@ export default function SettingsPage() {
                 className={`flex items-center gap-2.5 px-4 py-2.5 rounded-xl text-xs font-medium text-left transition-all ${
                   isActive
                     ? "bg-violet-600/20 border border-violet-500/40 text-violet-300 font-semibold shadow-sm shadow-violet-500/10"
-                    : "text-slate-400 hover:text-white hover:bg-slate-900 border border-transparent"
+                    : "text-slate-400 hover:text-foreground hover:bg-slate-900 border border-transparent"
                 }`}
               >
                 <Icon className={`h-4 w-4 ${isActive ? "text-violet-400" : "text-slate-400"}`} />
@@ -282,7 +286,7 @@ export default function SettingsPage() {
           {activeSection === "profile" && (
             <div className="space-y-6">
               <div>
-                <h2 className="text-base font-semibold text-white">Profile Photo & Avatar</h2>
+                <h2 className="text-base font-semibold text-foreground">Profile Photo & Avatar</h2>
                 <p className="text-slate-400 text-xs mt-0.5">
                   Upload a photo directly or provide an image link. This will be displayed in the top navbar and across your team tasks.
                 </p>
@@ -368,7 +372,7 @@ export default function SettingsPage() {
                       placeholder="https://example.com/avatar.jpg"
                       value={profileForm.avatarUrl}
                       onChange={(e) => setProfileForm((f) => ({ ...f, avatarUrl: e.target.value }))}
-                      className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-white placeholder-slate-600 text-xs focus:outline-none focus:ring-1 focus:ring-violet-500"
+                      className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-foreground placeholder-slate-600 text-xs focus:outline-none focus:ring-1 focus:ring-violet-500"
                     />
                   </div>
                 </div>
@@ -386,7 +390,7 @@ export default function SettingsPage() {
                       value={profileForm.name}
                       onChange={(e) => setProfileForm((f) => ({ ...f, name: e.target.value }))}
                       placeholder="Your full name"
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/60 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500 transition text-xs font-medium"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/60 border border-slate-800 text-foreground placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500 transition text-xs font-medium"
                     />
                   </div>
 
@@ -458,7 +462,7 @@ export default function SettingsPage() {
 
           {activeSection === "security" && (
             <div className="space-y-5">
-              <h2 className="text-base font-semibold text-white">Security Settings</h2>
+              <h2 className="text-base font-semibold text-foreground">Security Settings</h2>
               {user?.mustChangePassword && (
                 <div role="alert" className="p-3.5 rounded-xl border border-amber-500/40 bg-amber-500/10 text-amber-200 text-xs">
                   For your security, set a new password before using the rest of the app. Then turn on two-factor authentication.
@@ -496,7 +500,7 @@ export default function SettingsPage() {
                         autoComplete={field === "currentPassword" ? "current-password" : "new-password"}
                         value={pwForm[field as keyof typeof pwForm]}
                         onChange={(e) => setPwForm((f) => ({ ...f, [field]: e.target.value }))}
-                        className="w-full px-3.5 py-2 rounded-xl bg-slate-950/60 border border-slate-800 text-white focus:outline-none focus:ring-2 focus:ring-violet-500 transition text-xs"
+                        className="w-full px-3.5 py-2 rounded-xl bg-slate-950/60 border border-slate-800 text-foreground focus:outline-none focus:ring-2 focus:ring-violet-500 transition text-xs"
                       />
                     </div>
                   ))}
@@ -517,7 +521,7 @@ export default function SettingsPage() {
             <div className="space-y-4">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
-                  <h2 className="text-base font-semibold text-white">Devices</h2>
+                  <h2 className="text-base font-semibold text-foreground">Devices</h2>
                   <p className="text-slate-400 text-xs mt-0.5">
                     Devices signed in to your account. Signing a device out ends its session immediately and removes its
                     copy of your chat keys the next time it's used.
@@ -595,11 +599,20 @@ export default function SettingsPage() {
           {activeSection === "reports" && <ReportsSection />}
           {activeSection === "notifications" && <NotificationsSection />}
           {activeSection === "privacy" && <PrivacySection />}
+          {activeSection === "appearance" && (
+            <div className="space-y-4">
+              <div>
+                <h2 className="text-base font-semibold text-foreground">Appearance</h2>
+                <p className="text-xs text-slate-400 mt-1">Choose how the app looks on this device.</p>
+              </div>
+              <ThemePicker />
+            </div>
+          )}
 
           {activeSection === "encryption" && (
             <div className="space-y-5">
               <div>
-                <h2 className="text-base font-semibold text-white">End-to-End Chat Encryption</h2>
+                <h2 className="text-base font-semibold text-foreground">End-to-End Chat Encryption</h2>
                 <p className="text-slate-400 text-xs mt-0.5">
                   Messages are encrypted in your browser. Your keys sync to every device you sign in on, protected by your password.
                 </p>

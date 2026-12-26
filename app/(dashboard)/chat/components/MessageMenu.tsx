@@ -90,7 +90,7 @@ export function MessageMenu() {
             <button
               onClick={() => setPicker(false)}
               aria-label="Back to message options"
-              className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800"
+              className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-foreground hover:bg-slate-800"
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
@@ -122,7 +122,7 @@ export function MessageMenu() {
           <button
             onClick={() => setPicker(true)}
             aria-label="More reactions"
-            className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800"
+            className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-foreground hover:bg-slate-800"
           >
             <Plus className="h-4 w-4" />
           </button>

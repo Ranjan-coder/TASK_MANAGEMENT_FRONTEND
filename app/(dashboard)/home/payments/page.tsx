@@ -21,11 +21,11 @@ export default function PaymentsPage() {
 
   return (
     <div className="max-w-3xl mx-auto space-y-6 pb-6">
-      <Link href="/home" className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-white">
+      <Link href="/home" className="inline-flex items-center gap-1.5 text-sm text-slate-400 hover:text-foreground">
         <ArrowLeft className="h-4 w-4" /> Home
       </Link>
       <div>
-        <h1 className="text-2xl font-bold text-white">Payments</h1>
+        <h1 className="text-2xl font-bold text-foreground">Payments</h1>
         <p className="text-sm text-slate-400">Your payment schedule, receipts and invoices.</p>
       </div>
 
@@ -58,7 +58,7 @@ function ProjectPayments({ project, onPay }: { project: CustomerSchedule; onPay:
     <section className="rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-5 space-y-4" aria-labelledby={`p-${project.projectId}`}>
       <div className="flex flex-wrap items-end gap-3">
         <div className="flex-1 min-w-0">
-          <h2 id={`p-${project.projectId}`} className="font-semibold text-white truncate">{project.projectName}</h2>
+          <h2 id={`p-${project.projectId}`} className="font-semibold text-foreground truncate">{project.projectName}</h2>
           <p className="text-xs text-slate-400">Contract value {inr(s.contractValuePaise)}{project.gstRatePct ? ` (incl. ${project.gstRatePct}% GST)` : ""}</p>
         </div>
         <div className="text-right">
@@ -76,7 +76,7 @@ function ProjectPayments({ project, onPay }: { project: CustomerSchedule; onPay:
           <li key={m._id} className="p-3 sm:p-4 flex flex-wrap items-center gap-3">
             <StatusIcon m={m} />
             <div className="flex-1 min-w-[160px]">
-              <p className="text-sm text-white">{m.title}</p>
+              <p className="text-sm text-foreground">{m.title}</p>
               <p className={cn("text-xs", m.overdue ? "text-rose-300" : "text-slate-400")}>
                 {m.status === "paid" && m.paid
                   ? `Paid ${fmt(m.paid.paidOn)} · ${METHOD_LABEL[m.paid.method]}`
@@ -90,7 +90,7 @@ function ProjectPayments({ project, onPay }: { project: CustomerSchedule; onPay:
               </p>
               {m.status === "upcoming" && m.lastClaimRejection && <p className="text-xs text-amber-300 mt-0.5">We couldn&apos;t confirm your last payment: {m.lastClaimRejection.note}</p>}
             </div>
-            <p className={cn("text-sm font-semibold", m.status === "waived" ? "text-slate-500 line-through" : "text-white")}>{inr(m.amountPaise)}</p>
+            <p className={cn("text-sm font-semibold", m.status === "waived" ? "text-slate-500 line-through" : "text-foreground")}>{inr(m.amountPaise)}</p>
             <div className="flex gap-2 w-full sm:w-auto">
               {m.status === "upcoming" && (
                 <button type="button" onClick={() => onPay(m)} className="flex-1 sm:flex-none px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-white text-xs font-semibold">
@@ -145,14 +145,14 @@ function PayToCard({ payTo }: { payTo: PayTo }) {
     value ? (
       <div className="flex items-center justify-between gap-2 py-1.5">
         <span className="text-xs text-slate-400">{label}</span>
-        <button type="button" onClick={() => copy(value, label)} className="inline-flex items-center gap-1.5 text-sm text-white font-mono hover:text-violet-200" aria-label={`Copy ${label}`}>
+        <button type="button" onClick={() => copy(value, label)} className="inline-flex items-center gap-1.5 text-sm text-foreground font-mono hover:text-violet-200" aria-label={`Copy ${label}`}>
           {value} <Copy className="h-3.5 w-3.5 text-slate-500" />
         </button>
       </div>
     ) : null;
   return (
     <section className="rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-5" aria-labelledby="payto">
-      <h2 id="payto" className="font-semibold text-white">How to pay</h2>
+      <h2 id="payto" className="font-semibold text-foreground">How to pay</h2>
       <p className="text-xs text-slate-400 mb-2">Pay {payTo.companyName} by UPI or bank transfer, then tap &ldquo;I&apos;ve paid&rdquo; with the reference.</p>
       <div className="divide-y divide-slate-800">
         <Row label="UPI ID" value={payTo.upiId} />
@@ -197,8 +197,8 @@ function PayDialog({ payTo, project, milestone, onClose }: { payTo: PayTo; proje
     <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/70 backdrop-blur-sm sm:p-4">
       <div role="dialog" aria-modal="true" aria-labelledby="pay-title" className="w-full max-w-md max-h-[92vh] overflow-y-auto bg-slate-900 rounded-t-2xl sm:rounded-2xl border border-slate-700">
         <div className="flex items-center justify-between px-5 py-3 border-b border-slate-800">
-          <h2 id="pay-title" className="text-base font-semibold text-white">{milestone.title} · {inr(milestone.amountPaise)}</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-white"><X className="h-5 w-5" /></button>
+          <h2 id="pay-title" className="text-base font-semibold text-foreground">{milestone.title} · {inr(milestone.amountPaise)}</h2>
+          <button type="button" onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-foreground"><X className="h-5 w-5" /></button>
         </div>
         <div className="p-5 space-y-4">
           {payTo.upiId && isPhone && (
@@ -209,7 +209,7 @@ function PayDialog({ payTo, project, milestone, onClose }: { payTo: PayTo; proje
           <p className="text-xs text-slate-400">After paying, tell us the details so we can match it with our bank statement.</p>
           <label className="block text-xs text-slate-300">
             How did you pay?
-            <select value={method} onChange={(e) => setMethod(e.target.value as PayMethod)} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm">
+            <select value={method} onChange={(e) => setMethod(e.target.value as PayMethod)} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm">
               {(Object.keys(METHOD_LABEL) as PayMethod[]).map((m) => (
                 <option key={m} value={m}>{METHOD_LABEL[m]}</option>
               ))}
@@ -218,17 +218,17 @@ function PayDialog({ payTo, project, milestone, onClose }: { payTo: PayTo; proje
           {needsRef && (
             <label className="block text-xs text-slate-300">
               {method === "cheque" ? "Cheque number" : "UTR / transaction reference"}
-              <input value={reference} onChange={(e) => setReference(e.target.value.slice(0, 60))} inputMode={method === "cheque" ? "numeric" : "text"} placeholder={method === "upi" ? "12-digit UPI reference" : ""} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm font-mono" />
+              <input value={reference} onChange={(e) => setReference(e.target.value.slice(0, 60))} inputMode={method === "cheque" ? "numeric" : "text"} placeholder={method === "upi" ? "12-digit UPI reference" : ""} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm font-mono" />
             </label>
           )}
           <div className="grid grid-cols-2 gap-3">
             <label className="block text-xs text-slate-300">
               Amount paid (₹)
-              <input value={amount} onChange={(e) => setAmount(e.target.value)} inputMode="decimal" className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm" />
+              <input value={amount} onChange={(e) => setAmount(e.target.value)} inputMode="decimal" className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm" />
             </label>
             <label className="block text-xs text-slate-300">
               Paid on
-              <input type="date" value={paidOn} max={new Date().toISOString().slice(0, 10)} onChange={(e) => setPaidOn(e.target.value)} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm" />
+              <input type="date" value={paidOn} max={new Date().toISOString().slice(0, 10)} onChange={(e) => setPaidOn(e.target.value)} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm" />
             </label>
           </div>
           <button type="button" onClick={submit} disabled={sending || !amountPaise || (needsRef && reference.trim().length < 4)} className="w-full py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-sm font-semibold disabled:opacity-40">

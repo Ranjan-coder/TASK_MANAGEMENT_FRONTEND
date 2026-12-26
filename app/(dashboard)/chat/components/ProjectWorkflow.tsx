@@ -120,7 +120,7 @@ export function ApprovalCard({
           <button type="button" disabled={busy} onClick={() => run(() => extrasApi.decide(approval._id, "approved"), "Design approved")} className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold disabled:opacity-50">
             Approve
           </button>
-          <button type="button" disabled={busy} onClick={() => setMode("changes")} className="px-3 py-1.5 rounded-lg border border-current/40 hover:bg-white/5">
+          <button type="button" disabled={busy} onClick={() => setMode("changes")} className="px-3 py-1.5 rounded-lg border border-current/40 hover:bg-slate-500/10">
             Request changes
           </button>
         </div>
@@ -133,7 +133,7 @@ export function ApprovalCard({
             onChange={(e) => setComment(e.target.value.slice(0, 1000))}
             rows={2}
             placeholder="What would you like changed?"
-            className="w-full rounded-lg bg-slate-950/70 border border-slate-700 px-2 py-1.5 text-white placeholder-slate-500"
+            className="w-full rounded-lg bg-slate-950/70 border border-slate-700 px-2 py-1.5 text-foreground placeholder-slate-500"
           />
           <div className="flex gap-2">
             <button type="button" disabled={busy || comment.trim().length < 3} onClick={() => run(() => extrasApi.decide(approval._id, "changes_requested", comment.trim()), "Sent to your designer")} className="px-3 py-1.5 rounded-lg bg-sky-600 text-white font-semibold disabled:opacity-40">
@@ -176,12 +176,12 @@ export function RequestApprovalDialog({ fileName, onCancel, onSubmit }: { fileNa
         }}
         className="w-full max-w-sm rounded-2xl border border-slate-700 bg-slate-900 p-5 space-y-3"
       >
-        <h2 id="req-approval-title" className="text-base font-semibold text-white flex items-center gap-2">
+        <h2 id="req-approval-title" className="text-base font-semibold text-foreground flex items-center gap-2">
           <FileCheck2 className="h-5 w-5 text-emerald-300" /> Ask for approval
         </h2>
         <label className="block text-xs text-slate-300">
           What is this design?
-          <input autoFocus required minLength={2} maxLength={100} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Kitchen layout v2" className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm" />
+          <input autoFocus required minLength={2} maxLength={100} value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Kitchen layout v2" className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm" />
         </label>
         <p className="text-[11px] text-slate-500">
           The customer gets Approve / Request changes buttons. The title and their answer are kept as a sign-off record that your admins can see; the design file itself stays encrypted.

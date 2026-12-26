@@ -47,7 +47,7 @@ function HeaderMore({ items }: { items: { label: string; icon: typeof Key; onCli
         aria-label="More chat actions"
         aria-haspopup="menu"
         aria-expanded={open}
-        className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition"
+        className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-foreground hover:bg-slate-800 transition"
       >
         <MoreVertical className="h-4 w-4" />
       </button>
@@ -95,7 +95,7 @@ export function ChatHeader({ conv, user, showGroupInfo, onBack, onToggleGroupInf
     <div className="relative z-30 h-14 px-3 sm:px-4 flex items-center gap-2 sm:gap-3 border-b border-slate-800 bg-slate-900/80 backdrop-blur-sm shrink-0">
       <button
         onClick={onBack}
-        className="md:hidden h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition shrink-0"
+        className="md:hidden h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-foreground hover:bg-slate-800 transition shrink-0"
         aria-label="Back to conversations"
       >
         <ArrowLeft className="h-4 w-4" />
@@ -106,7 +106,7 @@ export function ChatHeader({ conv, user, showGroupInfo, onBack, onToggleGroupInf
       </div>
 
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-semibold text-white truncate">{label}</p>
+        <p className="text-sm font-semibold text-foreground truncate">{label}</p>
         <p className={cn("text-[11px] truncate", subtitle.startsWith("●") ? "text-emerald-400" : "text-slate-400")}>{subtitle}</p>
       </div>
 
@@ -133,7 +133,7 @@ export function ChatHeader({ conv, user, showGroupInfo, onBack, onToggleGroupInf
           onClick={onOpenSearch}
           title="Search this chat"
           aria-label="Search this chat"
-          className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition"
+          className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-foreground hover:bg-slate-800 transition"
         >
           <Search className="h-4 w-4" />
         </button>
@@ -142,7 +142,7 @@ export function ChatHeader({ conv, user, showGroupInfo, onBack, onToggleGroupInf
           onClick={onOpenFiles}
           title="Shared files"
           aria-label="Shared files"
-          className="hidden md:flex h-8 w-8 rounded-lg items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition"
+          className="hidden md:flex h-8 w-8 rounded-lg items-center justify-center text-slate-400 hover:text-foreground hover:bg-slate-800 transition"
         >
           <FolderOpen className="h-4 w-4" />
         </button>
@@ -186,7 +186,7 @@ export function ChatHeader({ conv, user, showGroupInfo, onBack, onToggleGroupInf
             aria-label="Group info"
             className={cn(
               "h-8 w-8 rounded-lg flex items-center justify-center transition",
-              showGroupInfo ? "bg-violet-600/25 text-violet-400" : "text-slate-400 hover:text-white hover:bg-slate-800"
+              showGroupInfo ? "bg-violet-600/25 text-violet-400" : "text-slate-400 hover:text-foreground hover:bg-slate-800"
             )}
           >
             <Info className="h-4 w-4" />

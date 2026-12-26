@@ -62,7 +62,7 @@ export function ChatSidebar({ className, needsKeySetup, onOpenKeySetup, onOpenKe
           <div className="flex items-center justify-between mb-3">
             <div className="flex items-center gap-2">
               <MessageSquare className="h-4 w-4 text-violet-400" />
-              <span className="font-bold text-white text-sm tracking-tight">Messages</span>
+              <span className="font-bold text-foreground text-sm tracking-tight">Messages</span>
               {totalUnread > 0 && (
                 <span className="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-violet-600 text-white min-w-[18px] text-center">
                   {totalUnread > 99 ? "99+" : totalUnread}
@@ -293,7 +293,7 @@ function ConvItem({ conv, userId, isActive, onlineUsers, onClick }: ConvItemProp
           <span
             className={cn(
               "text-sm truncate",
-              hasUnread ? "font-semibold text-white" : "font-medium text-slate-300"
+              hasUnread ? "font-semibold text-foreground" : "font-medium text-slate-300"
             )}
           >
             {label}
@@ -307,7 +307,7 @@ function ConvItem({ conv, userId, isActive, onlineUsers, onClick }: ConvItemProp
             {/* Someone @mentioned me: stands out even in a muted chat */}
             {(conv.mentionCount || 0) > 0 && (
               <span
-                className="h-5 min-w-5 px-1 rounded-full bg-amber-500 text-slate-950 text-[10px] font-bold flex items-center justify-center"
+                className="theme-static h-5 min-w-5 px-1 rounded-full bg-amber-500 text-slate-950 text-[10px] font-bold flex items-center justify-center"
                 aria-label={`${conv.mentionCount} unread mentions`}
               >
                 <AtSign className="h-3 w-3" />

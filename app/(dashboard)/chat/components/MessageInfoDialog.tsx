@@ -45,8 +45,8 @@ export function MessageInfoDialog({ message, receipts, onClose }: { message: Mes
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-white">Message info</h2>
-          <button onClick={onClose} aria-label="Close" className="h-7 w-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800">
+          <h2 className="text-sm font-semibold text-foreground">Message info</h2>
+          <button onClick={onClose} aria-label="Close" className="h-7 w-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-foreground hover:bg-slate-800">
             <X className="h-4 w-4" />
           </button>
         </div>

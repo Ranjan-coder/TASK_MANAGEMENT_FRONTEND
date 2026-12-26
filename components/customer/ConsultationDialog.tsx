@@ -34,11 +34,11 @@ export function ConsultationDialog({ campaign, onClose }: { campaign: PublicCamp
               <CalendarCheck className="h-5 w-5" />
             </span>
             <div>
-              <h2 id="consult-title" className="text-base font-semibold text-white">Book a free consultation</h2>
+              <h2 id="consult-title" className="text-base font-semibold text-foreground">Book a free consultation</h2>
               <p className="text-xs text-slate-400">About: {campaign.title}</p>
             </div>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-white">
+          <button type="button" onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-foreground">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -56,7 +56,7 @@ export function ConsultationDialog({ campaign, onClose }: { campaign: PublicCamp
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             placeholder="e.g. 3BHK in Whitefield, looking at kitchen and wardrobes"
-            className="w-full px-3 py-2 rounded-xl bg-slate-950/60 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+            className="w-full px-3 py-2 rounded-xl bg-slate-950/60 border border-slate-700 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
           />
         </div>
         <button type="submit" disabled={busy} className="w-full py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 disabled:opacity-60 text-white text-sm font-semibold">

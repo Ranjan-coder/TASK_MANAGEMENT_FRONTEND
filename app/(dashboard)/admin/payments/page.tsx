@@ -14,7 +14,7 @@ import { useAuthStore } from "@/store/authStore";
 import { can, isAdmin } from "@/lib/permissions";
 
 const fmt = (d?: string | null) => (d ? new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }) : "—");
-const input = "w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-500";
+const input = "w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-violet-500";
 
 /** Admin: payment schedules, confirming payments, receipts and invoices (R9). */
 export default function PaymentsAdminPage() {
@@ -36,7 +36,7 @@ export default function PaymentsAdminPage() {
           <IndianRupee className="h-5 w-5 text-emerald-300" />
         </div>
         <div className="flex-1 min-w-[220px]">
-          <h1 className="text-2xl font-bold text-white">Payments</h1>
+          <h1 className="text-2xl font-bold text-foreground">Payments</h1>
           <p className="text-sm text-slate-400">Customers pay by UPI or bank transfer and tell us the reference. Check it against the bank statement, then confirm to issue the receipt.</p>
         </div>
         {admin && <button onClick={() => setShowSettings(true)} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-slate-700 text-sm text-slate-200 hover:border-slate-500">
@@ -46,7 +46,7 @@ export default function PaymentsAdminPage() {
 
       <div className="flex gap-2">
         {(["all", "verifying", "overdue"] as const).map((f) => (
-          <button key={f} onClick={() => setFilter(f)} aria-pressed={filter === f} className={cn("px-3 py-1.5 rounded-lg border text-xs", filter === f ? "bg-violet-600/25 border-violet-500/50 text-white" : "border-slate-700 text-slate-300")}>
+          <button key={f} onClick={() => setFilter(f)} aria-pressed={filter === f} className={cn("px-3 py-1.5 rounded-lg border text-xs", filter === f ? "bg-violet-600/25 border-violet-500/50 text-foreground" : "border-slate-700 text-slate-300")}>
             {f === "all" ? "All" : f === "verifying" ? "To confirm" : "Overdue"}
           </button>
         ))}
@@ -66,7 +66,7 @@ export default function PaymentsAdminPage() {
                   <li key={r.projectId}>
                     <button onClick={() => setOpenId(r.projectId)} className="w-full text-left bg-slate-900/80 border border-slate-800 hover:border-slate-600 rounded-xl p-4 flex flex-wrap items-center gap-3">
                       <span className="flex-1 min-w-[200px]">
-                        <span className="block text-sm text-white">{r.projectName}</span>
+                        <span className="block text-sm text-foreground">{r.projectName}</span>
                         <span className="block text-[11px] text-slate-400">{r.customers.map((c) => c.name).join(", ")} · lead {r.leadDesigner || "—"}</span>
                       </span>
                       <span className="text-xs text-slate-300 w-40">
@@ -169,8 +169,8 @@ function ScheduleDrawer({ projectId, onClose }: { projectId: string; onClose: ()
     <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm" onClick={onClose}>
       <aside role="dialog" aria-modal="true" aria-labelledby="pay-drawer" onClick={(e) => e.stopPropagation()} className="w-full max-w-2xl h-full overflow-y-auto bg-slate-900 border-l border-slate-700">
         <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-3 border-b border-slate-800 bg-slate-900">
-          <h2 id="pay-drawer" className="text-lg font-semibold text-white">{data?.projectName || "Payments"}</h2>
-          <button onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-white"><X className="h-5 w-5" /></button>
+          <h2 id="pay-drawer" className="text-lg font-semibold text-foreground">{data?.projectName || "Payments"}</h2>
+          <button onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-foreground"><X className="h-5 w-5" /></button>
         </div>
         {isLoading ? (
           <p className="p-5 text-sm text-slate-400">Loading…</p>
@@ -305,7 +305,7 @@ function MilestoneActions({ projectId, m, onDone }: { projectId: string; m: Admi
     <div className={cn("rounded-xl border p-3 text-xs space-y-2", m.status === "verifying" ? "border-amber-500/40 bg-amber-500/5" : m.status === "paid" ? "border-emerald-500/30 bg-emerald-500/5" : "border-slate-800")}>
       <div className="flex flex-wrap items-center gap-2">
         {m.status === "paid" ? <CheckCircle2 className="h-4 w-4 text-emerald-400" /> : m.status === "verifying" ? <Clock className="h-4 w-4 text-amber-300" /> : <IndianRupee className="h-4 w-4 text-slate-500" />}
-        <span className="text-sm text-white flex-1">{m.title} · {inr(m.amountPaise)}</span>
+        <span className="text-sm text-foreground flex-1">{m.title} · {inr(m.amountPaise)}</span>
         {m.status === "paid" && (
           <Link href={`/receipts/${projectId}/${m._id}`} className="inline-flex items-center gap-1 text-slate-300 hover:underline"><ReceiptIcon className="h-3.5 w-3.5" /> {m.paid?.receiptNo}</Link>
         )}
@@ -397,8 +397,8 @@ function PaymentSettings({ onClose }: { onClose: () => void }) {
     <div className="fixed inset-0 z-50 flex items-stretch sm:items-center justify-center bg-black/70 backdrop-blur-sm sm:p-4" role="dialog" aria-modal="true" aria-labelledby="pay-settings">
       <form onSubmit={(e) => { e.preventDefault(); save.mutate(); }} className="w-full max-w-lg max-h-full sm:max-h-[92vh] overflow-y-auto bg-slate-900 sm:rounded-2xl border border-slate-700">
         <div className="sticky top-0 flex items-center justify-between px-5 py-3 border-b border-slate-800 bg-slate-900">
-          <h2 id="pay-settings" className="text-lg font-semibold text-white">Payment details</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-white"><X className="h-5 w-5" /></button>
+          <h2 id="pay-settings" className="text-lg font-semibold text-foreground">Payment details</h2>
+          <button type="button" onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-foreground"><X className="h-5 w-5" /></button>
         </div>
         <div className="p-5 space-y-3">
           <p className="text-xs text-slate-400">Shown to customers on their Payments page and receipts. Changes are recorded in the audit log — double-check account numbers.</p>

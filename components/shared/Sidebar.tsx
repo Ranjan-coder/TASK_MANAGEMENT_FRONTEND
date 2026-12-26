@@ -126,7 +126,7 @@ export function Sidebar() {
           <div className="flex items-center gap-3">
             <ProductLogo className="h-9 w-9" />
             <div>
-              <span className="font-bold text-base text-white tracking-tight block truncate max-w-[150px]" title={appName}>
+              <span className="font-bold text-base text-foreground tracking-tight block truncate max-w-[150px]" title={appName}>
                 {appName}
               </span>
               <span className="text-[10px] text-slate-400 font-medium uppercase tracking-wider block">Enterprise Hub</span>
@@ -136,7 +136,7 @@ export function Sidebar() {
           {/* Close button on mobile */}
           <button
             onClick={() => setMobileSidebarOpen(false)}
-            className="md:hidden h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition"
+            className="md:hidden h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-foreground hover:bg-slate-800 transition"
             aria-label="Close menu"
           >
             <X className="h-4 w-4" />

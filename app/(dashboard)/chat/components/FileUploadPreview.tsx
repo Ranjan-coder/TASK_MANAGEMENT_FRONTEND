@@ -149,7 +149,7 @@ export function FileUploadPreview({ conversationId, sendKey, onUploaded, onCance
                 setPending(null);
                 onCancel();
               }}
-              className="h-7 w-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-700 transition"
+              className="h-7 w-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-foreground hover:bg-slate-700 transition"
             >
               <X className="h-3.5 w-3.5" />
             </button>

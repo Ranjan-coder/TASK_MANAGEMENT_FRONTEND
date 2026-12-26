@@ -6,6 +6,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useAuth } from "@/hooks/useAuth";
 import { useUIStore } from "@/store/uiStore";
 import { NotificationBell } from "@/components/notifications/NotificationBell";
+import { ThemeToggle } from "@/components/theme/ThemeToggle";
 import {
   Search,
   Plus,
@@ -69,12 +70,12 @@ export function Topbar() {
       <div className="flex items-center gap-2.5 sm:gap-3">
         <button
           onClick={toggleMobileSidebar}
-          className="md:hidden h-9 w-9 rounded-xl flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition border border-slate-800 shrink-0"
+          className="md:hidden h-9 w-9 rounded-xl flex items-center justify-center text-slate-400 hover:text-foreground hover:bg-slate-800 transition border border-slate-800 shrink-0"
           aria-label="Toggle navigation menu"
         >
           <Menu className="h-5 w-5" />
         </button>
-        <h1 className="text-base sm:text-lg font-bold text-white tracking-tight leading-tight truncate">
+        <h1 className="text-base sm:text-lg font-bold text-foreground tracking-tight leading-tight truncate">
           {getPageTitle()}
         </h1>
       </div>
@@ -85,7 +86,7 @@ export function Topbar() {
           <button
             type="submit"
             title="Search tasks"
-            className="absolute left-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-white transition"
+            className="absolute left-2.5 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-foreground transition"
           >
             <Search className="h-4 w-4" />
           </button>
@@ -119,6 +120,8 @@ export function Topbar() {
             <span>New Task</span>
           </Link>
         )}
+
+        <ThemeToggle />
 
         {/* Notification Bell */}
         <NotificationBell />
@@ -175,7 +178,7 @@ export function Topbar() {
             <div className="absolute right-0 mt-2 w-60 rounded-2xl bg-slate-900/95 backdrop-blur-2xl border border-slate-800 shadow-2xl shadow-black/60 p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150">
               {/* Header Info */}
               <div className="px-3 py-2.5 border-b border-slate-800/80 mb-1">
-                <p className="text-xs font-semibold text-white truncate">{user?.name}</p>
+                <p className="text-xs font-semibold text-foreground truncate">{user?.name}</p>
                 <p className="text-[11px] text-slate-400 truncate mt-0.5">{user?.email}</p>
                 <div className="flex items-center gap-1.5 mt-2">
                   <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-violet-600/20 text-violet-300 border border-violet-500/30 capitalize">
@@ -189,7 +192,7 @@ export function Topbar() {
                 <Link
                   href="/settings"
                   onClick={() => setIsMenuOpen(false)}
-                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-white hover:bg-slate-800/80 transition"
+                  className="flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-slate-300 hover:text-foreground hover:bg-slate-800/80 transition"
                 >
                   <Settings className="h-3.5 w-3.5 text-violet-400" />
                   <span>Profile & Settings</span>

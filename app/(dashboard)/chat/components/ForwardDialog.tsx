@@ -115,10 +115,10 @@ export function ForwardDialog({ message, onClose }: { message: Message; onClose:
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={onClose}>
       <div role="dialog" aria-modal="true" aria-label="Forward message" className="w-full max-w-sm rounded-2xl border border-slate-700 bg-slate-900 shadow-2xl flex flex-col max-h-[80vh]" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between px-4 h-12 border-b border-slate-800">
-          <h2 className="text-sm font-semibold text-white flex items-center gap-2">
+          <h2 className="text-sm font-semibold text-foreground flex items-center gap-2">
             <Forward className="h-4 w-4 text-violet-400" aria-hidden /> Forward to…
           </h2>
-          <button onClick={onClose} aria-label="Close" className="h-7 w-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800">
+          <button onClick={onClose} aria-label="Close" className="h-7 w-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-foreground hover:bg-slate-800">
             <X className="h-4 w-4" />
           </button>
         </div>

@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 const MAX = 8;
 type Row = ContactInput & { name: string; id: number };
 const keyOf = (r: Pick<ContactInput, "topic" | "label">) => (r.topic === "custom" ? `custom:${r.label.trim().toLowerCase()}` : r.topic);
-const input = "w-full px-2.5 py-1.5 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500";
+const input = "w-full px-2.5 py-1.5 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-xs placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500";
 
 /**
  * Edits one list of contacts: a project's own (admins + its manager) or the
@@ -87,8 +87,8 @@ export function ContactsEditor({
     <div className="fixed inset-0 z-50 flex items-stretch sm:items-center justify-center bg-black/70 backdrop-blur-sm sm:p-4">
       <div role="dialog" aria-modal="true" aria-labelledby="contacts-editor-title" className="w-full max-w-2xl max-h-full sm:max-h-[92vh] flex flex-col bg-slate-900 sm:rounded-2xl border border-slate-700 shadow-2xl">
         <div className="flex items-center justify-between px-5 py-3 border-b border-slate-800 shrink-0">
-          <h2 id="contacts-editor-title" className="text-base font-semibold text-white">{title}</h2>
-          <button type="button" onClick={onClose} disabled={saving} aria-label="Close" className="text-slate-400 hover:text-white">
+          <h2 id="contacts-editor-title" className="text-base font-semibold text-foreground">{title}</h2>
+          <button type="button" onClick={onClose} disabled={saving} aria-label="Close" className="text-slate-400 hover:text-foreground">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -147,7 +147,7 @@ export function ContactsEditor({
             </fieldset>
           ))}
           {rows.length < MAX && (
-            <button type="button" onClick={add} className="w-full py-2 rounded-lg border border-dashed border-slate-700 text-xs text-slate-300 hover:text-white hover:border-slate-500 inline-flex items-center justify-center gap-1">
+            <button type="button" onClick={add} className="w-full py-2 rounded-lg border border-dashed border-slate-700 text-xs text-slate-300 hover:text-foreground hover:border-slate-500 inline-flex items-center justify-center gap-1">
               <Plus className="h-3.5 w-3.5" /> Add contact
             </button>
           )}

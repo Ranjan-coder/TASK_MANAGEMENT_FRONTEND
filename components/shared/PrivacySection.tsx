@@ -66,7 +66,7 @@ export function PrivacySection() {
   return (
     <div className="space-y-6">
       <section className="space-y-2">
-        <h2 className="text-base font-semibold text-white flex items-center gap-2"><FileDown className="h-4 w-4 text-violet-300" /> Download your data</h2>
+        <h2 className="text-base font-semibold text-foreground flex items-center gap-2"><FileDown className="h-4 w-4 text-violet-300" /> Download your data</h2>
         <p className="text-xs text-slate-400">
           A file with your account details, projects, requests, ratings, reports and notifications. Your chats are end-to-end encrypted, so they&apos;re decrypted here on this device and added to the file — they never leave it unencrypted.
         </p>
@@ -77,7 +77,7 @@ export function PrivacySection() {
 
       {isCustomer && (
         <section className="space-y-2 pt-4 border-t border-slate-800">
-          <h2 className="text-base font-semibold text-white flex items-center gap-2"><Trash2 className="h-4 w-4 text-rose-300" /> Delete your account</h2>
+          <h2 className="text-base font-semibold text-foreground flex items-center gap-2"><Trash2 className="h-4 w-4 text-rose-300" /> Delete your account</h2>
           {pending ? (
             <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-100 space-y-2">
               <p>Your deletion request from {new Date(status.data!.createdAt).toLocaleDateString("en-IN")} is being processed. We&apos;ll finish within 30 days.</p>
@@ -97,7 +97,7 @@ export function PrivacySection() {
                 </button>
               ) : (
                 <div className="space-y-2">
-                  <textarea value={reason} onChange={(e) => setReason(e.target.value.slice(0, 1000))} rows={2} placeholder="Reason (optional)" className="w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-xs" />
+                  <textarea value={reason} onChange={(e) => setReason(e.target.value.slice(0, 1000))} rows={2} placeholder="Reason (optional)" className="w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-xs" />
                   <div className="flex gap-2">
                     <button type="button" onClick={requestDeletion} disabled={sending} className="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold disabled:opacity-50">
                       {sending ? "Sending…" : "Yes, delete my account"}

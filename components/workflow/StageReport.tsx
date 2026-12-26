@@ -18,11 +18,11 @@ export function StageReport() {
   return (
     <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 space-y-4">
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="text-sm font-semibold text-white flex items-center gap-1.5 flex-1">
+        <h2 className="text-sm font-semibold text-foreground flex items-center gap-1.5 flex-1">
           <Timer className="h-4 w-4" /> Time in each stage
         </h2>
         {[30, 90, 180, 365].map((d) => (
-          <button key={d} onClick={() => setDays(d)} aria-pressed={days === d} className={cn("px-2.5 py-1 rounded-lg border text-xs", days === d ? "bg-violet-600/25 border-violet-500/50 text-white" : "border-slate-700 text-slate-300")}>
+          <button key={d} onClick={() => setDays(d)} aria-pressed={days === d} className={cn("px-2.5 py-1 rounded-lg border text-xs", days === d ? "bg-violet-600/25 border-violet-500/50 text-foreground" : "border-slate-700 text-slate-300")}>
             {d === 365 ? "1 year" : `${d} days`}
           </button>
         ))}

@@ -13,7 +13,7 @@ type Mode = "email" | "phone";
 type PhoneStage = "enter-phone" | "enter-code" | "choose-org";
 
 const inputClass =
-  "w-full px-4 py-2.5 rounded-xl bg-slate-700/50 border border-slate-600 text-white placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500 transition";
+  "w-full px-4 py-2.5 rounded-xl bg-slate-700/50 border border-slate-600 text-foreground placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500 transition";
 const buttonClass =
   "w-full py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 disabled:opacity-60 text-white font-semibold transition-all duration-200";
 
@@ -137,7 +137,7 @@ export default function ForgotPasswordPage() {
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-4">
       <div className="w-full max-w-md bg-slate-800/60 backdrop-blur border border-slate-700 rounded-2xl p-8 shadow-2xl">
         <div className="mb-6 text-center">
-          <h1 className="text-2xl font-bold text-white">Forgot password</h1>
+          <h1 className="text-2xl font-bold text-foreground">Forgot password</h1>
           <p className="text-slate-400 mt-1 text-sm">Reset it with your email or your mobile number</p>
         </div>
 
@@ -167,7 +167,7 @@ export default function ForgotPasswordPage() {
         {mode === "email" &&
           (sent ? (
             <div className="text-center">
-              <h2 className="text-white font-semibold text-lg mb-2">Check your inbox</h2>
+              <h2 className="text-foreground font-semibold text-lg mb-2">Check your inbox</h2>
               <p className="text-slate-400 text-sm mb-6">
                 If <strong className="text-slate-300">{email}</strong> is registered, you&apos;ll receive a reset link within a few minutes.
               </p>
@@ -259,7 +259,7 @@ export default function ForgotPasswordPage() {
                 type="button"
                 disabled={loading}
                 onClick={() => resetFor(o.slug)}
-                className="w-full text-left px-4 py-3 rounded-xl bg-slate-700/50 border border-slate-600 hover:border-violet-500 text-white disabled:opacity-60"
+                className="w-full text-left px-4 py-3 rounded-xl bg-slate-700/50 border border-slate-600 hover:border-violet-500 text-foreground disabled:opacity-60"
               >
                 <span className="font-medium">{o.name}</span>
                 <span className="block text-xs text-slate-400">Organisation code: {o.slug}</span>

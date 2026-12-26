@@ -143,8 +143,8 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-4 bg-slate-50 dark:bg-slate-950">
-      <Card className="w-full max-w-md shadow-lg border-slate-200 dark:border-slate-800">
+    <div className="min-h-screen flex items-center justify-center p-4 bg-slate-950">
+      <Card className="w-full max-w-md shadow-lg border-slate-800">
         <CardHeader className="text-center space-y-1">
           <ProductLogo className="mx-auto h-12 w-12 mb-2" />
           <CardTitle className="text-xl">Sign in</CardTitle>
@@ -163,7 +163,7 @@ export default function LoginPage() {
           ) : !requires2FA ? (
             <form onSubmit={handleSubmit(onLoginSubmit)} className="space-y-4">
               <div className="space-y-1">
-                <label htmlFor="login-organisation" className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label htmlFor="login-organisation" className="text-xs font-semibold text-slate-300">
                   Organisation code
                 </label>
                 <Input
@@ -184,7 +184,7 @@ export default function LoginPage() {
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label className="text-xs font-semibold text-slate-300">
                   Email or mobile number
                 </label>
                 <Input
@@ -199,7 +199,7 @@ export default function LoginPage() {
               </div>
 
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label className="text-xs font-semibold text-slate-300">
                   Password
                 </label>
                 <Input
@@ -216,7 +216,7 @@ export default function LoginPage() {
                 <div className="flex justify-end pt-1">
                   <Link
                     href="/forgot-password"
-                    className="text-xs text-blue-600 hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300 font-medium transition-colors"
+                    className="text-xs text-blue-400 hover:text-blue-300 font-medium transition-colors"
                   >
                     Forgot password?
                   </Link>
@@ -224,7 +224,7 @@ export default function LoginPage() {
               </div>
 
 
-              <label htmlFor="login-trust" className="flex items-start gap-2 text-xs text-slate-600 dark:text-slate-400 cursor-pointer">
+              <label htmlFor="login-trust" className="flex items-start gap-2 text-xs text-slate-400 cursor-pointer">
                 <input
                   id="login-trust"
                   type="checkbox"
@@ -243,14 +243,14 @@ export default function LoginPage() {
                 {isLoading ? "Signing in..." : "Sign In"}
               </Button>
 
-              <p className="text-center text-xs text-slate-500 dark:text-slate-400 pt-1">
+              <p className="text-center text-xs text-slate-400 pt-1">
                 New here? Your organisation creates your account and sends you the details.
               </p>
             </form>
           ) : (
             <form onSubmit={onVerify2FASubmit} className="space-y-4">
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                <label className="text-xs font-semibold text-slate-300">
                   Authenticator Code
                 </label>
                 <Input

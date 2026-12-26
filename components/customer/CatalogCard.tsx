@@ -23,12 +23,12 @@ export function CatalogCard({ item }: { item: CatalogItem }) {
           </div>
         )}
         {item.featured && (
-          <span className="absolute top-2 left-2 px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 text-[10px] font-bold">Popular</span>
+          <span className="theme-static absolute top-2 left-2 px-2 py-0.5 rounded-full bg-amber-400 text-slate-900 text-[10px] font-bold">Popular</span>
         )}
       </div>
       <div className="p-3.5 space-y-1 flex-1">
         <p className="text-[11px] uppercase tracking-wider text-violet-300/80 font-semibold">{item.category}</p>
-        <h3 className="font-semibold text-white leading-snug">{item.name}</h3>
+        <h3 className="font-semibold text-foreground leading-snug">{item.name}</h3>
         {item.summary && <p className="text-xs text-slate-400 line-clamp-2">{item.summary}</p>}
         {price && <p className="text-sm font-semibold text-emerald-400 pt-1">{price}</p>}
       </div>

@@ -67,7 +67,7 @@ export function NotificationsSection() {
   return (
     <div className="space-y-6">
       <section className="space-y-2">
-        <h2 className="text-base font-semibold text-white flex items-center gap-2"><BellRing className="h-4 w-4 text-violet-300" /> Notifications on this device</h2>
+        <h2 className="text-base font-semibold text-foreground flex items-center gap-2"><BellRing className="h-4 w-4 text-violet-300" /> Notifications on this device</h2>
         <p className="text-xs text-slate-400">
           {isCustomer ? `Know when your designer replies, even when ${APP_NAME} isn't open.` : `Customer reminders, escalations and alerts, even when ${APP_NAME} isn't open.`} Turn it on for each phone or computer you use.
         </p>
@@ -83,7 +83,7 @@ export function NotificationsSection() {
 
       {!standalone && (
         <section className="space-y-2 pt-4 border-t border-slate-800">
-          <h2 className="text-base font-semibold text-white flex items-center gap-2"><Smartphone className="h-4 w-4 text-violet-300" /> Install the app</h2>
+          <h2 className="text-base font-semibold text-foreground flex items-center gap-2"><Smartphone className="h-4 w-4 text-violet-300" /> Install the app</h2>
           {installable ? (
             <>
               <p className="text-xs text-slate-400">Add {APP_NAME} to your home screen — it opens like an app, no Play Store needed.</p>
@@ -101,7 +101,7 @@ export function NotificationsSection() {
 
       {isCustomer && (
         <section className="space-y-2 pt-4 border-t border-slate-800">
-          <h2 className="text-base font-semibold text-white flex items-center gap-2"><MessageCircle className="h-4 w-4 text-emerald-300" /> WhatsApp &amp; SMS alerts</h2>
+          <h2 className="text-base font-semibold text-foreground flex items-center gap-2"><MessageCircle className="h-4 w-4 text-emerald-300" /> WhatsApp &amp; SMS alerts</h2>
           <p className="text-xs text-slate-400">If a reply from your designer is still unread after about 10 minutes, we&apos;ll send a short alert to {user?.phone || "your mobile"}. At most one every 3 hours per project, and never between 9 PM and 8 AM.</p>
           {!user?.phoneVerified ? (
             <p className="text-xs text-amber-300">Verify your mobile number first.</p>

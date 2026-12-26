@@ -24,11 +24,11 @@ export function FilePreview({ attachments, onDelete, canDelete }: FilePreviewPro
       {attachments.map((att) => (
         <div
           key={att._id}
-          className="flex items-center justify-between p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 text-xs gap-2"
+          className="flex items-center justify-between p-2.5 rounded-lg border border-slate-800 bg-slate-900 text-xs gap-2"
         >
           <div className="flex items-center gap-2 min-w-0">
             {getIcon(att.fileType)}
-            <span className="truncate font-medium text-slate-800 dark:text-slate-200">
+            <span className="truncate font-medium text-slate-200">
               {att.originalName}
             </span>
           </div>

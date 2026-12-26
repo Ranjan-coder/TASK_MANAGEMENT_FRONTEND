@@ -14,9 +14,9 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
     const variantStyles = {
       default: "bg-blue-600 text-white shadow hover:bg-blue-700",
       destructive: "bg-red-600 text-white shadow-sm hover:bg-red-700",
-      outline: "border border-slate-200 dark:border-slate-800 bg-transparent shadow-sm hover:bg-slate-100 dark:hover:bg-slate-800",
-      secondary: "bg-slate-100 text-slate-900 shadow-sm hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-100",
-      ghost: "hover:bg-slate-100 hover:text-slate-900 dark:hover:bg-slate-800 dark:hover:text-slate-100",
+      outline: "border border-slate-800 bg-transparent shadow-sm hover:bg-slate-800",
+      secondary: "shadow-sm hover:bg-slate-700 bg-slate-800 text-slate-100",
+      ghost: "hover:bg-slate-800 hover:text-slate-100",
       link: "text-blue-600 underline-offset-4 hover:underline"
     };
 

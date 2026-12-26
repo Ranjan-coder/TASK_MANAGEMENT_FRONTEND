@@ -158,7 +158,7 @@ export function FlowControl({
             >
               {s.status === "done" ? <Check className="h-3 w-3" /> : i + 1}
             </span>
-            {!compact && <span className={cn("mt-1 text-[10px] text-center leading-tight px-0.5 truncate max-w-full", s.status === "current" ? "text-white font-semibold" : "text-slate-500")}>{s.name}</span>}
+            {!compact && <span className={cn("mt-1 text-[10px] text-center leading-tight px-0.5 truncate max-w-full", s.status === "current" ? "text-foreground font-semibold" : "text-slate-500")}>{s.name}</span>}
           </li>
         ))}
       </ol>
@@ -195,7 +195,7 @@ export function FlowControl({
                 ) : (
                   <li key={sub.path} className={cn("flex items-center gap-2 text-xs", sub.status === "inactive" && "opacity-50")}>
                     <span className="w-3 flex justify-center">{subDot(sub.status)}</span>
-                    <span className={cn(sub.status === "current" ? "text-white font-medium" : "text-slate-300")}>{sub.name}</span>
+                    <span className={cn(sub.status === "current" ? "text-foreground font-medium" : "text-slate-300")}>{sub.name}</span>
                     {sub.optional && <span className="text-[10px] text-slate-500">{sub.status === "inactive" ? "optional" : "added"}</span>}
                     {sub.showToCustomer && <span className="text-[10px] text-sky-400">customer sees</span>}
                   </li>
@@ -316,12 +316,12 @@ export function FlowControl({
           }}
         >
           <p className="text-xs text-slate-200">
-            {pending.kind === "activate" && <>Add <b className="text-white">{pending.label}</b> to this project? The customer will see it.</>}
-            {pending.kind === "extra" && <>Additional work in <b className="text-white">{pending.label}</b>. The customer will see it, and the stage can&apos;t be left until it&apos;s done.</>}
-            {pending.kind === "next" && <>Move to <b className="text-white">{names.get(pending.to)}</b>?</>}
-            {pending.kind === "back" && <>Move back to <b className="text-white">{names.get(pending.to)}</b>?</>}
-            {pending.kind === "jump" && <>Skip to <b className="text-white">{names.get(pending.to)}</b>?</>}
-            {pending.kind === "override" && <>Move on to <b className="text-white">{names.get(pending.to)}</b> without finishing this stage? This is recorded.</>}
+            {pending.kind === "activate" && <>Add <b className="text-foreground">{pending.label}</b> to this project? The customer will see it.</>}
+            {pending.kind === "extra" && <>Additional work in <b className="text-foreground">{pending.label}</b>. The customer will see it, and the stage can&apos;t be left until it&apos;s done.</>}
+            {pending.kind === "next" && <>Move to <b className="text-foreground">{names.get(pending.to)}</b>?</>}
+            {pending.kind === "back" && <>Move back to <b className="text-foreground">{names.get(pending.to)}</b>?</>}
+            {pending.kind === "jump" && <>Skip to <b className="text-foreground">{names.get(pending.to)}</b>?</>}
+            {pending.kind === "override" && <>Move on to <b className="text-foreground">{names.get(pending.to)}</b> without finishing this stage? This is recorded.</>}
           </p>
           <input
             autoFocus
@@ -329,7 +329,7 @@ export function FlowControl({
             onChange={(e) => setNote(e.target.value.slice(0, 300))}
             placeholder={pending.kind === "extra" ? "What needs doing (e.g. Add a study table)" : needsReason ? "Reason (the customer may see it)" : "Note for the customer (optional)"}
             aria-label="Note"
-            className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs"
+            className="w-full px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-foreground text-xs"
           />
           {needsReason && !reasonOk && <p className="text-[11px] text-slate-500">At least {MIN_REASON} characters.</p>}
           <div className="flex gap-2">
@@ -348,7 +348,7 @@ export function FlowControl({
           }}
         >
           Expected handover
-          <input type="date" value={handover} onChange={(e) => setHandover(e.target.value)} aria-label="Expected handover" className="px-2 py-1 rounded-md bg-slate-900 border border-slate-700 text-white text-xs" />
+          <input type="date" value={handover} onChange={(e) => setHandover(e.target.value)} aria-label="Expected handover" className="px-2 py-1 rounded-md bg-slate-900 border border-slate-700 text-foreground text-xs" />
           {handover !== handoverValue && (
             <button type="submit" disabled={busy} className="px-2 py-1 rounded-md border border-slate-600 text-slate-200 disabled:opacity-40">Save</button>
           )}

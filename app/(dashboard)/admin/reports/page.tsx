@@ -49,7 +49,7 @@ export default function ReportsPage() {
           <Flag className="h-5 w-5 text-rose-300" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-white">Reports</h1>
+          <h1 className="text-2xl font-bold text-foreground">Reports</h1>
           <p className="text-sm text-slate-400">Reports from customers about staff, and flags from staff about customers. Aim to review within 48 hours.</p>
         </div>
       </div>
@@ -60,7 +60,7 @@ export default function ReportsPage() {
             key={t}
             onClick={() => setTab(t)}
             aria-pressed={tab === t}
-            className={cn("px-3 py-1.5 rounded-lg border text-xs", tab === t ? "bg-violet-600/25 border-violet-500/50 text-white" : "border-slate-700 text-slate-300 hover:border-slate-500")}
+            className={cn("px-3 py-1.5 rounded-lg border text-xs", tab === t ? "bg-violet-600/25 border-violet-500/50 text-foreground" : "border-slate-700 text-slate-300 hover:border-slate-500")}
           >
             {t === "all" ? "All" : STATUS_LABEL[t]}
             {t !== "all" && data?.counts?.[t] ? <span className="ml-1.5 text-slate-400">{data.counts[t]}</span> : null}
@@ -78,7 +78,7 @@ export default function ReportsPage() {
         <p className="text-xs text-amber-200 border border-amber-500/30 bg-amber-500/5 rounded-lg px-3 py-2">
           {data.involvedHidden === 1 ? "1 report here involves you" : `${data.involvedHidden} reports here involve you`} (you filed it or it&apos;s about you),
           so it isn&apos;t listed — another admin or the superadmin handles it. Reports you filed, with their outcome, are in{" "}
-          <Link href="/settings?section=reports" className="underline hover:text-white">Settings → Reports</Link>.
+          <Link href="/settings?section=reports" className="underline hover:text-foreground">Settings → Reports</Link>.
         </p>
       ) : null}
 
@@ -88,7 +88,7 @@ export default function ReportsPage() {
         // A failed request used to look exactly like an empty queue
         <div className="text-sm text-rose-200 border border-rose-500/30 rounded-xl p-6 text-center space-y-2">
           <p>{apiErrorMessage(error, "Couldn't load reports.")}</p>
-          <button type="button" onClick={() => refetch()} className="text-xs underline hover:text-white">
+          <button type="button" onClick={() => refetch()} className="text-xs underline hover:text-foreground">
             Try again
           </button>
         </div>
@@ -101,7 +101,7 @@ export default function ReportsPage() {
             return (
               <li key={r._id}>
                 <button onClick={() => setOpenId(r._id)} className="w-full text-left bg-slate-900/80 border border-slate-800 hover:border-slate-600 rounded-xl p-4 flex flex-wrap items-center gap-3">
-                  <span className="text-sm font-semibold text-white w-16">#{r.ticketNo}</span>
+                  <span className="text-sm font-semibold text-foreground w-16">#{r.ticketNo}</span>
                   <span className="flex-1 min-w-[200px]">
                     <span className="block text-sm text-slate-100">
                       {r.reportedUser?.name} <span className="text-slate-400">— {r.reasonLabel}</span>
@@ -154,10 +154,10 @@ function ReportDrawer({ id, onClose }: { id: string; onClose: () => void }) {
     <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm" onClick={onClose}>
       <aside role="dialog" aria-modal="true" aria-labelledby="report-drawer-title" onClick={(e) => e.stopPropagation()} className="w-full max-w-2xl h-full overflow-y-auto bg-slate-900 border-l border-slate-700 shadow-2xl">
         <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-3 border-b border-slate-800 bg-slate-900">
-          <h2 id="report-drawer-title" className="text-lg font-semibold text-white">
+          <h2 id="report-drawer-title" className="text-lg font-semibold text-foreground">
             Report {r ? `#${r.ticketNo}` : ""}
           </h2>
-          <button onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-white">
+          <button onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-foreground">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -288,7 +288,7 @@ function ReportDrawer({ id, onClose }: { id: string; onClose: () => void }) {
                   onChange={(e) => setNote(e.target.value.slice(0, 2000))}
                   rows={2}
                   placeholder="Internal note (never shown to the customer or the reported person)"
-                  className="w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                  className="w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-xs placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500"
                 />
                 <div className="flex flex-wrap gap-2">
                   {note.trim() && <Btn onClick={() => review.mutate({ note: note.trim() })} disabled={review.isPending}>Add note</Btn>}
@@ -300,7 +300,7 @@ function ReportDrawer({ id, onClose }: { id: string; onClose: () => void }) {
                 </div>
                 {!closed && (
                   <div className="flex flex-wrap items-center gap-2">
-                    <select value={action} onChange={(e) => setAction(e.target.value as ReportAction | "")} aria-label="Action taken" className="px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-xs text-white">
+                    <select value={action} onChange={(e) => setAction(e.target.value as ReportAction | "")} aria-label="Action taken" className="px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-xs text-foreground">
                       <option value="">Choose action…</option>
                       {(Object.keys(ACTION_LABEL) as ReportAction[]).map((a) => (
                         <option key={a} value={a}>{ACTION_LABEL[a]}</option>

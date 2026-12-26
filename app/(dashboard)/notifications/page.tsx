@@ -55,7 +55,7 @@ export default function NotificationsPage() {
     <div className="max-w-3xl space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Notifications</h1>
+          <h1 className="text-2xl font-bold text-foreground">Notifications</h1>
           <p className="text-slate-400 text-sm mt-0.5">{unread.length} unread</p>
         </div>
         {unread.length > 0 && (
@@ -77,7 +77,7 @@ export default function NotificationsPage() {
       ) : notifications.length === 0 ? (
         <div className="text-center py-20 border border-slate-800 rounded-2xl bg-slate-800/20">
           <div className="text-4xl mb-3">🔔</div>
-          <h3 className="text-white font-semibold">All caught up!</h3>
+          <h3 className="text-foreground font-semibold">All caught up!</h3>
           <p className="text-slate-500 text-sm mt-1">No notifications yet.</p>
         </div>
       ) : (
@@ -102,7 +102,7 @@ export default function NotificationsPage() {
                       if (!n.isRead) markReadMutation.mutate(n._id);
                       router.push(notificationTarget(n, role)!);
                     }}
-                    className="text-left text-slate-200 text-sm font-medium hover:text-white hover:underline"
+                    className="text-left text-slate-200 text-sm font-medium hover:text-foreground hover:underline"
                   >
                     {n.title}
                   </button>

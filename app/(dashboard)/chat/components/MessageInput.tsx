@@ -251,7 +251,7 @@ export function MessageInput({
           </div>
           <button
             onClick={onCancelReply}
-            className="h-7 w-7 shrink-0 rounded-lg flex items-center justify-center text-slate-500 hover:text-white hover:bg-slate-700 transition"
+            className="h-7 w-7 shrink-0 rounded-lg flex items-center justify-center text-slate-500 hover:text-foreground hover:bg-slate-700 transition"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -380,7 +380,7 @@ export function MessageInput({
                 onMouseEnter={() => setPicker({ ...picker, active: i })}
                 className={cn(
                   "flex items-center gap-2 px-3 py-2 cursor-pointer text-sm",
-                  i === picker.active ? "bg-violet-600/25 text-white" : "text-slate-300"
+                  i === picker.active ? "bg-violet-600/25 text-foreground" : "text-slate-300"
                 )}
               >
                 {item.kind === "person" ? (

@@ -88,11 +88,11 @@ export function GroupCreateModal({ onClose }: Props) {
         <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-800">
           <div className="flex items-center gap-2">
             <Users className="h-4 w-4 text-violet-400" />
-            <span className="font-semibold text-white text-sm">New Group</span>
+            <span className="font-semibold text-foreground text-sm">New Group</span>
           </div>
           <button
             onClick={onClose}
-            className="h-7 w-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition"
+            className="h-7 w-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-foreground hover:bg-slate-800 transition"
           >
             <X className="h-4 w-4" />
           </button>
@@ -109,7 +109,7 @@ export function GroupCreateModal({ onClose }: Props) {
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g. Project Alpha Team"
               maxLength={100}
-              className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-violet-500/50 transition"
+              className="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-foreground text-sm placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-violet-500/50 transition"
             />
           </div>
 
@@ -149,7 +149,7 @@ export function GroupCreateModal({ onClose }: Props) {
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search coworkers by name…"
-                className="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-violet-500/50 transition"
+                className="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-foreground text-sm placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-violet-500/50 transition"
               />
               {searching && (
                 <Loader2 className="absolute right-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-500 animate-spin" />

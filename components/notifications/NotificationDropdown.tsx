@@ -27,7 +27,7 @@ export function NotificationDropdown({ onClose }: { onClose: () => void }) {
       {/* Header */}
       <div className="p-3.5 px-4 border-b border-slate-800/80 flex items-center justify-between bg-slate-950/40">
         <div className="flex items-center gap-2">
-          <h4 className="font-bold text-xs text-white">Notifications</h4>
+          <h4 className="font-bold text-xs text-foreground">Notifications</h4>
           {unreadCount > 0 && (
             <span className="px-1.5 py-0.2 rounded-full bg-violet-600/30 border border-violet-500/40 text-violet-300 text-[10px] font-semibold">
               {unreadCount} new

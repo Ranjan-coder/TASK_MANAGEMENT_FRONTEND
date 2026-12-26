@@ -72,7 +72,7 @@ export function NotifyMenu({ conv }: { conv: Conversation }) {
         aria-expanded={open}
         className={cn(
           "h-8 w-8 rounded-lg flex items-center justify-center transition",
-          isQuiet(current) ? "text-amber-400 hover:bg-slate-800" : "text-slate-400 hover:text-white hover:bg-slate-800"
+          isQuiet(current) ? "text-amber-400 hover:bg-slate-800" : "text-slate-400 hover:text-foreground hover:bg-slate-800"
         )}
       >
         <Icon className="h-4 w-4" />

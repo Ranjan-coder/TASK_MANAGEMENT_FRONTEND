@@ -123,7 +123,7 @@ export default function ProjectsAdminPage() {
     <div className="max-w-6xl mx-auto space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-white">Projects</h1>
+          <h1 className="text-2xl font-bold text-foreground">Projects</h1>
           <p className="text-sm text-slate-400">Each project is a private chat between the customer and their design team.</p>
         </div>
         {admin && (
@@ -172,7 +172,7 @@ export default function ProjectsAdminPage() {
                   )}
                 >
                   <p className="text-[10px] text-slate-500">{i + 1}. {s.label}</p>
-                  <p className="text-lg font-semibold text-white">{s.count}</p>
+                  <p className="text-lg font-semibold text-foreground">{s.count}</p>
                 </button>
               </li>
             ))}
@@ -185,7 +185,7 @@ export default function ProjectsAdminPage() {
       ) : !projects || projects.length === 0 ? (
         <div className="p-8 rounded-2xl border border-dashed border-slate-700 text-center space-y-2">
           <FolderKanban className="h-6 w-6 text-slate-500 mx-auto" />
-          <p className="text-white font-semibold">No projects here</p>
+          <p className="text-foreground font-semibold">No projects here</p>
           <p className="text-sm text-slate-400">Create a project to connect a customer with their designer.</p>
         </div>
       ) : (
@@ -194,7 +194,7 @@ export default function ProjectsAdminPage() {
             <li key={p._id} className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="min-w-0">
-                  <p className="font-semibold text-white truncate">{p.name}</p>
+                  <p className="font-semibold text-foreground truncate">{p.name}</p>
                   <p className="text-[11px] text-slate-500">Last activity {new Date(p.lastActivityAt).toLocaleString("en-IN")}</p>
                 </div>
                 <span className={cn("shrink-0 px-2 py-0.5 rounded-full border text-[11px] font-semibold", STATUS_STYLE[p.project.status])}>
@@ -307,8 +307,8 @@ function ProjectEditor({ project, onClose, onSaved }: { project: AdminProject | 
         className="w-full max-w-xl max-h-full sm:max-h-[92vh] overflow-y-auto bg-slate-900 sm:rounded-2xl border border-slate-700 shadow-2xl"
       >
         <div className="sticky top-0 z-10 flex items-center justify-between px-5 py-3 border-b border-slate-800 bg-slate-900">
-          <h2 id="project-editor-title" className="text-lg font-semibold text-white">{project ? "Edit project" : "New project"}</h2>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-white"><X className="h-5 w-5" /></button>
+          <h2 id="project-editor-title" className="text-lg font-semibold text-foreground">{project ? "Edit project" : "New project"}</h2>
+          <button type="button" onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-foreground"><X className="h-5 w-5" /></button>
         </div>
 
         <div className="p-5 space-y-4">
@@ -322,7 +322,7 @@ function ProjectEditor({ project, onClose, onSaved }: { project: AdminProject | 
               value={form.name}
               onChange={(e) => set("name", e.target.value)}
               placeholder="Mehta Residence – 3BHK"
-              className="w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500"
+              className="w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500"
             />
           </div>
 
@@ -335,7 +335,7 @@ function ProjectEditor({ project, onClose, onSaved }: { project: AdminProject | 
           {project && (
             <div>
               <label htmlFor="p-status" className="block text-xs font-medium text-slate-300 mb-1">Status</label>
-              <select id="p-status" value={form.status} onChange={(e) => set("status", e.target.value as ProjectStatus)} className="w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm">
+              <select id="p-status" value={form.status} onChange={(e) => set("status", e.target.value as ProjectStatus)} className="w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm">
                 <option value="active">Active</option>
                 <option value="on_hold">On hold</option>
                 <option value="completed">Completed</option>

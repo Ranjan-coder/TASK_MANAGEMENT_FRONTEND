@@ -30,10 +30,10 @@ export function ReportsSection() {
     <div className="space-y-8">
       {isStaff && (
         <section>
-          <h2 className="text-base font-semibold text-white">Your rating</h2>
+          <h2 className="text-base font-semibold text-foreground">Your rating</h2>
           {rating.data?.average != null ? (
             <div className="mt-2 flex flex-wrap items-center gap-4">
-              <span className="flex items-center gap-1.5 text-2xl font-bold text-white">
+              <span className="flex items-center gap-1.5 text-2xl font-bold text-foreground">
                 <Star className="h-6 w-6 fill-amber-400 text-amber-400" /> {rating.data.average.toFixed(1)}
               </span>
               <span className="text-xs text-slate-400">from {rating.data.count} customers</span>
@@ -54,7 +54,7 @@ export function ReportsSection() {
       )}
 
       <section>
-        <h2 className="text-base font-semibold text-white">Reports you&apos;re asked to respond to</h2>
+        <h2 className="text-base font-semibold text-foreground">Reports you&apos;re asked to respond to</h2>
         {aboutMe.data?.length ? (
           <ul className="mt-3 space-y-3">
             {aboutMe.data.map((r) => (
@@ -67,13 +67,13 @@ export function ReportsSection() {
       </section>
 
       <section>
-        <h2 className="text-base font-semibold text-white">Reports you&apos;ve made</h2>
+        <h2 className="text-base font-semibold text-foreground">Reports you&apos;ve made</h2>
         {mine.data?.length ? (
           <ul className="mt-3 divide-y divide-slate-800 border border-slate-800 rounded-xl">
             {mine.data.map((r) => (
               <li key={r._id} className="px-4 py-3 text-sm flex flex-wrap items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <p className="text-white">
+                  <p className="text-foreground">
                     #{r.ticketNo} · {r.reportedUser?.name || "Someone"} <span className="text-slate-400">— {r.reasonLabel}</span>
                   </p>
                   <p className="text-xs text-slate-400">
@@ -114,7 +114,7 @@ function AboutMeItem({ report }: { report: ReportAboutMe }) {
   return (
     <li className="rounded-xl border border-amber-500/25 bg-amber-500/5 p-4 text-sm space-y-2">
       <div className="flex flex-wrap justify-between gap-2">
-        <p className="text-white">
+        <p className="text-foreground">
           Report #{report.ticketNo} · <span className="text-slate-300">{report.reasonLabel}</span>
         </p>
         <span className={cn("px-2 py-0.5 rounded-full border text-[11px]", STATUS_STYLE[report.status])}>{STATUS_LABEL[report.status]}</span>
@@ -144,7 +144,7 @@ function AboutMeItem({ report }: { report: ReportAboutMe }) {
             onChange={(e) => setText(e.target.value.slice(0, 2000))}
             rows={3}
             placeholder="Your side of what happened (at least 10 characters). Only the review team sees this."
-            className="w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500"
+            className="w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-xs placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500"
           />
           <button
             type="button"

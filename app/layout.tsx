@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { Toaster } from "sonner";
 import { Providers } from "./providers";
 import { PwaSetup } from "@/components/shared/PwaSetup";
+import { ThemedToaster } from "@/components/theme/ThemedToaster";
 import { ICONS } from "@/lib/icons";
+import { DEFAULT_PREFERENCE, THEME_BOOT_SCRIPT } from "@/lib/theme";
 
 // The product's name (NEXT_PUBLIC_APP_NAME); each organisation's own name is shown inside the app
 const APP_NAME = process.env.NEXT_PUBLIC_APP_NAME || "Serenx";
@@ -36,12 +37,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    // data-theme is replaced before first paint by the boot script (saved choice / OS setting),
+    // hence suppressHydrationWarning on this element only
+    <html lang="en" data-theme={DEFAULT_PREFERENCE === "system" ? undefined : DEFAULT_PREFERENCE} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+      </head>
       <body className="antialiased min-h-screen bg-slate-950 text-slate-100 selection:bg-violet-500/30">
         <Providers>
           {children}
           <PwaSetup />
-          <Toaster richColors position="top-right" />
+          <ThemedToaster />
         </Providers>
       </body>
     </html>

@@ -58,16 +58,16 @@ export function RecoveryKeySection() {
   if (shownKey) {
     return (
       <div className="space-y-3 rounded-xl border border-violet-500/30 bg-violet-500/10 p-3">
-        <p className="text-sm font-semibold text-white">Your recovery key</p>
+        <p className="text-sm font-semibold text-foreground">Your recovery key</p>
         <p className="text-xs text-slate-300">
           Write it down or store it in a password manager. It's the only way to read older messages if you forget your
           password. Nobody can show it again or recover it for you.
         </p>
         <div className="flex items-start gap-2">
-          <code className="flex-1 font-mono text-sm tracking-wide text-white bg-slate-950/70 border border-slate-700 rounded-lg p-3 break-all select-all">
+          <code className="flex-1 font-mono text-sm tracking-wide text-foreground bg-slate-950/70 border border-slate-700 rounded-lg p-3 break-all select-all">
             {shownKey}
           </code>
-          <button onClick={copy} aria-label="Copy recovery key" className="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800">
+          <button onClick={copy} aria-label="Copy recovery key" className="p-2 rounded-lg text-slate-300 hover:text-foreground hover:bg-slate-800">
             {copied ? <Check className="h-4 w-4 text-emerald-400" /> : <Copy className="h-4 w-4" />}
           </button>
         </div>
@@ -91,7 +91,7 @@ export function RecoveryKeySection() {
 
   return (
     <div className="space-y-2 border-t border-slate-800 pt-4">
-      <p className="flex items-center gap-2 text-sm font-medium text-white">
+      <p className="flex items-center gap-2 text-sm font-medium text-foreground">
         <KeyRound className="h-4 w-4 text-violet-400" /> Recovery key
         {hasKey !== null && (
           <span className={`text-[10px] px-1.5 py-0.5 rounded ${hasKey ? "bg-emerald-500/15 text-emerald-400" : "bg-amber-500/15 text-amber-300"}`}>
@@ -163,10 +163,10 @@ export function RestoreRecoveryDialog({ onClose, onRestored }: { onClose: () => 
       <form onSubmit={submit} className="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl space-y-4" aria-labelledby="restore-title">
         <div className="flex items-start justify-between gap-3">
           <div>
-            <h2 id="restore-title" className="text-base font-semibold text-white">Restore older messages</h2>
+            <h2 id="restore-title" className="text-base font-semibold text-foreground">Restore older messages</h2>
             <p className="text-xs text-slate-400 mt-0.5">Enter the recovery key you saved when you set it up.</p>
           </div>
-          <button type="button" onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-white">
+          <button type="button" onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-foreground">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -180,7 +180,7 @@ export function RestoreRecoveryDialog({ onClose, onRestored }: { onClose: () => 
             placeholder="XXXXX-XXXXX-XXXXX-…"
             spellCheck={false}
             autoComplete="off"
-            className="w-full px-3 py-2 rounded-xl bg-slate-950/60 border border-slate-700 text-white font-mono text-sm uppercase focus:outline-none focus:ring-2 focus:ring-violet-500"
+            className="w-full px-3 py-2 rounded-xl bg-slate-950/60 border border-slate-700 text-foreground font-mono text-sm uppercase focus:outline-none focus:ring-2 focus:ring-violet-500"
           />
           {error && <p role="alert" className="text-xs text-red-400 mt-1.5">{error}</p>}
         </div>

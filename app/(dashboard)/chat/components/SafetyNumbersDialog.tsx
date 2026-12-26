@@ -49,11 +49,11 @@ export function SafetyNumbersDialog({
         <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 sm:py-4 border-b border-slate-800">
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-4 w-4 text-emerald-400" />
-            <span className="font-semibold text-white text-sm">Safety Numbers</span>
+            <span className="font-semibold text-foreground text-sm">Safety Numbers</span>
           </div>
           <button
             onClick={onClose}
-            className="h-7 w-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 transition"
+            className="h-7 w-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-foreground hover:bg-slate-800 transition"
           >
             <X className="h-4 w-4" />
           </button>
@@ -61,7 +61,7 @@ export function SafetyNumbersDialog({
 
         <div className="p-4 sm:p-5 space-y-4">
           <p className="text-slate-400 text-xs leading-relaxed">
-            Compare these numbers with <span className="text-white font-medium">{theirName}</span> using a
+            Compare these numbers with <span className="text-foreground font-medium">{theirName}</span> using a
             trusted out-of-band channel (call, in person). If they match, your conversation is
             verified — no man-in-the-middle.
           </p>
@@ -122,7 +122,7 @@ export function SafetyNumbersDialog({
             </button>
             <button
               onClick={onClose}
-              className="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium transition"
+              className="flex-1 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-foreground text-sm font-medium transition"
             >
               Close
             </button>

@@ -65,7 +65,7 @@ function TasksContent() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">Tasks</h1>
+          <h1 className="text-2xl font-bold text-foreground">Tasks</h1>
           <p className="text-slate-400 text-sm mt-0.5">
             {meta.total ?? 0} tasks total
           </p>
@@ -76,14 +76,14 @@ function TasksContent() {
             <button
               id="view-list"
               onClick={() => setView("list")}
-              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${view === "list" ? "bg-violet-600 text-white" : "text-slate-400 hover:text-white"}`}
+              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${view === "list" ? "bg-violet-600 text-white" : "text-slate-400 hover:text-foreground"}`}
             >
               ☰ List
             </button>
             <button
               id="view-kanban"
               onClick={() => setView("kanban")}
-              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${view === "kanban" ? "bg-violet-600 text-white" : "text-slate-400 hover:text-white"}`}
+              className={`px-3 py-1.5 rounded-lg text-sm font-medium transition-all ${view === "kanban" ? "bg-violet-600 text-white" : "text-slate-400 hover:text-foreground"}`}
             >
               ▦ Kanban
             </button>
@@ -132,7 +132,7 @@ function TasksContent() {
         {(filters.status || filters.priority || filters.search) && (
           <button
             onClick={() => setFilters({ status: "", priority: "", search: "" })}
-            className="text-slate-400 hover:text-white text-sm transition-colors"
+            className="text-slate-400 hover:text-foreground text-sm transition-colors"
           >
             Clear filters ✕
           </button>
@@ -149,7 +149,7 @@ function TasksContent() {
       ) : tasks.length === 0 ? (
         <div className="text-center py-20 border border-slate-800 rounded-2xl bg-slate-800/20">
           <div className="text-4xl mb-3">📋</div>
-          <h3 className="text-white font-semibold text-lg">No tasks found</h3>
+          <h3 className="text-foreground font-semibold text-lg">No tasks found</h3>
           <p className="text-slate-500 text-sm mt-1">
             {isAdmin ? "Create a new task to get started." : "You have no assigned tasks yet."}
           </p>

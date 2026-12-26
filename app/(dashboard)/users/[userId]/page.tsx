@@ -109,7 +109,7 @@ export default function UserDetailPage() {
               {user.name?.[0]}
             </div>
             <div>
-              <h1 className="text-xl font-bold text-white">{user.name}</h1>
+              <h1 className="text-xl font-bold text-foreground">{user.name}</h1>
               <p className="text-slate-400 text-sm">{user.email}</p>
               <div className="flex items-center gap-2 mt-1.5">
                 <span className="text-xs px-2.5 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/30">{ROLE_LABELS[user.role] ?? user.role}</span>
@@ -136,7 +136,7 @@ export default function UserDetailPage() {
                 id="edit-user-name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl bg-slate-700/50 border border-slate-600 text-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+                className="w-full px-3 py-2 rounded-xl bg-slate-700/50 border border-slate-600 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
               />
             </div>
             {isStaff && (
@@ -191,7 +191,7 @@ export default function UserDetailPage() {
                   if (window.confirm(`Change ${user.name}'s role to ${ROLE_LABELS[role]}? They'll be signed out everywhere.`)) roleMutation.mutate(role);
                 }}
                 disabled={user.role === role || roleMutation.isPending}
-                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${user.role === role ? "bg-violet-600 text-white" : "border border-slate-600 text-slate-400 hover:text-white hover:border-slate-500"}`}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${user.role === role ? "bg-violet-600 text-white" : "border border-slate-600 text-slate-400 hover:text-foreground hover:border-slate-500"}`}
               >
                 {ROLE_LABELS[role]}
               </button>
@@ -206,7 +206,7 @@ export default function UserDetailPage() {
       {/* Direct reports */}
       {isStaff && team && team.all.length > 0 && (
         <div className="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
-          <h2 className="text-white font-semibold mb-4 flex items-center gap-2">
+          <h2 className="text-foreground font-semibold mb-4 flex items-center gap-2">
             <UsersIcon className="h-4 w-4 text-violet-400" /> Team
             <span className="text-xs font-normal text-slate-500">{team.direct.length} direct · {team.all.length} in total</span>
           </h2>
@@ -226,7 +226,7 @@ export default function UserDetailPage() {
 
       {/* Assigned Tasks */}
       <div className="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
-        <h2 className="text-white font-semibold mb-4">Assigned Tasks</h2>
+        <h2 className="text-foreground font-semibold mb-4">Assigned Tasks</h2>
         {!userTasks || userTasks.length === 0 ? (
           <p className="text-slate-500 text-sm">No tasks assigned.</p>
         ) : (
@@ -266,7 +266,7 @@ function PermissionsPanel({ user, onSaved }: { user: User; onSaved: () => void }
 
   return (
     <div className="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
-      <h2 className="text-white font-semibold mb-1 flex items-center gap-2">
+      <h2 className="text-foreground font-semibold mb-1 flex items-center gap-2">
         <ShieldCheck className="h-4 w-4 text-violet-400" /> Extra permissions
       </h2>
       {!grantable ? (

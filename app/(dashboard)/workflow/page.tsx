@@ -140,7 +140,7 @@ export default function WorkflowPage() {
   if (reportOnly)
     return (
       <div className="max-w-6xl mx-auto space-y-5">
-        <h1 className="text-2xl font-bold text-white">Project workflow</h1>
+        <h1 className="text-2xl font-bold text-foreground">Project workflow</h1>
         <StageReport />
       </div>
     );
@@ -154,7 +154,7 @@ export default function WorkflowPage() {
           <WorkflowIcon className="h-5 w-5 text-violet-300" />
         </div>
         <div className="flex-1 min-w-[240px]">
-          <h1 className="text-2xl font-bold text-white">Project workflow</h1>
+          <h1 className="text-2xl font-bold text-foreground">Project workflow</h1>
           <p className="text-sm text-slate-400">
             Version {state.version}
             {state.draft && " · draft in progress"}
@@ -164,7 +164,7 @@ export default function WorkflowPage() {
         </div>
         <div className="flex gap-2" role="tablist">
           {(canReport ? (["edit", "versions", "report"] as const) : (["edit", "versions"] as const)).map((t) => (
-            <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={cn("px-3 py-1.5 rounded-lg border text-sm", tab === t ? "bg-violet-600/25 border-violet-500/50 text-white" : "border-slate-700 text-slate-300")}>
+            <button key={t} role="tab" aria-selected={tab === t} onClick={() => setTab(t)} className={cn("px-3 py-1.5 rounded-lg border text-sm", tab === t ? "bg-violet-600/25 border-violet-500/50 text-foreground" : "border-slate-700 text-slate-300")}>
               {t === "edit" ? "Stages" : t === "versions" ? "Versions & projects" : "Time in stage"}
             </button>
           ))}
@@ -297,11 +297,11 @@ function VersionsTab({ state, onMoved }: { state: EditorState; onMoved: () => vo
   return (
     <div className="grid gap-5 lg:grid-cols-2">
       <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-4 space-y-2">
-        <h2 className="text-sm font-semibold text-white flex items-center gap-1.5"><History className="h-4 w-4" /> Versions</h2>
+        <h2 className="text-sm font-semibold text-foreground flex items-center gap-1.5"><History className="h-4 w-4" /> Versions</h2>
         <ul className="divide-y divide-slate-800">
           {(versions || []).map((v) => (
             <li key={v.version} className="py-2 flex items-center gap-3 text-xs">
-              <span className={cn("font-semibold", v.version === state.version ? "text-emerald-300" : "text-white")}>v{v.version}</span>
+              <span className={cn("font-semibold", v.version === state.version ? "text-emerald-300" : "text-foreground")}>v{v.version}</span>
               <span className="flex-1 text-slate-400">
                 {new Date(v.publishedAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                 {v.publishedBy && ` · ${v.publishedBy}`}
@@ -319,7 +319,7 @@ function VersionsTab({ state, onMoved }: { state: EditorState; onMoved: () => vo
 
       {from !== null && plan && (
         <section className="rounded-2xl border border-violet-500/40 bg-slate-900/70 p-4 space-y-3">
-          <h2 className="text-sm font-semibold text-white">Move projects from v{plan.fromVersion} to v{plan.toVersion}</h2>
+          <h2 className="text-sm font-semibold text-foreground">Move projects from v{plan.fromVersion} to v{plan.toVersion}</h2>
           {plan.removed.length === 0 ? (
             <p className="text-xs text-slate-300">Every step still exists. Projects keep their place.</p>
           ) : (

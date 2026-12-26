@@ -14,7 +14,7 @@ import { ModuleMembers } from "@/components/shared/ModuleMembers";
 import { UserPicker, type PickedUser } from "@/components/admin/UserPicker";
 import type { Role } from "@/types";
 
-const input = "px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-500";
+const input = "px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-violet-500";
 const btn = "inline-flex items-center gap-1 px-2 py-1 rounded-md border border-slate-700 text-xs text-slate-300 hover:border-slate-500 disabled:opacity-30";
 const errMsg = (err: unknown, fallback: string) =>
   (err as { response?: { data?: { message?: string } } })?.response?.data?.message || fallback;
@@ -50,7 +50,7 @@ export default function OrganisationPage() {
           <Building2 className="h-5 w-5 text-violet-300" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-white">Organisation</h1>
+          <h1 className="text-2xl font-bold text-foreground">Organisation</h1>
           <p className="text-sm text-slate-400">
             Departments and designations used across the app. {isSuper ? "Changes reach everyone in your organisation who holds them, and no other organisation." : "Only a superadmin can change these lists."}{" "}
             Items marked <span className="text-sky-300">Standard</span> also get updates from the product owner, except anything you changed.
@@ -60,7 +60,7 @@ export default function OrganisationPage() {
 
       <div className="flex gap-2" role="tablist">
         {(isSuper ? (["departments", "designations", "modules"] as const) : (["departments", "designations"] as const)).map((k) => (
-          <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("px-4 py-2 rounded-lg border text-sm capitalize", tab === k ? "bg-violet-600/25 border-violet-500/50 text-white" : "border-slate-700 text-slate-300")}>
+          <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("px-4 py-2 rounded-lg border text-sm capitalize", tab === k ? "bg-violet-600/25 border-violet-500/50 text-foreground" : "border-slate-700 text-slate-300")}>
             {k}
             {k !== "modules" && <span className="text-slate-500"> ({k === "departments" ? depts.departments.length : desigs.designations.length})</span>}
           </button>
@@ -182,12 +182,12 @@ function MergeControl({ kind, item, others, act, busy }: { kind: Kind; item: Mer
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 id="merge-title" className="text-base font-semibold text-white">Merge “{item.name}”</h2>
+                <h2 id="merge-title" className="text-base font-semibold text-foreground">Merge “{item.name}”</h2>
                 <p className="text-xs text-slate-400 mt-1">
                   Everyone in it ({item.userCount ?? 0} {item.userCount === 1 ? "person" : "people"}) moves to the {label} you pick, then “{item.name}” is removed.
                 </p>
               </div>
-              <button onClick={close} aria-label="Close" className="text-slate-400 hover:text-white"><X className="h-4 w-4" /></button>
+              <button onClick={close} aria-label="Close" className="text-slate-400 hover:text-foreground"><X className="h-4 w-4" /></button>
             </div>
             <div>
               <label htmlFor="merge-into" className="block text-xs font-medium text-slate-400 mb-1.5">Merge into</label>
@@ -400,7 +400,7 @@ function DepartmentsTab({ items, designations, isSuper, busy, act }: { items: De
           return (
             <Row key={d._id} inactive={!d.isActive}>
               <div className="flex-1 min-w-[180px]">
-                <p className="text-sm text-white">
+                <p className="text-sm text-foreground">
                   {d.name}
                   {!d.isActive && <span className="ml-2 text-xs text-slate-500">(not in use)</span>}
                   <StandardBadge kind="departments" item={d} isSuper={isSuper} busy={busy} act={act} />
@@ -435,7 +435,7 @@ function DepartmentsTab({ items, designations, isSuper, busy, act }: { items: De
                       {[...titles].sort((a, b) => a.level - b.level || a.sortOrder - b.sortOrder).map((g) => (
                         <li key={g._id} className={cn("flex items-center gap-2 text-sm", !g.isActive && "opacity-60")}>
                           <span className="w-16 shrink-0 text-[11px] text-slate-500">Level {g.level}</span>
-                          <span className="text-white">{g.name}</span>
+                          <span className="text-foreground">{g.name}</span>
                           {g.short && <span className="text-xs text-violet-300">{g.short}</span>}
                           <span className="text-xs text-slate-500">· {g.userCount ?? 0} {g.userCount === 1 ? "person" : "people"}</span>
                         </li>
@@ -522,7 +522,7 @@ function DesignationRow({ g, all, i, departments, deptName, isSuper, busy, act }
   return (
     <Row inactive={!g.isActive}>
       <div className="flex-1 min-w-[200px]">
-        <p className="text-sm text-white">
+        <p className="text-sm text-foreground">
           {g.name}
           {g.short && <span className="ml-2 text-xs text-violet-300">{g.short}</span>}
           {!g.isActive && <span className="ml-2 text-xs text-slate-500">(not in use)</span>}

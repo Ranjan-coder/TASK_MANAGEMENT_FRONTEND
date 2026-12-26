@@ -11,7 +11,7 @@ import { SearchSelect } from "@/components/shared/SearchSelect";
 import { cn } from "@/lib/utils";
 import type { Role } from "@/types";
 
-const input = "px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-500";
+const input = "px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-violet-500";
 const btn = "inline-flex items-center gap-1 px-2 py-1 rounded-md border border-slate-700 text-xs text-slate-300 hover:border-slate-500 disabled:opacity-30";
 const errMsg = (err: unknown, fallback: string) =>
   (err as { response?: { data?: { message?: string } } })?.response?.data?.message || fallback;
@@ -54,7 +54,7 @@ export default function StandardStructurePage() {
           <Network className="h-5 w-5 text-violet-300" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-white">Standard structure</h1>
+          <h1 className="text-2xl font-bold text-foreground">Standard structure</h1>
           <p className="text-sm text-slate-400">
             The departments and designations every organisation starts with. Changes here reach every organisation, except anything an organisation changed itself. New items are added to every organisation.
           </p>
@@ -63,7 +63,7 @@ export default function StandardStructurePage() {
 
       <div className="flex gap-2" role="tablist">
         {(["departments", "designations"] as const).map((k) => (
-          <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("px-4 py-2 rounded-lg border text-sm capitalize", tab === k ? "bg-violet-600/25 border-violet-500/50 text-white" : "border-slate-700 text-slate-300")}>
+          <button key={k} role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={cn("px-4 py-2 rounded-lg border text-sm capitalize", tab === k ? "bg-violet-600/25 border-violet-500/50 text-foreground" : "border-slate-700 text-slate-300")}>
             {k} <span className="text-slate-500">({k === "departments" ? depts.length : desigs.length})</span>
           </button>
         ))}
@@ -170,7 +170,7 @@ function DepartmentsTab({ items, busy, run }: { items: TemplateDepartment[]; bus
         {items.map((d) => (
           <li key={d._id} className={cn("flex flex-wrap items-center gap-3 px-4 py-3", !d.isActive && "opacity-60")}>
             <div className="flex-1 min-w-[200px]">
-              <p className="text-sm text-white">{d.name}{!d.isActive && <span className="ml-2 text-xs text-slate-500">(not in use)</span>}</p>
+              <p className="text-sm text-foreground">{d.name}{!d.isActive && <span className="ml-2 text-xs text-slate-500">(not in use)</span>}</p>
               <p className="text-xs text-slate-500"><Usage companies={d.companies} customised={d.customised} /></p>
               {d.description && editing !== d._id && <p className="text-xs text-slate-400 mt-0.5">{d.description}</p>}
             </div>
@@ -290,7 +290,7 @@ function DesignationsTab({ items, departments, busy, run }: { items: TemplateDes
             {list.map((g) => (
               <li key={g._id} className={cn("flex flex-wrap items-center gap-3 px-4 py-3", !g.isActive && "opacity-60")}>
                 <div className="flex-1 min-w-[200px]">
-                  <p className="text-sm text-white">
+                  <p className="text-sm text-foreground">
                     {g.name}
                     {g.short && <span className="ml-2 text-xs text-violet-300">{g.short}</span>}
                     {!g.isActive && <span className="ml-2 text-xs text-slate-500">(not in use)</span>}

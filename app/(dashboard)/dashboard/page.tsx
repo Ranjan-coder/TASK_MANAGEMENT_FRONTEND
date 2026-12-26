@@ -195,7 +195,7 @@ export default function DashboardPage() {
               )}
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
               {timeGreeting.text},{" "}
               <span className="bg-gradient-to-r from-violet-400 via-purple-300 to-blue-400 bg-clip-text text-transparent">
                 {user?.name || "Team Member"}
@@ -204,7 +204,7 @@ export default function DashboardPage() {
 
             <p className="text-xs sm:text-sm text-slate-400 max-w-xl leading-relaxed">
               Here is your operations summary for today. You have{" "}
-              <span className="text-white font-semibold">{inProgressTasks} task{inProgressTasks === 1 ? "" : "s"} in progress</span> and{" "}
+              <span className="text-foreground font-semibold">{inProgressTasks} task{inProgressTasks === 1 ? "" : "s"} in progress</span> and{" "}
               <span className="text-emerald-400 font-semibold">{completionRate}% total completion rate</span>.
             </p>
           </div>
@@ -267,7 +267,7 @@ export default function DashboardPage() {
             type="button"
             onClick={handleNextJoke}
             title="Get another quote or joke"
-            className="self-end sm:self-center px-3 py-1.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800 text-slate-400 hover:text-white text-xs font-medium transition flex items-center gap-1.5 shrink-0 shadow-sm"
+            className="self-end sm:self-center px-3 py-1.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-800 text-slate-400 hover:text-foreground text-xs font-medium transition flex items-center gap-1.5 shrink-0 shadow-sm"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${isRotatingJoke ? "animate-spin text-violet-400" : ""}`} />
             <span>Next Spark</span>
@@ -285,7 +285,7 @@ export default function DashboardPage() {
               📋
             </div>
           </div>
-          <p className="text-3xl font-black text-white mt-3 tracking-tight">{totalTasks}</p>
+          <p className="text-3xl font-black text-foreground mt-3 tracking-tight">{totalTasks}</p>
           <div className="flex items-center gap-1.5 text-xs text-slate-500 mt-2">
             <Layers className="h-3.5 w-3.5 text-violet-400" />
             <span>Across all active categories</span>
@@ -300,7 +300,7 @@ export default function DashboardPage() {
               ✅
             </div>
           </div>
-          <p className="text-3xl font-black text-white mt-3 tracking-tight">{completedTasks}</p>
+          <p className="text-3xl font-black text-foreground mt-3 tracking-tight">{completedTasks}</p>
           <div className="flex items-center gap-1.5 text-xs text-emerald-400 mt-2 font-medium">
             <TrendingUp className="h-3.5 w-3.5" />
             <span>{completionRate}% success rate</span>
@@ -315,7 +315,7 @@ export default function DashboardPage() {
               ⚡
             </div>
           </div>
-          <p className="text-3xl font-black text-white mt-3 tracking-tight">{inProgressTasks}</p>
+          <p className="text-3xl font-black text-foreground mt-3 tracking-tight">{inProgressTasks}</p>
           <div className="flex items-center gap-1.5 text-xs text-blue-400 mt-2 font-medium">
             <Zap className="h-3.5 w-3.5" />
             <span>Active in current sprint</span>
@@ -346,7 +346,7 @@ export default function DashboardPage() {
         <div className="lg:col-span-7 bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl shadow-black/20 space-y-5">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-sm font-bold text-white uppercase tracking-wider">Task Status Distribution</h2>
+              <h2 className="text-sm font-bold text-foreground uppercase tracking-wider">Task Status Distribution</h2>
               <p className="text-xs text-slate-400 mt-0.5">Workflow stages across your organization</p>
             </div>
             <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300">
@@ -389,7 +389,7 @@ export default function DashboardPage() {
         <div className="lg:col-span-5 bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl shadow-black/20 space-y-5 flex flex-col justify-between">
           <div>
             <div className="flex items-center justify-between mb-1">
-              <h2 className="text-sm font-bold text-white uppercase tracking-wider">Priority Breakdown</h2>
+              <h2 className="text-sm font-bold text-foreground uppercase tracking-wider">Priority Breakdown</h2>
               <Target className="h-4 w-4 text-violet-400" />
             </div>
             <p className="text-xs text-slate-400">Tasks categorized by urgency level</p>
@@ -408,7 +408,7 @@ export default function DashboardPage() {
                   <p className={`text-xs font-bold uppercase tracking-wider ${config.text}`}>
                     {config.label}
                   </p>
-                  <p className="text-2xl font-extrabold text-white">{count}</p>
+                  <p className="text-2xl font-extrabold text-foreground">{count}</p>
                 </div>
               );
             })}
@@ -425,7 +425,7 @@ export default function DashboardPage() {
       <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl shadow-black/20 space-y-4">
         <div className="flex items-center justify-between border-b border-slate-800 pb-3">
           <div>
-            <h2 className="text-sm font-bold text-white uppercase tracking-wider">Recent Activity & Tasks</h2>
+            <h2 className="text-sm font-bold text-foreground uppercase tracking-wider">Recent Activity & Tasks</h2>
             <p className="text-xs text-slate-400 mt-0.5">Recently updated items requiring review or execution</p>
           </div>
 
@@ -511,7 +511,7 @@ export default function DashboardPage() {
         <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl shadow-black/20 space-y-4">
           <div className="flex items-center justify-between border-b border-slate-800 pb-3">
             <div>
-              <h2 className="text-sm font-bold text-white uppercase tracking-wider">Team Member Performance</h2>
+              <h2 className="text-sm font-bold text-foreground uppercase tracking-wider">Team Member Performance</h2>
               <p className="text-xs text-slate-400 mt-0.5">Task completion velocity and throughput metrics</p>
             </div>
           </div>

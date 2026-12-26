@@ -46,7 +46,7 @@ export default function CustomersPage() {
           <Users className="h-5 w-5 text-sky-300" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-white">Customers</h1>
+          <h1 className="text-2xl font-bold text-foreground">Customers</h1>
           <p className="text-sm text-slate-400">{data ? `${data.total} customer accounts` : "Customer accounts"}</p>
         </div>
       </div>
@@ -54,7 +54,7 @@ export default function CustomersPage() {
       <div className="flex flex-wrap gap-2">
         <div className="relative flex-1 min-w-[220px]">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
-          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search name, email or phone" aria-label="Search customers" className="w-full pl-9 pr-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm" />
+          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search name, email or phone" aria-label="Search customers" className="w-full pl-9 pr-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-foreground text-sm" />
         </div>
         <select value={status} onChange={(e) => { setStatus(e.target.value); setPage(1); }} aria-label="Status" className="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-slate-200">
           <option value="">Any status</option>
@@ -143,8 +143,8 @@ function CustomerDrawer({ id, onClose }: { id: string; onClose: () => void }) {
     <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-sm" onClick={onClose}>
       <aside role="dialog" aria-modal="true" aria-labelledby="cust-title" onClick={(e) => e.stopPropagation()} className="w-full max-w-xl h-full overflow-y-auto bg-slate-900 border-l border-slate-700 shadow-2xl">
         <div className="sticky top-0 flex items-center justify-between px-5 py-3 border-b border-slate-800 bg-slate-900">
-          <h2 id="cust-title" className="text-lg font-semibold text-white">{c?.name || "Customer"}</h2>
-          <button onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-white"><X className="h-5 w-5" /></button>
+          <h2 id="cust-title" className="text-lg font-semibold text-foreground">{c?.name || "Customer"}</h2>
+          <button onClick={onClose} aria-label="Close" className="text-slate-400 hover:text-foreground"><X className="h-5 w-5" /></button>
         </div>
         {isLoading || !c ? (
           <p className="p-5 text-sm text-slate-400">Loading…</p>

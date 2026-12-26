@@ -22,7 +22,7 @@ const DAYS = [
 
 const card = "bg-slate-900/80 border border-slate-800 rounded-2xl p-5";
 const input =
-  "px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-500";
+  "px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-violet-500";
 
 interface FormState {
   start: string;
@@ -95,7 +95,7 @@ export default function ReplyTimesPage() {
           <Timer className="h-5 w-5 text-violet-300" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-white">Reply times</h1>
+          <h1 className="text-2xl font-bold text-foreground">Reply times</h1>
           <p className="text-sm text-slate-400">How quickly the team answers customers in project chats, and who hears about delays.</p>
         </div>
       </div>
@@ -110,7 +110,7 @@ export default function ReplyTimesPage() {
         }}
       >
         <section className={card} aria-labelledby="hours-h">
-          <h2 id="hours-h" className="text-base font-semibold text-white">Working hours (IST)</h2>
+          <h2 id="hours-h" className="text-base font-semibold text-foreground">Working hours (IST)</h2>
           <p className="text-xs text-slate-400 mt-1">Timers only count these hours. Messages outside them get an automatic “we’re closed” reply.</p>
           <div className="mt-4 flex flex-wrap items-end gap-4">
             <label className="text-xs text-slate-300">
@@ -147,7 +147,7 @@ export default function ReplyTimesPage() {
         </section>
 
         <section className={card} aria-labelledby="timers-h">
-          <h2 id="timers-h" className="text-base font-semibold text-white">Timers (working minutes)</h2>
+          <h2 id="timers-h" className="text-base font-semibold text-foreground">Timers (working minutes)</h2>
           <div className="mt-4 grid gap-4 sm:grid-cols-3">
             {(
               [
@@ -174,7 +174,7 @@ export default function ReplyTimesPage() {
         </section>
 
         <section className={card} aria-labelledby="contacts-h">
-          <h2 id="contacts-h" className="text-base font-semibold text-white">Escalation contacts</h2>
+          <h2 id="contacts-h" className="text-base font-semibold text-foreground">Escalation contacts</h2>
           <p className="text-xs text-slate-400 mt-1">Get a notification and an email when a customer waits past the escalation timer. The project manager is always included too.</p>
           <div className="mt-3 flex items-center gap-2 text-xs">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-800 border border-slate-700 text-slate-200">
@@ -197,7 +197,7 @@ export default function ReplyTimesPage() {
         </section>
 
         <section className={card} aria-labelledby="away-h">
-          <h2 id="away-h" className="text-base font-semibold text-white">Away message</h2>
+          <h2 id="away-h" className="text-base font-semibold text-foreground">Away message</h2>
           <p className="text-xs text-slate-400 mt-1">
             Posted once in a project chat when a customer writes outside business hours. When the designer will reply is added
             automatically. Leave empty for the standard message.
@@ -215,7 +215,7 @@ export default function ReplyTimesPage() {
         </section>
 
         <section className={card} aria-labelledby="holidays-h">
-          <h2 id="holidays-h" className="text-base font-semibold text-white">Holidays</h2>
+          <h2 id="holidays-h" className="text-base font-semibold text-foreground">Holidays</h2>
           <p className="text-xs text-slate-400 mt-1">Treated like a day off: timers pause.</p>
           <div className="mt-3 flex flex-wrap items-end gap-2">
             <label className="text-xs text-slate-300">
@@ -263,7 +263,7 @@ export default function ReplyTimesPage() {
       </form>
 
       <section className={card} aria-labelledby="metrics-h">
-        <h2 id="metrics-h" className="text-base font-semibold text-white">Response times — last 30 days</h2>
+        <h2 id="metrics-h" className="text-base font-semibold text-foreground">Response times — last 30 days</h2>
         {metricsQuery.isLoading ? (
           <p className="mt-3 text-sm text-slate-400">Loading…</p>
         ) : !metricsQuery.data?.designers.length ? (

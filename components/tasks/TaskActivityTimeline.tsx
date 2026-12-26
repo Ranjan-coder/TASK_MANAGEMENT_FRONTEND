@@ -13,11 +13,11 @@ export function TaskActivityTimeline({ activities }: { activities: ActivityItem[
     <div className="space-y-4">
       {activities.map((item, index) => (
         <div key={item._id || index} className="flex items-start gap-3 text-xs">
-          <div className="h-6 w-6 rounded-full bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-500 mt-0.5">
+          <div className="h-6 w-6 rounded-full bg-slate-800 flex items-center justify-center text-slate-500 mt-0.5">
             <Clock className="h-3.5 w-3.5" />
           </div>
           <div className="flex-1 space-y-0.5">
-            <p className="text-slate-800 dark:text-slate-200">
+            <p className="text-slate-200">
               <span className="font-semibold">{item.performedBy?.name || "System"}</span>{" "}
               <span className="text-slate-500">{item.action.replace("_", " ")}</span>
             </p>

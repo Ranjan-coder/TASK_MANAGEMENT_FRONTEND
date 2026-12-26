@@ -99,7 +99,7 @@ export default function TaskDetailPage() {
       <div className="max-w-6xl space-y-4">
         <Link
           href="/tasks"
-          className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 text-sm text-slate-400 hover:text-foreground transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>Back to Tasks</span>
@@ -115,9 +115,9 @@ export default function TaskDetailPage() {
       <div>
         <Link
           href="/tasks"
-          className="inline-flex items-center gap-2 text-sm font-medium text-slate-400 hover:text-white transition-colors group w-fit"
+          className="inline-flex items-center gap-2 text-sm font-medium text-slate-400 hover:text-foreground transition-colors group w-fit"
         >
-          <div className="h-8 w-8 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-center text-slate-400 group-hover:text-white group-hover:border-slate-600 transition">
+          <div className="h-8 w-8 rounded-xl bg-slate-800/80 border border-slate-700 flex items-center justify-center text-slate-400 group-hover:text-foreground group-hover:border-slate-600 transition">
             <ArrowLeft className="h-4 w-4" />
           </div>
           <span>Back to Tasks</span>
@@ -128,7 +128,7 @@ export default function TaskDetailPage() {
       <div className="bg-slate-800/50 border border-slate-700 rounded-2xl p-6">
         <div className="flex flex-col sm:flex-row sm:items-start gap-4 justify-between">
           <div className="flex-1 min-w-0">
-            <h1 className="text-xl font-bold text-white mb-2 leading-tight">{task.title}</h1>
+            <h1 className="text-xl font-bold text-foreground mb-2 leading-tight">{task.title}</h1>
             <div className="flex flex-wrap gap-2">
               {task.category && (
                 <span className="text-xs px-2.5 py-1 rounded-full bg-slate-700 text-slate-300">{task.category}</span>
@@ -197,7 +197,7 @@ export default function TaskDetailPage() {
             key={tab}
             id={`tab-${tab}`}
             onClick={() => setActiveTab(tab)}
-            className={`px-4 py-2 rounded-lg text-sm font-medium capitalize transition-all ${activeTab === tab ? "bg-violet-600 text-white" : "text-slate-400 hover:text-white"}`}
+            className={`px-4 py-2 rounded-lg text-sm font-medium capitalize transition-all ${activeTab === tab ? "bg-violet-600 text-white" : "text-slate-400 hover:text-foreground"}`}
           >
             {tab}
             {tab === "comments" && comments && (
@@ -231,7 +231,7 @@ export default function TaskDetailPage() {
 
       {activeTab === "files" && (
         <div className="bg-slate-800/50 border border-slate-700 rounded-2xl p-6 space-y-4">
-          <p className="text-white font-semibold">Attachments</p>
+          <p className="text-foreground font-semibold">Attachments</p>
           <FilePreview
             attachments={(task.attachments as Attachment[]) ?? []}
             canDelete={true}
@@ -329,8 +329,8 @@ function StatusDropdown({ value, onChange, disabled }: StatusDropdownProps) {
                   }}
                   className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs sm:text-sm font-medium transition-colors text-left ${
                     isSelected
-                      ? "bg-slate-800 text-white font-semibold"
-                      : "text-slate-300 hover:text-white hover:bg-slate-800/60"
+                      ? "bg-slate-800 text-foreground font-semibold"
+                      : "text-slate-300 hover:text-foreground hover:bg-slate-800/60"
                   }`}
                 >
                   <div className="flex items-center gap-2">

@@ -32,7 +32,7 @@ export function useProjectContacts(projectId: string) {
   return useQuery({ queryKey: contactsKey(projectId), queryFn: () => contactsApi.forProject(projectId), staleTime: 5 * 60_000 });
 }
 
-const action = "inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] border border-slate-700 text-slate-200 hover:border-violet-500/60 hover:text-white transition";
+const action = "inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11px] border border-slate-700 text-slate-200 hover:border-violet-500/60 hover:text-foreground transition";
 
 /**
  * Who to contact about what. `onAsk` (in the chat) puts "@Name" in the message
@@ -69,7 +69,7 @@ export function ContactCards({
                 )}
               </span>
               <span className="min-w-0">
-                <span className="block text-sm text-white truncate">
+                <span className="block text-sm text-foreground truncate">
                   {c.person.name}
                   {c.person.onLeave && <span className="ml-1.5 text-[10px] text-amber-300 border border-amber-500/30 rounded px-1">On leave</span>}
                 </span>

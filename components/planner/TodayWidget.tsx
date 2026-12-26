@@ -34,10 +34,10 @@ export function TodayWidget() {
   return (
     <section className="rounded-3xl bg-slate-900 border border-slate-800 p-5 space-y-3">
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-semibold text-white inline-flex items-center gap-2">
+        <h2 className="text-sm font-semibold text-foreground inline-flex items-center gap-2">
           <CalendarCheck className="h-4 w-4 text-violet-300" /> Today
         </h2>
-        <Link href="/planner" className="text-xs text-violet-300 hover:text-white">Open Planner</Link>
+        <Link href="/planner" className="text-xs text-violet-300 hover:text-foreground">Open Planner</Link>
       </div>
       {!key ? (
         <p className="text-xs text-slate-500">

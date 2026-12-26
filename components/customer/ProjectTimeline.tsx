@@ -29,7 +29,7 @@ export function ProjectTimeline({ project }: { project: MyProject }) {
     <article className="rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-5 space-y-4">
       <header className="flex flex-wrap items-start gap-3">
         <div className="flex-1 min-w-0">
-          <h3 className="font-semibold text-white truncate">{project.name}</h3>
+          <h3 className="font-semibold text-foreground truncate">{project.name}</h3>
           <p className="text-xs text-slate-400">
             {project.leadDesigner ? `Designer: ${project.leadDesigner.name}` : `Your ${orgNameNow("design")} team`}
             {project.status === "on_hold" && <span className="ml-2 text-amber-300">· On hold</span>}
@@ -121,7 +121,7 @@ function FlowTimeline({ project, flow }: { project: MyProject; flow: CustomerFlo
     <article className="rounded-2xl bg-slate-900 border border-slate-800 p-4 sm:p-5 space-y-4">
       <header className="flex flex-wrap items-start gap-3">
         <div className="flex-1 min-w-0">
-          <h3 className="font-semibold text-white truncate">{project.name}</h3>
+          <h3 className="font-semibold text-foreground truncate">{project.name}</h3>
           <p className="text-xs text-slate-400">
             {project.leadDesigner ? `Designer: ${project.leadDesigner.name}` : `Your ${orgNameNow("design")} team`}
             {project.status === "on_hold" && <span className="ml-2 text-amber-300">· On hold</span>}
@@ -161,7 +161,7 @@ function FlowTimeline({ project, flow }: { project: MyProject; flow: CustomerFlo
         <div className="rounded-xl border border-slate-800 bg-slate-950/50 p-3 space-y-2">
           <div className="flex items-center gap-2">
             <p className="text-xs text-slate-300 flex-1">
-              <span className="font-semibold text-white">{current.name}</span> · {steps.filter((s) => s.done).length} of {steps.length} done
+              <span className="font-semibold text-foreground">{current.name}</span> · {steps.filter((s) => s.done).length} of {steps.length} done
             </p>
             <div className="w-24 h-1.5 rounded-full bg-slate-800 overflow-hidden" aria-hidden>
               <div className="h-full bg-violet-500" style={{ width: `${Math.round((steps.filter((s) => s.done).length / steps.length) * 100)}%` }} />

@@ -86,10 +86,10 @@ export function StarredPanel({ onClose }: { onClose: () => void }) {
         onClick={(e) => e.stopPropagation()}
       >
         <div className="h-14 px-4 flex items-center justify-between border-b border-slate-800 shrink-0">
-          <p className="text-sm font-semibold text-white flex items-center gap-2">
+          <p className="text-sm font-semibold text-foreground flex items-center gap-2">
             <Star className="h-4 w-4 text-amber-400 fill-amber-400" aria-hidden /> Starred messages
           </p>
-          <button onClick={onClose} aria-label="Close" className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800">
+          <button onClick={onClose} aria-label="Close" className="h-8 w-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-foreground hover:bg-slate-800">
             <X className="h-4 w-4" />
           </button>
         </div>

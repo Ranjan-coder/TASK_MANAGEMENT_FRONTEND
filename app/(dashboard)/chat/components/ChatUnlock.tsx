@@ -61,7 +61,7 @@ export function ChatUnlock({ onUnlocked }: { onUnlocked: () => void }) {
           <Lock className="h-5 w-5" />
         </span>
         <div>
-          <h2 id="chat-unlock-title" className="text-base font-semibold text-white">Unlock your chats</h2>
+          <h2 id="chat-unlock-title" className="text-base font-semibold text-foreground">Unlock your chats</h2>
           <p className="text-xs text-slate-400">Enter your password to open your encrypted messages on this device.</p>
         </div>
       </div>
@@ -77,7 +77,7 @@ export function ChatUnlock({ onUnlocked }: { onUnlocked: () => void }) {
           onChange={(e) => setPassword(e.target.value)}
           disabled={busy}
           autoFocus
-          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/60 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
+          className="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/60 border border-slate-700 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-violet-500"
         />
         {error && <p role="alert" className="text-xs text-red-400 mt-1.5">{error}</p>}
       </div>

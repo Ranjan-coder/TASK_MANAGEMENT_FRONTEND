@@ -49,7 +49,7 @@ export default function LeadsPage() {
           <PhoneCall className="h-5 w-5 text-sky-300" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-white">Consultation requests</h1>
+          <h1 className="text-2xl font-bold text-foreground">Consultation requests</h1>
           <p className="text-sm text-slate-400">From “Book a free consultation” on campaigns. Aim to call new requests within one working day.</p>
         </div>
       </div>
@@ -64,7 +64,7 @@ export default function LeadsPage() {
                   type="button"
                   onClick={() => { setCampaign(campaign === c._id ? "" : c._id ?? ""); setPage(1); }}
                   aria-pressed={campaign === c._id}
-                  className={cn("px-3 py-1.5 rounded-lg border text-xs text-left", campaign === c._id ? "border-violet-500/60 bg-violet-600/20 text-white" : "border-slate-700 text-slate-300")}
+                  className={cn("px-3 py-1.5 rounded-lg border text-xs text-left", campaign === c._id ? "border-violet-500/60 bg-violet-600/20 text-foreground" : "border-slate-700 text-slate-300")}
                 >
                   {c.title} · <span className="text-slate-400">{c.total} requests</span> · <span className="text-emerald-300">{c.converted} converted ({c.total ? Math.round((c.converted / c.total) * 100) : 0}%)</span>
                 </button>
@@ -76,14 +76,14 @@ export default function LeadsPage() {
 
       <div className="flex flex-wrap gap-2 items-center">
         {[{ value: "" as const, label: "All" }, ...STATUSES].map((s) => (
-          <button key={s.value || "all"} onClick={() => { setStatus(s.value); setPage(1); }} aria-pressed={status === s.value} className={cn("px-3 py-1.5 rounded-lg border text-xs", status === s.value ? "bg-violet-600/25 border-violet-500/50 text-white" : "border-slate-700 text-slate-300")}>
+          <button key={s.value || "all"} onClick={() => { setStatus(s.value); setPage(1); }} aria-pressed={status === s.value} className={cn("px-3 py-1.5 rounded-lg border text-xs", status === s.value ? "bg-violet-600/25 border-violet-500/50 text-foreground" : "border-slate-700 text-slate-300")}>
             {s.label}
             {s.value && data?.counts?.[s.value] ? <span className="ml-1.5 text-slate-400">{data.counts[s.value]}</span> : null}
           </button>
         ))}
         <div className="relative ml-auto min-w-[200px]">
           <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-500" />
-          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Name, email or phone" aria-label="Search requests" className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs" />
+          <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Name, email or phone" aria-label="Search requests" className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-foreground text-xs" />
         </div>
       </div>
 
@@ -133,7 +133,7 @@ function LeadItem({ lead }: { lead: AdminLead }) {
     <li className={cn("bg-slate-900/80 border rounded-xl p-4 space-y-2", overdue ? "border-rose-500/40" : "border-slate-800")}>
       <div className="flex flex-wrap items-start gap-3">
         <div className="flex-1 min-w-[220px]">
-          <p className="text-sm text-white">
+          <p className="text-sm text-foreground">
             {lead.customer?.name || "Deleted customer"}
             {lead.customer?.phoneVerified && <BadgeCheck className="inline h-3.5 w-3.5 ml-1 text-emerald-400" aria-label="phone verified" />}
           </p>
@@ -189,7 +189,7 @@ function LeadItem({ lead }: { lead: AdminLead }) {
             <p key={i} className="text-xs text-slate-300"><span className="text-slate-500">{n.by?.name} · {when(n.at)}:</span> {n.text}</p>
           ))}
           {canWork && <form className="flex gap-2" onSubmit={(e) => { e.preventDefault(); if (note.trim()) update.mutate({ note: note.trim() }); }}>
-            <input value={note} onChange={(e) => setNote(e.target.value.slice(0, 1000))} placeholder="e.g. Called — site visit Saturday" className="flex-1 px-3 py-1.5 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-xs" />
+            <input value={note} onChange={(e) => setNote(e.target.value.slice(0, 1000))} placeholder="e.g. Called — site visit Saturday" className="flex-1 px-3 py-1.5 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-xs" />
             <button type="submit" disabled={!note.trim() || update.isPending} className="px-3 py-1.5 rounded-lg bg-violet-600 text-white text-xs disabled:opacity-40">Save</button>
           </form>}
         </div>

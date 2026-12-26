@@ -136,10 +136,10 @@ export function ReportDialog({ conversation, myUserId, isCustomer, onClose }: Pr
     <div className="fixed inset-0 z-50 flex items-stretch sm:items-center justify-center bg-black/70 backdrop-blur-sm sm:p-4">
       <div role="dialog" aria-modal="true" aria-labelledby="report-title" className="w-full max-w-lg max-h-full sm:max-h-[92vh] flex flex-col bg-slate-900 sm:rounded-2xl border border-slate-700 shadow-2xl">
         <div className="flex items-center justify-between px-5 py-3 border-b border-slate-800 shrink-0">
-          <h2 id="report-title" className="text-base font-semibold text-white flex items-center gap-2">
+          <h2 id="report-title" className="text-base font-semibold text-foreground flex items-center gap-2">
             <Flag className="h-4 w-4 text-rose-400" /> {title}
           </h2>
-          <button type="button" onClick={onClose} disabled={sending} aria-label="Close" className="text-slate-400 hover:text-white">
+          <button type="button" onClick={onClose} disabled={sending} aria-label="Close" className="text-slate-400 hover:text-foreground">
             <X className="h-5 w-5" />
           </button>
         </div>
@@ -147,7 +147,7 @@ export function ReportDialog({ conversation, myUserId, isCustomer, onClose }: Pr
         {done !== null ? (
           <div className="p-6 text-center space-y-3">
             <CheckCircle2 className="h-10 w-10 text-emerald-400 mx-auto" />
-            <p className="text-white font-semibold">Report #{done} received</p>
+            <p className="text-foreground font-semibold">Report #{done} received</p>
             <p className="text-sm text-slate-300">
               {isCustomer ? "We'll review it within 48 hours and let you know the outcome." : "An admin will review it and follow up."} You can check its status in Settings → Reports.
             </p>
@@ -164,7 +164,7 @@ export function ReportDialog({ conversation, myUserId, isCustomer, onClose }: Pr
                 <>
                   <label className="block text-xs text-slate-300">
                     {isCustomer ? "Who are you reporting?" : "Which customer?"}
-                    <select value={reportedUserId} onChange={(e) => setReportedUserId(e.target.value)} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm">
+                    <select value={reportedUserId} onChange={(e) => setReportedUserId(e.target.value)} className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm">
                       {people.map((p) => (
                         <option key={p._id} value={p._id}>
                           {p.name} — {roleLabel(p._id)}
@@ -200,7 +200,7 @@ export function ReportDialog({ conversation, myUserId, isCustomer, onClose }: Pr
                       onChange={(e) => setDescription(e.target.value.slice(0, 2000))}
                       rows={4}
                       placeholder="Describe what happened (at least 20 characters)"
-                      className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-white text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500"
+                      className="mt-1 w-full px-3 py-2 rounded-lg bg-slate-950/60 border border-slate-700 text-foreground text-sm placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-violet-500"
                     />
                     <span className={cn("block text-right text-[11px]", descLen < 20 ? "text-slate-500" : "text-slate-400")}>{descLen}/2000</span>
                   </label>
@@ -245,7 +245,7 @@ export function ReportDialog({ conversation, myUserId, isCustomer, onClose }: Pr
                         </div>
                       ))}
                       {shots.length < MAX_SHOTS && (
-                        <label className="h-16 w-16 rounded-lg border border-dashed border-slate-600 flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-400 cursor-pointer">
+                        <label className="h-16 w-16 rounded-lg border border-dashed border-slate-600 flex items-center justify-center text-slate-400 hover:text-foreground hover:border-slate-400 cursor-pointer">
                           <ImagePlus className="h-5 w-5" />
                           <span className="sr-only">Add screenshots</span>
                           <input type="file" accept="image/jpeg,image/png,image/webp" multiple className="hidden" onChange={(e) => { addShots(e.target.files); e.target.value = ""; }} />

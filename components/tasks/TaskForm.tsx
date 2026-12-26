@@ -83,7 +83,7 @@ export function TaskForm({ onSubmit, isLoading }: TaskFormProps) {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
       <div className="space-y-1">
-        <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+        <label className="text-xs font-semibold text-slate-300">
           Task Title *
         </label>
         <Input placeholder="e.g. Build authentication endpoints" {...register("title")} />
@@ -91,12 +91,12 @@ export function TaskForm({ onSubmit, isLoading }: TaskFormProps) {
       </div>
 
       <div className="space-y-1">
-        <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+        <label className="text-xs font-semibold text-slate-300">
           Description
         </label>
         <textarea
           rows={4}
-          className="w-full rounded-lg border border-slate-200 bg-white p-3 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 dark:border-slate-800 dark:bg-slate-950"
+          className="w-full rounded-lg border p-3 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 border-slate-800 bg-slate-950"
           placeholder="Detailed task specifications and requirements..."
           {...register("description")}
         />
@@ -104,11 +104,11 @@ export function TaskForm({ onSubmit, isLoading }: TaskFormProps) {
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <label className="text-xs font-semibold text-slate-300">
             Priority
           </label>
           <select
-            className="w-full h-9 rounded-lg border border-slate-200 bg-white px-3 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 dark:border-slate-800 dark:bg-slate-950"
+            className="w-full h-9 rounded-lg border px-3 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500 border-slate-800 bg-slate-950"
             {...register("priority")}
           >
             <option value="low">Low</option>
@@ -119,14 +119,14 @@ export function TaskForm({ onSubmit, isLoading }: TaskFormProps) {
         </div>
 
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <label className="text-xs font-semibold text-slate-300">
             Category
           </label>
           <Input placeholder="e.g. Frontend, API, QA" {...register("category")} />
         </div>
 
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <label className="text-xs font-semibold text-slate-300">
             Start Date
           </label>
           <Input type="date" min={todayStr} {...register("startDate")} />
@@ -134,7 +134,7 @@ export function TaskForm({ onSubmit, isLoading }: TaskFormProps) {
         </div>
 
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">
+          <label className="text-xs font-semibold text-slate-300">
             Due Date
           </label>
           <Input type="date" min={selectedStartDate || todayStr} {...register("dueDate")} />

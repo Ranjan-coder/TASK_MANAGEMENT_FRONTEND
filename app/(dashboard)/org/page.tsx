@@ -32,7 +32,7 @@ function Person({ n, depth, forceOpen, canOpenProfile }: { n: OrgNode; depth: nu
     <li>
       <div className="flex items-center gap-2 py-1.5" style={{ paddingLeft: depth * 20 }}>
         {n.reports.length > 0 ? (
-          <button onClick={() => setOpen(!expanded)} aria-expanded={expanded} aria-label={`${expanded ? "Hide" : "Show"} ${n.name}'s team`} className="text-slate-500 hover:text-white">
+          <button onClick={() => setOpen(!expanded)} aria-expanded={expanded} aria-label={`${expanded ? "Hide" : "Show"} ${n.name}'s team`} className="text-slate-500 hover:text-foreground">
             {expanded ? <ChevronDown className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
           </button>
         ) : (
@@ -75,21 +75,21 @@ export default function OrgChartPage() {
           <Network className="h-5 w-5 text-violet-300" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-white">Org chart</h1>
+          <h1 className="text-2xl font-bold text-foreground">Org chart</h1>
           <p className="text-sm text-slate-400">Who reports to whom{chart ? ` · ${chart.total} people` : ""}. Managers are set by an admin in Users.</p>
         </div>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
         {(["chart", "team"] as const).map((k) => (
-          <button key={k} onClick={() => setTab(k)} aria-pressed={tab === k} className={cn("px-4 py-2 rounded-lg border text-sm", tab === k ? "bg-violet-600/25 border-violet-500/50 text-white" : "border-slate-700 text-slate-300")}>
+          <button key={k} onClick={() => setTab(k)} aria-pressed={tab === k} className={cn("px-4 py-2 rounded-lg border text-sm", tab === k ? "bg-violet-600/25 border-violet-500/50 text-foreground" : "border-slate-700 text-slate-300")}>
             {k === "chart" ? "Everyone" : "My team"}
           </button>
         ))}
         {tab === "chart" && (
           <div className="relative ml-auto">
             <Search className="h-4 w-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500" />
-            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Name, title or department" aria-label="Search the org chart" className="pl-9 pr-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white text-sm w-64" />
+            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Name, title or department" aria-label="Search the org chart" className="pl-9 pr-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-foreground text-sm w-64" />
           </div>
         )}
       </div>
